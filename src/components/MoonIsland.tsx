@@ -131,6 +131,7 @@ export function MoonIsland() {
   const [quietOn, setQuietOn] = useState(false);
   const waysIntroSaid = useRef(false);
   const seekFoundRef = useRef(false);
+  const tipHoldUntil = useRef(0);
   const brandTaps = useRef(0);
   const brandTimer = useRef<number | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
@@ -181,8 +182,9 @@ export function MoonIsland() {
           : next === "day"
             ? "阳光暖暖的。"
             : "夜晚又回来啦。";
+      tipHoldUntil.current = Date.now() + 4500;
       setSoftTip(skyTip);
-      window.setTimeout(() => setSoftTip(null), 2800);
+      window.setTimeout(() => setSoftTip(null), 3200);
       return next;
     });
   }, [phase]);
@@ -493,6 +495,7 @@ export function MoonIsland() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const delay = quietOn ? 22000 : 14000;
     const gurgle = window.setTimeout(() => {
+      if (Date.now() < tipHoldUntil.current) return;
       const text = quietOn
         ? "……"
         : profile.shortCopy
@@ -506,7 +509,7 @@ export function MoonIsland() {
       }, quietOn ? 1800 : 2800);
     }, delay);
     return () => window.clearTimeout(gurgle);
-  }, [phase, parentOpen, place, showWays, profile.shortCopy, quietOn]);
+  }, [phase, parentOpen, place, showWays, profile.shortCopy, quietOn, atmosphere]);
 
   if (!booted) {
     return (
