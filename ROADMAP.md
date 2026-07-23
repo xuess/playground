@@ -299,9 +299,8 @@
 - [x] **R281** smoke:r37 再跑一轮
 - [x] **R282** data-stars 为数字且 ≥0
 - [x] **R284** smoke:portals 再跑一轮
-- [x] **R285** YEAR_ROADMAP 回写至 R284
-- [~] **R286** STATE 刷新 ahead
-- [ ] **R287** 潮汐涟漪后 data-tide-marks 增加
+- [x] **R286** STATE 刷新 ahead
+- [~] **R287** 潮汐涟漪后 data-tide-marks 增加
 - [ ] **R288** 花园开花后 data-blooms 增加（若有）
 - [ ] **R289** smoke:r37 + smoke:portals 双绿
 - [ ] **R290** reduced-motion 下仍可进岛（media emulate）
