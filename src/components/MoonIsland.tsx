@@ -461,7 +461,7 @@ export function MoonIsland() {
   }, [phase, scheduleIdle, clearTimers]);
 
   useEffect(() => {
-    if (phase !== "alive") return;
+    if (phase !== "alive" || parentOpen) return;
     let minutes = 20;
     try {
       const raw = window.localStorage.getItem("lunara.parent.v1");
@@ -474,7 +474,11 @@ export function MoonIsland() {
       window.setTimeout(() => setSoftTip(null), 5000);
     }, Math.max(3000, minutes * 60 * 1000));
     return () => window.clearTimeout(tip);
-  }, [phase]);
+  }, [phase, parentOpen]);
+
+  useEffect(() => {
+    if (parentOpen) setSoftTip(null);
+  }, [parentOpen]);
 
   if (!booted) {
     return (
