@@ -167,10 +167,13 @@
 - [x] **R134** 潮汐 data-tide-marks 留印后数字增加（浏览器真点）
 - [x] **R135** 挂画 data-doodle 数量与 vault 可见性抽检
 - [x] **R136** smoke:r37 再跑一轮
-- [ ] **R137** 主岛 data-stars 随里程碑增加（浏览器真点）
-- [ ] **R138** 打开跟芽芽走后 data-ways=true（浏览器真点）
-- [ ] **R139** 收起跟芽芽走后 data-ways 消失（浏览器真点）
-- [ ] **R140** YEAR_ROADMAP 回写；冒烟再跑
+- [x] **R137** 主岛 data-stars 随里程碑增加（浏览器真点）
+- [x] **R138** 打开跟芽芽走后 data-ways=true（浏览器真点）
+- [x] **R139** 收起跟芽芽走后 data-ways 消失（浏览器真点）
+- [~] **R140** YEAR_ROADMAP 回写；冒烟再跑
+- [ ] **R141** 主岛 data-muted 初始与 localStorage 一致（浏览器真点）
+- [ ] **R142** 家长清空痕迹后 data-blooms/data-tide 归零链路（浏览器真点）
+- [ ] **R143** smoke:r37 再跑一轮
 
 - 多用户账号体系 / 云端社交
 
