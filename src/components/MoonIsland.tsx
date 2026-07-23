@@ -511,6 +511,24 @@ export function MoonIsland() {
     return () => window.clearTimeout(gurgle);
   }, [phase, parentOpen, place, showWays, profile.shortCopy, quietOn, atmosphere]);
 
+  const closeDoodleViewer = useCallback(() => {
+    setViewingDoodle(null);
+    setSoftTip(profile.shortCopy ? "画还在岛上。" : "画还挂在岛上，想看再摸摸。");
+    window.setTimeout(() => setSoftTip(null), 2800);
+  }, [profile.shortCopy]);
+
+  useEffect(() => {
+    if (!viewingDoodle) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeDoodleViewer();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [viewingDoodle, closeDoodleViewer]);
+
   if (!booted) {
     return (
       <section className={styles.island} aria-label="月芽岛" aria-busy="true" data-phase="boot">
@@ -849,11 +867,7 @@ export function MoonIsland() {
           className={styles.doodleViewer}
           data-doodle-viewer="true"
           aria-label="收起画"
-          onClick={() => {
-            setViewingDoodle(null);
-            setSoftTip(profile.shortCopy ? "画还在岛上。" : "画还挂在岛上，想看再摸摸。");
-            window.setTimeout(() => setSoftTip(null), 2800);
-          }}
+          onClick={closeDoodleViewer}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={viewingDoodle.dataUrl} alt="放大看的云画" className={styles.doodleViewerImg} />
