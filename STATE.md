@@ -1,8 +1,7 @@
 # STATE · Lunara 当前真相
 
 > 本文件是唯一「现在做到哪了」的权威来源。  
-> 每次会话：**开场必读，收工必更新**。  
-> 口头声称不算数；以本文件 + Git + 浏览器证据为准。
+> **自驱模式已开启**：未叫停则连续做 ROADMAP 下一项。
 
 ---
 
@@ -11,76 +10,62 @@
 | 字段 | 值 |
 |------|-----|
 | 产品 | Lunara · 月芽 |
-| 阶段 | `P0-R3-done` → 下一步 R4 |
+| 阶段 | `P1-R7-done` → 下一步 R8 |
 | 上次更新 | 2026-07-23 |
-| 上次会话摘要 | 完成 R3 入岛仪式；多阶段浏览器截图验收；准备 commit |
+| 上次会话摘要 | 自驱完成 R4–R7（Presence、双区域、昼夜、空间记忆） |
 | 阻塞 | 无 |
 | 语言 | 仅简体中文 |
-| 当前年龄档（产品设定） | 2.0–2.5（触碰与奇迹） |
 | 本地预览 | http://localhost:3000 |
+| 自驱 | 开（用户说停才停） |
 
 ---
 
 ## 现在真实存在的东西
 
-- [x] 持续演进 OS
-- [x] Next.js 应用 + 品牌第一屏
-- [x] 入岛仪式（夜→月光聚合→芽芽→岛苏醒）
-- [ ] 芽芽 Presence v0（R4）
-- [ ] 玩法 / 家长模式
+- [x] OS + Next.js + 品牌 + 入岛仪式
+- [x] 芽芽 Presence（欢迎/呼唤/微表情/昵称占位）
+- [x] 花园 / 潮汐滩探索 + 回小岛
+- [x] 昼夜氛围（点月亮）+ 轻音床
+- [x] 花园种花 / 潮汐印记 localStorage 持久化
+- [ ] R8+ 正式玩法与家长模式等
 
 ---
 
 ## 进行中
 
-无
+无（即将自驱进入 R8）
 
 ---
 
 ## 已完成（带证据）
 
-| 项 | 证据 | 日期 |
-|----|------|------|
-| **R1** | `evidence/20260723-R1-*`；`1f96b73` | 2026-07-23 |
-| **R2** | `evidence/20260723-R2-*`；`0005fd0` | 2026-07-23 |
-| **R3** | `evidence/20260723-R3-{gather,sprout,awaken,alive,auto-alive}.png` + notes；`npm run build` 通过 | 2026-07-23 |
+| 项 | 证据 / commit |
+|----|----------------|
+| R1–R3 | 早期 commits + evidence |
+| R4 | `8e20ceb` + `evidence/20260723-R4-*` |
+| R5 | `5b1bb99` + `evidence/20260723-R5-*` |
+| R6 | `385036f` + `evidence/20260723-R6-*` |
+| R7 | 本轮 + `evidence/20260723-R7-*` |
 
 ---
 
 ## 疗愈日志
 
-- 客户端水合前截图易拍到 boot/night → `useLayoutEffect` + 等 `data-phase!==boot`；引入 `scripts/evidence-shot.mjs`
-- 冻结阶段用 `?at=` 便于验收关键帧
+- 并行 `next build` 易弄脏 `.next` → 验收改走热更新 + curl 200，必要时再重启
+- 自驱授权写入 DECISIONS / Rule
 
 ---
 
 ## 进化笔记
 
-- 本轮学到：动效验收需要「等水合」的真浏览器脚本，单次 headless 秒开不够
-- 易碎点：dev indicator「N」角标会进截图 → `devIndicators: false`
-- 流程：证据脚本可复用于后续里程碑
-
----
-
-## 用户验证反馈（最新）
-
-> 建议你打开 http://localhost:3000 完整看一遍约 5 秒入岛仪式
-
-—
+- 本轮学到：自驱要「一项一提交」才能在长跑中回滚
+- 易碎点：commit message 勿口误（R6 信息含 typo，已记录不 amend）
+- 下一步：R8 把花园升级为有进入仪式的感官玩法
 
 ---
 
 ## 下一会话第一句指令
 
 ```text
-你是 Lunara 研发团队。先读 PROMPT.md、STATE.md、ROADMAP.md、DECISIONS.md、VERIFY.md、LOOP.md。
-只做 R4：芽芽 Presence v0——呼吸、欢迎、空闲微表情；可呼唤；本地记住孩子昵称（可先占位）；对白简体中文。不要做岛屿多区域探索（R5）。
-完成门禁：浏览器真实操作并截图 evidence/ → 更新 STATE → 勾选 R4 → 一次 git commit。
-失败按 LOOP 疗愈。禁止扩 scope。
+自驱继续：只做 ROADMAP 下一项未完成任务。先读 STATE/ROADMAP/VERIFY/LOOP。浏览器验收后 commit，再自动下一项。用户未说停不要停。
 ```
-
----
-
-## 风险与提醒
-
-- 未要求前不要 `git push`。

@@ -5,6 +5,13 @@ import { getChildName } from "@/lib/childName";
 import { ensureAmbient, setAmbientForAtmosphere } from "@/world/ambient";
 import type { Atmosphere } from "@/world/atmosphere";
 import { ATMOSPHERE_LABEL, nextAtmosphere } from "@/world/atmosphere";
+import {
+  addGardenBloom,
+  addTideMark,
+  loadMemory,
+  saveMemory,
+  type WorldMemory,
+} from "@/world/memory";
 import { PlaceScene } from "@/world/PlaceScene";
 import type { PlaceId } from "@/world/places";
 import styles from "./MoonIsland.module.css";
@@ -74,6 +81,7 @@ export function MoonIsland() {
   const [booted, setBooted] = useState(false);
   const [place, setPlace] = useState<PlaceId>("home");
   const [atmosphere, setAtmosphere] = useState<Atmosphere>("night");
+  const [memory, setMemory] = useState<WorldMemory>({ gardenBlooms: [], tideMarks: 0, updatedAt: 0 });
   const [name, setName] = useState("宝贝");
   const [mood, setMood] = useState<YaYaMood>("welcome");
   const idleTimer = useRef<number | null>(null);
@@ -120,6 +128,24 @@ export function MoonIsland() {
     });
   }, [phase]);
 
+  const plantBloom = useCallback((x: number, y: number) => {
+    setMemory((prev) => {
+      const next = addGardenBloom(prev, x, Math.min(82, Math.max(28, y)));
+      saveMemory(next);
+      return next;
+    });
+    setMood("happy");
+  }, []);
+
+  const touchTide = useCallback(() => {
+    setMemory((prev) => {
+      const next = addTideMark(prev);
+      saveMemory(next);
+      return next;
+    });
+    setMood("happy");
+  }, []);
+
   const goPlace = useCallback(
     (next: PlaceId) => {
       if (phase !== "alive" && next !== "home") return;
@@ -138,6 +164,7 @@ export function MoonIsland() {
     const frozen = readFrozenPhase();
     const startPlace = readStartPlace();
     setName(getChildName());
+    setMemory(loadMemory());
 
     if (frozen) {
       setPhase(frozen);
@@ -186,9 +213,13 @@ export function MoonIsland() {
       <PlaceScene
         place={place}
         atmosphere={atmosphere}
+        blooms={memory.gardenBlooms}
+        tideMarks={memory.tideMarks}
         onHome={() => goPlace("home")}
         onCallYaya={callYaya}
         onCycleSky={cycleSky}
+        onPlant={plantBloom}
+        onTideTouch={touchTide}
         line={line}
       />
     );
