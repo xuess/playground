@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { Atmosphere } from "@/world/atmosphere";
 import type { Bloom } from "@/world/memory";
 import styles from "./PlaceScene.module.css";
@@ -17,6 +18,8 @@ type Props = {
   line: string;
 };
 
+type Splash = { id: number; x: number; y: number };
+
 export function PlaceScene({
   place,
   atmosphere,
@@ -29,11 +32,20 @@ export function PlaceScene({
   onTideTouch,
   line,
 }: Props) {
+  const [splashes, setSplashes] = useState<Splash[]>([]);
   const title = place === "garden" ? "月光花园" : "潮汐滩";
   const tip =
     place === "garden"
       ? "摸摸空地，会开一朵只属于你的花。"
       : "摸摸潮水，留下闪亮的小印记。";
+
+  const spawnSplash = (x: number, y: number) => {
+    const id = Date.now() + Math.random();
+    setSplashes((s) => [...s.slice(-5), { id, x, y }]);
+    window.setTimeout(() => {
+      setSplashes((s) => s.filter((p) => p.id !== id));
+    }, 900);
+  };
 
   return (
     <section
@@ -50,7 +62,10 @@ export function PlaceScene({
         const x = ((e.clientX - rect.left) / rect.width) * 100;
         const y = ((e.clientY - rect.top) / rect.height) * 100;
         if (place === "garden") onPlant(x, y);
-        else onTideTouch();
+        else {
+          spawnSplash(x, Math.min(88, Math.max(55, y)));
+          onTideTouch();
+        }
       }}
     >
       <div className={styles.wash} aria-hidden />
@@ -73,12 +88,23 @@ export function PlaceScene({
         <div className={styles.waves} aria-hidden>
           <span className={styles.wave} />
           <span className={`${styles.wave} ${styles.waveB}`} />
-          {Array.from({ length: tideMarks }).map((_, i) => (
+          {Array.from({ length: Math.min(tideMarks, 12) }).map((_, i) => (
             <span
               key={`m-${i}`}
               className={styles.tideMark}
-              style={{ left: `${18 + i * 6}%`, bottom: `${14 + (i % 3) * 4}%` }}
+              style={{
+                left: `${12 + ((i * 17) % 76)}%`,
+                bottom: `${12 + (i % 4) * 5}%`,
+              }}
               data-tide-mark="true"
+            />
+          ))}
+          {splashes.map((s) => (
+            <span
+              key={s.id}
+              className={styles.tideSplash}
+              style={{ left: `${s.x}%`, top: `${s.y}%` }}
+              data-tide-splash="true"
             />
           ))}
         </div>
@@ -109,7 +135,7 @@ export function PlaceScene({
         <p className={styles.tip}>{tip}</p>
       </header>
 
-      <p className={styles.line} aria-live="polite">
+      <p className={styles.line} aria-live="polite" data-place-line>
         {line}
       </p>
 

@@ -78,11 +78,24 @@
 
 .tideMark {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: radial-gradient(circle, #e8f6ff, #7eb6d9);
-  box-shadow: 0 0 10px rgba(180, 220, 235, 0.55);
+  box-shadow: 0 0 14px rgba(180, 220, 235, 0.7);
+  animation: markPop 0.55s ease-out both;
+}
+
+.tideSplash {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid rgba(220, 245, 255, 0.75);
+  box-shadow: 0 0 18px rgba(180, 220, 235, 0.55);
+  animation: splashRing 0.85s ease-out forwards;
+  pointer-events: none;
 }
 
 .wave {
@@ -139,6 +152,7 @@
 .brand {
   position: relative;
   z-index: 4;
+  pointer-events: none;
   text-align: center;
   margin-top: -18vh;
   padding: var(--space-md);
@@ -272,6 +286,32 @@
   }
   50% {
     transform: translateY(-10px) scaleX(1.03);
+  }
+}
+
+@keyframes markPop {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes splashRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
   }
 }
 
