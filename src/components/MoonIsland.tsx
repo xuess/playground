@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getChildName } from "@/lib/childName";
+import { PlaceScene } from "@/world/PlaceScene";
+import type { PlaceId } from "@/world/places";
 import styles from "./MoonIsland.module.css";
 
 export type RitualPhase = "night" | "gather" | "sprout" | "awaken" | "alive";
@@ -31,7 +33,24 @@ function readFrozenPhase(): RitualPhase | null {
   return null;
 }
 
-function moodLine(mood: YaYaMood, name: string): string {
+function readStartPlace(): PlaceId {
+  if (typeof window === "undefined") return "home";
+  const p = new URLSearchParams(window.location.search).get("place");
+  if (p === "garden" || p === "tide" || p === "home") return p;
+  return "home";
+}
+
+function moodLine(mood: YaYaMood, name: string, place: PlaceId): string {
+  if (place === "garden") {
+    if (mood === "happy") return `花园里也听得到你，${name}。`;
+    if (mood === "welcome") return `${name}，花园在轻轻香。`;
+    return "花朵好像在看你。";
+  }
+  if (place === "tide") {
+    if (mood === "happy") return `潮水也说：嗯，听到啦。`;
+    if (mood === "welcome") return `${name}，潮汐滩到了。`;
+    return "听听潮水，一来一回。";
+  }
   switch (mood) {
     case "welcome":
       return `${name}，你好呀。我是芽芽。`;
@@ -43,17 +62,14 @@ function moodLine(mood: YaYaMood, name: string): string {
       return "芽芽有一点点困……你还在就好。";
     case "idle":
     default:
-      return "摸摸我，或者再叫我一声。";
+      return "摸摸我，或者去左边花园、右边潮汐滩看看。";
   }
 }
 
-/**
- * R3 入岛仪式 + R4 芽芽 Presence。
- * 验收：/?at=alive 跳过仪式；点击芽芽可呼唤。
- */
 export function MoonIsland() {
   const [phase, setPhase] = useState<RitualPhase>("night");
   const [booted, setBooted] = useState(false);
+  const [place, setPlace] = useState<PlaceId>("home");
   const [name, setName] = useState("宝贝");
   const [mood, setMood] = useState<YaYaMood>("welcome");
   const idleTimer = useRef<number | null>(null);
@@ -87,12 +103,28 @@ export function MoonIsland() {
     }, 480);
   }, [phase, clearTimers, scheduleIdle]);
 
+  const goPlace = useCallback(
+    (next: PlaceId) => {
+      if (phase !== "alive" && next !== "home") return;
+      setPlace(next);
+      setMood("welcome");
+      clearTimers();
+      moodTimer.current = window.setTimeout(() => {
+        setMood("idle");
+        scheduleIdle();
+      }, 2600);
+    },
+    [phase, clearTimers, scheduleIdle],
+  );
+
   useLayoutEffect(() => {
     const frozen = readFrozenPhase();
+    const startPlace = readStartPlace();
     setName(getChildName());
 
     if (frozen) {
       setPhase(frozen);
+      if (frozen === "alive") setPlace(startPlace);
       setBooted(true);
       return;
     }
@@ -125,14 +157,26 @@ export function MoonIsland() {
     );
   }
 
-  const line = phase === "alive" ? moodLine(mood, name) : RITUAL_COPY[phase];
   const presenceOn = phase === "alive";
+  const line = presenceOn ? moodLine(mood, name, place) : RITUAL_COPY[phase];
+
+  if (presenceOn && (place === "garden" || place === "tide")) {
+    return (
+      <PlaceScene
+        place={place}
+        onHome={() => goPlace("home")}
+        onCallYaya={callYaya}
+        line={line}
+      />
+    );
+  }
 
   return (
     <section
       className={`${styles.island} ${styles[`phase_${phase}`]} ${presenceOn ? styles[`mood_${mood}`] : ""}`}
       aria-label="月芽岛"
       data-phase={phase}
+      data-place={place}
       data-mood={presenceOn ? mood : undefined}
     >
       <div className={styles.veil} aria-hidden />
@@ -159,6 +203,27 @@ export function MoonIsland() {
         <div className={styles.hillFar} />
         <div className={styles.hillNear} />
       </div>
+
+      {presenceOn ? (
+        <>
+          <button
+            type="button"
+            className={`${styles.portal} ${styles.portalGarden}`}
+            data-portal="garden"
+            onClick={() => goPlace("garden")}
+          >
+            花园
+          </button>
+          <button
+            type="button"
+            className={`${styles.portal} ${styles.portalTide}`}
+            data-portal="tide"
+            onClick={() => goPlace("tide")}
+          >
+            潮汐
+          </button>
+        </>
+      ) : null}
 
       <button
         type="button"

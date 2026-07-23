@@ -325,6 +325,37 @@
   background: rgba(239, 211, 106, 0.18);
 }
 
+.portal {
+  position: absolute;
+  z-index: 4;
+  bottom: 34%;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 230, 0.18);
+  background: rgba(12, 20, 32, 0.35);
+  color: rgba(244, 240, 230, 0.88);
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+.portalGarden {
+  left: 8%;
+}
+
+.portalTide {
+  right: 8%;
+  left: auto;
+}
+
+.portal:active {
+  transform: scale(0.96);
+  background: rgba(239, 211, 106, 0.16);
+}
+
 /* Presence moods（仅 alive） */
 .mood_welcome .sproutFace,
 .mood_happy .sproutFace,
