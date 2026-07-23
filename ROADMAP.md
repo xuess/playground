@@ -259,9 +259,11 @@
 - [x] **R209** package.json 增加 smoke:portals 脚本说明到 README
 - [x] **R210** 跑 smoke:r37 + smoke:portals 双绿
 - [x] **R211** YEAR_ROADMAP 回写；冒烟再跑
-- [ ] **R212** 主岛 data-stars 初始为数字（浏览器真点）
-- [ ] **R213** 主岛 data-vault 初始为数字（浏览器真点）
-- [ ] **R214** smoke:portals 再跑一轮
+- [x] **R212** 主岛 data-stars 初始为数字（浏览器真点）
+- [x] **R213** 主岛 data-vault 初始为数字（浏览器真点）
+- [x] **R214** smoke:portals 再跑一轮
+- [ ] **R215** 总结本轮打磨写入 STATE 进化笔记
+- [ ] **R216** YEAR_ROADMAP 回写至 R214
 
 - 多用户账号体系 / 云端社交
 
