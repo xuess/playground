@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { loadMuted, setMuted } from "@/world/ambient";
 import { buildParentStories } from "@/parent/stories";
 import { getAgeProfile, saveAgeBand, type AgeBand } from "@/age/engine";
 import { getChildName, setChildName } from "@/lib/childName";
@@ -21,6 +22,7 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
   const [name, setName] = useState(getChildName());
   const [minutes, setMinutes] = useState(20);
   const [quiet, setQuiet] = useState(false);
+  const [muteAll, setMuteAll] = useState(false);
   const [err, setErr] = useState("");
 
   if (!open) return null;
@@ -33,6 +35,7 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
       if (next === "1234") {
         setStep("panel");
         setDigits("");
+        setMuteAll(loadMuted());
       } else {
         setErr("不对哦，再试试（默认 1234）");
         setDigits("");
@@ -137,6 +140,15 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
           <label className={styles.check}>
             <input
               type="checkbox"
+              checked={muteAll}
+              data-parent-mute
+              onChange={(e) => setMuteAll(e.target.checked)}
+            />
+            静音：关闭氛围音与交互音
+          </label>
+          <label className={styles.check}>
+            <input
+              type="checkbox"
               checked={quiet}
               data-parent-quiet
               onChange={(e) => setQuiet(e.target.checked)}
@@ -147,7 +159,15 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
           <a className={styles.link} href="/privacy" data-privacy-link>
             阅读隐私与安全说明
           </a>
-          <button type="button" className={styles.save} data-parent-save onClick={save}>
+          <button
+            type="button"
+            className={styles.save}
+            data-parent-save
+            onClick={() => {
+              setMuted(muteAll);
+              save();
+            }}
+          >
             保存
           </button>
           <button type="button" className={styles.link} onClick={onClose}>
