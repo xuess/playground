@@ -4,19 +4,14 @@
 
 ## Now
 
-- **阶段**：R1–R254 完成；**R255 进行中**（双冒烟）
+- **阶段**：R1–R255 完成；**R256 进行中**（冷启动 muted/quiet=0）
 - **产品**：Lunara · 月芽 — 外置记忆 OS + 主岛世界（芽芽）
 - **预览**：`http://localhost:3000`（`/?at=alive` 可跳过仪式）
 - **自驱**：授权写在 `DECISIONS.md`；用户不说「停」就继续打磨与真测；每项里程碑验收后 commit（勿 push）
-- **本地**：ahead **196**（未 push）；下一句：双冒烟再绿 → 冷启动 muted/quiet
-
-## Done this session（摘）
-
-- R239–R254：a11y/ways、安静/静音开关与 tip、YEAR/STATE
 
 ## Open
 
-1. R255：双冒烟
+1. R256：清 localStorage 冷启动 data-muted=0 data-quiet=0
 2. 勿 push，除非用户明确要求
 
 ## Blockers
