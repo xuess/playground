@@ -247,6 +247,7 @@ export function MoonIsland() {
       return next;
     });
     setMood("happy");
+    tipHoldUntil.current = Date.now() + 4000;
     setSoftTip(profile.shortCopy ? "花开了。" : "一朵花开了，给你。");
     window.setTimeout(() => setSoftTip(null), 2400);
     celebrate("first_bloom");
@@ -260,6 +261,7 @@ export function MoonIsland() {
       return next;
     });
     setMood("happy");
+    tipHoldUntil.current = Date.now() + 4000;
     setSoftTip(profile.shortCopy ? "亮印留下了。" : "潮水留下一颗小亮印。");
     window.setTimeout(() => setSoftTip(null), 2400);
   }, [profile.shortCopy]);
