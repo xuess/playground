@@ -159,10 +159,18 @@
 - [x] **R126** 进捉迷藏 transit「芽芽藏好啦」真点验收
 - [x] **R127** 点月亮连点三次昼夜循环一轮（night→dawn→day→night）
 - [x] **R128** 家长故事在无里程碑时仍有季节句（浏览器真点）
-- [~] **R129** smoke:r37 再跑一轮
-- [ ] **R130** 主岛 data-atmosphere 随月亮切换同步（浏览器真点）
-- [ ] **R131** 两岁档 shortCopy 下季节 tip 仍可见（浏览器真点）
-- [ ] **R132** YEAR_ROADMAP 回写至 R129；冒烟再跑
+- [x] **R129** smoke:r37 再跑一轮
+- [x] **R130** 主岛 data-atmosphere 随月亮切换同步（浏览器真点）
+- [x] **R131** 两岁档 shortCopy 下季节 tip 仍可见（浏览器真点）
+- [x] **R132** YEAR_ROADMAP 回写至 R129；冒烟再跑
+- [x] **R133** 花园 data-blooms 开花后数字增加（浏览器真点）
+- [x] **R134** 潮汐 data-tide-marks 留印后数字增加（浏览器真点）
+- [x] **R135** 挂画 data-doodle 数量与 vault 可见性抽检
+- [x] **R136** smoke:r37 再跑一轮
+- [ ] **R137** 主岛 data-stars 随里程碑增加（浏览器真点）
+- [ ] **R138** 打开跟芽芽走后 data-ways=true（浏览器真点）
+- [ ] **R139** 收起跟芽芽走后 data-ways 消失（浏览器真点）
+- [ ] **R140** YEAR_ROADMAP 回写；冒烟再跑
 
 - 多用户账号体系 / 云端社交
 
