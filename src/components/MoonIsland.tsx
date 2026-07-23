@@ -342,7 +342,10 @@ export function MoonIsland() {
     return (
       <CloudStudio
         onHome={() => goPlace("home")}
-        onSave={(dataUrl) => setDoodles(saveDoodle(dataUrl))}
+        onSave={(dataUrl) => {
+          setDoodles(saveDoodle(dataUrl));
+          celebrate("first_draw");
+        }}
       />
     );
   }

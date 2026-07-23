@@ -384,7 +384,7 @@
   position: absolute;
   z-index: 5;
   left: 50%;
-  bottom: 22%;
+  bottom: 14%;
   translate: -50% 0;
   min-height: var(--touch-min);
   padding: 0.55rem 1.2rem;
@@ -401,7 +401,7 @@
   position: absolute;
   z-index: 5;
   left: 50%;
-  bottom: 30%;
+  top: 42%;
   translate: -50% 0;
   display: flex;
   flex-wrap: wrap;
@@ -461,13 +461,13 @@
 .doodleFrame {
   position: absolute;
   z-index: 3;
-  width: 56px;
-  height: 42px;
+  width: min(22vw, 110px);
+  height: min(16vw, 82px);
   object-fit: cover;
-  border-radius: 8px;
-  border: 2px solid rgba(244, 240, 230, 0.65);
-  box-shadow: 0 6px 18px rgba(7, 13, 24, 0.35);
-  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  border: 3px solid rgba(244, 240, 230, 0.75);
+  box-shadow: 0 8px 24px rgba(7, 13, 24, 0.4);
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .ripple {
