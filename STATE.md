@@ -4,15 +4,15 @@
 
 ## Now
 
-- **阶段**：R1–R264 完成；**R265 进行中**（smoke:r37）
+- **阶段**：R1–R267 完成；**R268 进行中**（smoke:portals）
 - **产品**：Lunara · 月芽 — 外置记忆 OS + 主岛世界（芽芽）
 - **预览**：`http://localhost:3000`（`/?at=alive` 可跳过仪式）
 - **自驱**：授权写在 `DECISIONS.md`；用户不说「停」就继续打磨与真测；每项里程碑验收后 commit（勿 push）
-- **证据**：`evidence/20260723-R263-moon.png`、`evidence/20260723-R264-atmosphere.png`（night→dawn→day）
+- **证据**：`evidence/20260723-R266-age2-no-call.png`、`evidence/20260723-R267-age5-call.png`
 
 ## Open
 
-1. R265：smoke:r37
+1. R268：smoke:portals
 2. 勿 push，除非用户明确要求
 
 ## Blockers
