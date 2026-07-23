@@ -464,6 +464,12 @@
   min-width: 10rem;
 }
 
+.ageSparse .ripple {
+  width: 36px;
+  height: 36px;
+  border-width: 3px;
+}
+
 .ageRich .hint {
   font-size: 0.98rem;
 }
