@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { playMelodyNote } from "@/world/ambient";
 import styles from "./SongNight.module.css";
 
@@ -21,6 +21,7 @@ const ORBS = [
 
 export function SongNight({ onHome, onNote, onSaveMelody, line }: Props) {
   const seq = useRef<number[]>([]);
+  const [nudge, setNudge] = useState<string | null>(null);
 
   return (
     <section className={styles.scene} aria-label="声之夜" data-place="song">
@@ -43,14 +44,15 @@ export function SongNight({ onHome, onNote, onSaveMelody, line }: Props) {
             onClick={() => {
               playMelodyNote(orb.i);
               seq.current = [...seq.current, orb.i].slice(-12);
+              setNudge(null);
               onNote?.();
             }}
           />
         ))}
       </div>
 
-      <p className={styles.line} aria-live="polite">
-        {line}
+      <p className={styles.line} aria-live="polite" data-song-line>
+        {nudge ?? line}
       </p>
 
       <button
@@ -58,6 +60,10 @@ export function SongNight({ onHome, onNote, onSaveMelody, line }: Props) {
         className={styles.homeBtn}
         data-home="true"
         onClick={() => {
+          if (seq.current.length < 2) {
+            setNudge("再摸摸一两个光点，就可以带回小岛啦。");
+            return;
+          }
           onSaveMelody?.(seq.current);
           onHome();
         }}
