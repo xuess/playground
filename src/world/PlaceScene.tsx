@@ -39,7 +39,9 @@ export function PlaceScene({
       ? blooms.length === 0
         ? "空地上摸摸，会开一朵花。"
         : "摸摸空地，会开一朵只属于你的花。"
-      : "摸摸潮水，留下闪亮的小印记。";
+      : tideMarks === 0
+        ? "摸摸潮水，留下小亮印。"
+        : "摸摸潮水，留下闪亮的小印记。";
 
   const spawnSplash = (x: number, y: number) => {
     const id = Date.now() + Math.random();
@@ -134,7 +136,9 @@ export function PlaceScene({
       <header className={styles.brand}>
         <p className={styles.kicker}>Lunara</p>
         <h1 className={styles.title}>{title}</h1>
-        <p className={styles.tip}>{tip}</p>
+        <p className={styles.tip} data-place-tip>
+          {tip}
+        </p>
       </header>
 
       <p className={styles.line} aria-live="polite" data-place-line>
