@@ -298,10 +298,9 @@
 - [x] **R279** 挂画 Esc 收起（浏览器真按）
 - [x] **R281** smoke:r37 再跑一轮
 - [x] **R282** data-stars 为数字且 ≥0
-- [x] **R283** data-vault 为数字且 ≥0
-- [~] **R284** smoke:portals 再跑一轮
-- [ ] **R285** YEAR_ROADMAP 回写至 R284
-- [ ] **R286** STATE 刷新 ahead
+- [x] **R284** smoke:portals 再跑一轮
+- [x] **R285** YEAR_ROADMAP 回写至 R284
+- [~] **R286** STATE 刷新 ahead
 - [ ] **R287** 潮汐涟漪后 data-tide-marks 增加
 - [ ] **R288** 花园开花后 data-blooms 增加（若有）
 - [ ] **R289** smoke:r37 + smoke:portals 双绿
