@@ -130,6 +130,7 @@ export function MoonIsland() {
   const [season, setSeason] = useState<SeasonId>("spring");
   const [quietOn, setQuietOn] = useState(false);
   const waysIntroSaid = useRef(false);
+  const seekFoundRef = useRef(false);
   const brandTaps = useRef(0);
   const brandTimer = useRef<number | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
@@ -373,12 +374,18 @@ export function MoonIsland() {
       }
       if (leavingSeek) {
         playSoftWhoosh();
-        setTransit("芽芽又笑嘻嘻回来了。");
+        const justFound = seekFoundRef.current;
+        seekFoundRef.current = false;
+        setTransit(justFound ? "找到啦，一起回家。" : "芽芽又笑嘻嘻回来了。");
         window.setTimeout(() => {
           setPlace("home");
           setTransit(null);
-          setMood("idle");
+          setMood(justFound ? "happy" : "idle");
           scheduleIdle();
+          if (justFound) {
+            setSoftTip(profile.shortCopy ? "找到啦！" : "你找到芽芽啦，真棒。");
+            window.setTimeout(() => setSoftTip(null), 3200);
+          }
         }, 1000);
         return;
       }
@@ -390,7 +397,7 @@ export function MoonIsland() {
         scheduleIdle();
       }, 2600);
     },
-    [phase, place, clearTimers, scheduleIdle],
+    [phase, place, clearTimers, scheduleIdle, profile.shortCopy],
   );
 
   useLayoutEffect(() => {
@@ -546,6 +553,7 @@ export function MoonIsland() {
       <ShadowSeek
         onHome={() => goPlace("home")}
         onFound={() => {
+          seekFoundRef.current = true;
           setMood("happy");
           playBloomChime();
           celebrate("first_find");
