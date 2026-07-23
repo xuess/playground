@@ -270,8 +270,8 @@
 - [x] **R240** 跟芽芽走收起后 mood 回 idle（浏览器真点）
 - [x] **R241** smoke:r37 再跑一轮
 - [x] **R243** 收起 ways 后 data-ways 消失（浏览器真点）
-- [~] **R244** 展开 ways 时 data-mood=listening
-- [ ] **R245** YEAR_ROADMAP 回写至 R244
+- [x] **R244** 展开 ways 时 data-mood=listening
+- [~] **R245** YEAR_ROADMAP 回写至 R244
 - [ ] **R246** STATE 刷新 ahead 与下一句
 - [ ] **R247** 安静时段 data-quiet=1 可见（parent 真开）
 - [ ] **R248** 静音后 data-muted=1（家长保存）
