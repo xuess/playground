@@ -129,6 +129,7 @@ export function MoonIsland() {
   const [viewingDoodle, setViewingDoodle] = useState<Doodle | null>(null);
   const [season, setSeason] = useState<SeasonId>("spring");
   const [quietOn, setQuietOn] = useState(false);
+  const waysIntroSaid = useRef(false);
   const brandTaps = useRef(0);
   const brandTimer = useRef<number | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
@@ -676,6 +677,11 @@ export function MoonIsland() {
                 if (next) {
                   clearTimers();
                   setMood("listening");
+                  if (!waysIntroSaid.current) {
+                    waysIntroSaid.current = true;
+                    setSoftTip(profile.sparseUi ? "选一个地方，去玩。" : "跟我走吧，选一个想去的地方。");
+                    window.setTimeout(() => setSoftTip(null), 3200);
+                  }
                 } else {
                   setMood("idle");
                   scheduleIdle();
