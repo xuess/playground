@@ -505,6 +505,7 @@ export function MoonIsland() {
     return (
       <CloudStudio
         onHome={() => goPlace("home")}
+        thickDefault={profile.sparseUi}
         onSave={(dataUrl) => {
           setDoodles(saveDoodle(dataUrl));
           celebrate("first_draw");

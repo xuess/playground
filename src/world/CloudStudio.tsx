@@ -7,15 +7,17 @@ import styles from "./CloudStudio.module.css";
 type Props = {
   onHome: () => void;
   onSave: (dataUrl: string) => void;
+  /** 两岁档默认更粗的笔 */
+  thickDefault?: boolean;
 };
 
 const COLORS = ["#efd36a", "#e59b62", "#7f9e9a", "#f4f0e6", "#6a8564"];
 
-export function CloudStudio({ onHome, onSave }: Props) {
+export function CloudStudio({ onHome, onSave, thickDefault = false }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const [color, setColor] = useState(COLORS[0]);
-  const [brush, setBrush] = useState<12 | 22 | 34>(22);
+  const [brush, setBrush] = useState<12 | 22 | 34>(thickDefault ? 34 : 22);
   const [dirty, setDirty] = useState(false);
 
   useEffect(() => {
