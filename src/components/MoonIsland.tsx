@@ -459,6 +459,7 @@ export function MoonIsland() {
     const tip = isBirthdayToday(loadBirthday())
       ? birthdayLine(name)
       : seasonLine(season);
+    tipHoldUntil.current = Date.now() + 6000;
     setSoftTip(tip);
     const t = window.setTimeout(() => setSoftTip(null), 4800);
     return () => window.clearTimeout(t);
@@ -494,7 +495,7 @@ export function MoonIsland() {
   }, [phase, parentOpen]);
 
   useEffect(() => {
-    if (phase !== "alive" || parentOpen || place !== "home" || showWays) return;
+    if (phase !== "alive" || parentOpen || place !== "home" || showWays || softTip) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const delay = quietOn ? 22000 : 14000;
     const gurgle = window.setTimeout(() => {
@@ -512,7 +513,7 @@ export function MoonIsland() {
       }, quietOn ? 1800 : 2800);
     }, delay);
     return () => window.clearTimeout(gurgle);
-  }, [phase, parentOpen, place, showWays, profile.shortCopy, quietOn, atmosphere]);
+  }, [phase, parentOpen, place, showWays, profile.shortCopy, quietOn, atmosphere, softTip]);
 
   const closeDoodleViewer = useCallback(() => {
     setViewingDoodle(null);
