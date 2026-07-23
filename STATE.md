@@ -4,19 +4,19 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R107 完成；R108 进行中 |
+| 阶段 | R1–R108 完成；R109 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~115，未 push |
-| 最新 | R107：潮印 tip 持有期内不被咕哝盖住 |
+| git | ahead ~116，未 push |
+| 最新 | R108：YEAR_ROADMAP 回写至 R107，smoke 全绿 |
 
 ## 证据
 
-- `evidence/20260723-R107-tide-tip.png`
-- `evidence/20260723-R107-report.json`
+- `evidence/20260723-R108-smoke.json`
+- `YEAR_ROADMAP.md`
 
 ## 下一句
 
 ```text
-自驱继续 R108：YEAR_ROADMAP + smoke。未说停不要停。
+自驱继续 R109：开花 tip 持有期。浏览器真测+commit。未说停不要停。
 ```
