@@ -9,16 +9,25 @@ type Props = {
   onSave: (dataUrl: string) => void;
   /** 两岁档默认更粗的笔 */
   thickDefault?: boolean;
+  /** 岛上尚无挂画时用更短引导 */
+  emptyIsland?: boolean;
 };
 
 const COLORS = ["#efd36a", "#e59b62", "#7f9e9a", "#f4f0e6", "#6a8564"];
 
-export function CloudStudio({ onHome, onSave, thickDefault = false }: Props) {
+export function CloudStudio({ onHome, onSave, thickDefault = false, emptyIsland = false }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const [color, setColor] = useState(COLORS[0]);
   const [brush, setBrush] = useState<12 | 22 | 34>(thickDefault ? 34 : 22);
   const [dirty, setDirty] = useState(false);
+  const tip = emptyIsland
+    ? thickDefault
+      ? "空白处画画。"
+      : "在空白处画画，画完可以挂回小岛。"
+    : thickDefault
+      ? "再画一幅。"
+      : "用手指在云上画画，画完可以挂回小岛。";
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -104,7 +113,9 @@ export function CloudStudio({ onHome, onSave, thickDefault = false }: Props) {
       <header className={styles.brand}>
         <p className={styles.kicker}>Lunara</p>
         <h1 className={styles.title}>云朵画室</h1>
-        <p className={styles.tip}>用手指在云上画画，画完可以挂回小岛。</p>
+        <p className={styles.tip} data-place-tip>
+          {tip}
+        </p>
       </header>
 
       <div className={styles.stage}>
