@@ -8,7 +8,13 @@
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
 | git | ahead ~174，未 push |
-| 最新 | R207–R211：smoke:portals 双轨回归入库 |
+| 最新 | R207：smoke:portals 全绿（声之夜先敲两音再回家） |
+
+## 证据
+
+- `evidence/20260723-R207-portals-roundtrip.png`
+- `evidence/20260723-R207-report.json`
+- `npm run smoke:portals`
 
 ## 下一句
 
