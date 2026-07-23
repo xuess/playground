@@ -266,9 +266,17 @@
 - [x] **R236** YEAR_ROADMAP 回写至 R235
 - [x] **R237** smoke:r37 + smoke:portals 双绿
 - [x] **R238** STATE 刷新 ahead 与下一句
-- [ ] **R239** 主岛 data-phase 与 aria-label 同时存在
+- [x] **R239** 主岛 data-phase 与 aria-label 同时存在
 - [ ] **R240** 跟芽芽走收起后 mood 回 idle（浏览器真点）
 - [ ] **R241** smoke:r37 再跑一轮
+- [ ] **R242** smoke:portals 再跑一轮
+- [ ] **R243** 收起 ways 后 data-ways 消失（浏览器真点）
+- [ ] **R244** 展开 ways 时 data-mood=listening
+- [ ] **R245** YEAR_ROADMAP 回写至 R244
+- [ ] **R246** STATE 刷新 ahead 与下一句
+- [ ] **R247** 安静时段 data-quiet=1 可见（parent 真开）
+- [ ] **R248** 静音后 data-muted=1（家长保存）
+- [ ] **R249** smoke:r37 + smoke:portals 双绿
 
 - 多用户账号体系 / 云端社交
 
