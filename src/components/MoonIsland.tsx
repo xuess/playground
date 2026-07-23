@@ -35,6 +35,7 @@ import { PlaceScene } from "@/world/PlaceScene";
 import { ShadowSeek } from "@/world/ShadowSeek";
 import { SongNight } from "@/world/SongNight";
 import type { PlaceId } from "@/world/places";
+import { readSeason, seasonLine, type SeasonId } from "@/world/season";
 import styles from "./MoonIsland.module.css";
 
 export type RitualPhase = "night" | "gather" | "sprout" | "awaken" | "alive";
@@ -122,11 +123,13 @@ export function MoonIsland() {
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
   const [showWays, setShowWays] = useState(false);
   const [viewingDoodle, setViewingDoodle] = useState<Doodle | null>(null);
+  const [season, setSeason] = useState<SeasonId>("spring");
   const brandTaps = useRef(0);
   const brandTimer = useRef<number | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
   const idleTimer = useRef<number | null>(null);
   const moodTimer = useRef<number | null>(null);
+  const seasonSaid = useRef(false);
 
   const clearTimers = useCallback(() => {
     if (idleTimer.current) window.clearTimeout(idleTimer.current);
@@ -278,6 +281,8 @@ export function MoonIsland() {
     setDoodles(loadDoodles());
     loadMuted();
     loadQuietHours();
+    const currentSeason = readSeason();
+    setSeason(currentSeason);
 
     if (frozen) {
       setPhase(frozen);
@@ -291,8 +296,6 @@ export function MoonIsland() {
     if (returning) {
       setPhase("alive");
       setPlace(startPlace);
-      setSoftTip("芽芽一直在这儿等你。");
-      window.setTimeout(() => setSoftTip(null), 3200);
       setBooted(true);
       return;
     }
@@ -312,6 +315,14 @@ export function MoonIsland() {
       /* ignore */
     }
   }, [phase]);
+
+  useEffect(() => {
+    if (phase !== "alive" || seasonSaid.current) return;
+    seasonSaid.current = true;
+    setSoftTip(seasonLine(season));
+    const t = window.setTimeout(() => setSoftTip(null), 4200);
+    return () => window.clearTimeout(t);
+  }, [phase, season]);
 
   useEffect(() => {
     if (phase !== "alive") return;
@@ -433,6 +444,7 @@ export function MoonIsland() {
       data-place={place}
       data-atmosphere={atmosphere}
       data-age={profile.band}
+      data-season={season}
       data-tone={profile.yayaTone}
       data-stars={milestones.length}
       data-vault={vault.length}
