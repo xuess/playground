@@ -39,3 +39,13 @@ npm run dev
 ## 当前进度
 
 见 [`STATE.md`](./STATE.md) 与 [`ROADMAP.md`](./ROADMAP.md)。
+
+
+## 冒烟回归
+
+```bash
+npm run smoke:r37
+npm run smoke:portals
+```
+
+需本机 Chrome，且 `npm run dev` 已在 http://localhost:3000 运行。

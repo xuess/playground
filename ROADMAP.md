@@ -254,8 +254,14 @@
 - [x] **R204** 进潮汐 portal 真点（age2）
 - [x] **R205** 进画室 portal 真点（age2）
 - [x] **R206** smoke:r37 再跑一轮
-- [ ] **R207** 全 portal 往返冒烟脚本草稿入库
-- [ ] **R208** YEAR_ROADMAP 回写；冒烟再跑
+- [x] **R207** 全 portal 往返冒烟脚本草稿入库
+- [x] **R208** YEAR_ROADMAP 回写；冒烟再跑
+- [x] **R209** package.json 增加 smoke:portals 脚本说明到 README
+- [x] **R210** 跑 smoke:r37 + smoke:portals 双绿
+- [x] **R211** YEAR_ROADMAP 回写；冒烟再跑
+- [ ] **R212** 主岛 data-stars 初始为数字（浏览器真点）
+- [ ] **R213** 主岛 data-vault 初始为数字（浏览器真点）
+- [ ] **R214** smoke:portals 再跑一轮
 
 - 多用户账号体系 / 云端社交
 
