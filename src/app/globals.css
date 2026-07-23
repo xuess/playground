@@ -1,0 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700&display=swap");
+
+:root {
+  /* Lunara · Magical Soft Realism */
+  --color-moon-milk: #f3efe6;
+  --color-moss: #5f7a5a;
+  --color-apricot: #e8a06a;
+  --color-night-indigo: #1a2744;
+  --color-deep-night: #0f1829;
+  --color-firefly: #f0d56a;
+  --color-mist: rgba(243, 239, 230, 0.12);
+  --color-glow: rgba(240, 213, 106, 0.35);
+
+  --font-display: "ZCOOL XiaoWei", "Songti SC", serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  --touch-min: 56px;
+  --radius-soft: 1.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-body);
+  color: var(--color-moon-milk);
+  background: var(--color-deep-night);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
