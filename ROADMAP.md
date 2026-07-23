@@ -273,9 +273,8 @@
 - [x] **R246** STATE 刷新 ahead 与下一句
 - [x] **R247** 安静时段 data-quiet=1 可见（parent 真开）
 - [x] **R248** 静音后 data-muted=1（家长保存）
-- [x] **R251** 取消安静后 data-quiet=0（家长保存）
-- [~] **R252** 静音 tip「声音先歇一会儿。」可见
-- [ ] **R253** YEAR_ROADMAP 回写至 R252
+- [x] **R252** 静音 tip「声音先歇一会儿。」可见
+- [~] **R253** YEAR_ROADMAP 回写至 R252
 - [ ] **R254** STATE 刷新 ahead
 - [ ] **R255** smoke:r37 + smoke:portals 双绿
 - [ ] **R256** 冷启动 data-muted=0 data-quiet=0（清 localStorage）

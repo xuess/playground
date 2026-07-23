@@ -4,15 +4,15 @@
 
 ## Now
 
-- **阶段**：R1–R251 完成；**R252 进行中**（静音 tip）
+- **阶段**：R1–R252 完成；**R253 进行中**（YEAR 回写）
 - **产品**：Lunara · 月芽 — 外置记忆 OS + 主岛世界（芽芽）
 - **预览**：`http://localhost:3000`（`/?at=alive` 可跳过仪式）
 - **自驱**：授权写在 `DECISIONS.md`；用户不说「停」就继续打磨与真测；每项里程碑验收后 commit（勿 push）
-- **证据**：`evidence/20260723-R251-unquiet.png`
+- **证据**：`evidence/20260723-R252-mute-tip.png`
 
 ## Open
 
-1. R252：静音 tip「声音先歇一会儿。」
+1. R253–R254：YEAR / STATE
 2. 勿 push，除非用户明确要求
 
 ## Blockers
