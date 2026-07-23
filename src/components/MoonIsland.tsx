@@ -484,16 +484,22 @@ export function MoonIsland() {
   useEffect(() => {
     if (phase !== "alive" || parentOpen || place !== "home" || showWays) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const delay = quietOn ? 22000 : 14000;
     const gurgle = window.setTimeout(() => {
-      setSoftTip((prev) => prev ?? (profile.shortCopy ? "……芽芽在。" : "我在这儿陪你。"));
+      const text = quietOn
+        ? "……"
+        : profile.shortCopy
+          ? "……芽芽在。"
+          : "我在这儿陪你。";
+      setSoftTip((prev) => prev ?? text);
       window.setTimeout(() => {
         setSoftTip((prev) =>
-          prev === "……芽芽在。" || prev === "我在这儿陪你。" ? null : prev,
+          prev === "……" || prev === "……芽芽在。" || prev === "我在这儿陪你。" ? null : prev,
         );
-      }, 2800);
-    }, 14000);
+      }, quietOn ? 1800 : 2800);
+    }, delay);
     return () => window.clearTimeout(gurgle);
-  }, [phase, parentOpen, place, showWays, profile.shortCopy]);
+  }, [phase, parentOpen, place, showWays, profile.shortCopy, quietOn]);
 
   if (!booted) {
     return (
