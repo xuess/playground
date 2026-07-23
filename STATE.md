@@ -4,19 +4,14 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R191 完成；R192 进行中 |
+| 阶段 | R1–R195 完成；R196 下一项待 ROADMAP 追加 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~167，未 push |
-| 最新 | R190–R191：安静关闭；VERIFY 与 smoke 对齐 |
-
-## 证据
-
-- `evidence/20260723-R190-quiet-off.png`
-- `evidence/20260723-R191-report.json`
+| git | ahead ~170，未 push |
+| 最新 | R192–R195：冒烟与外置 OS 文档对齐 |
 
 ## 下一句
 
 ```text
-自驱继续 R192：smoke。未说停不要停。
+自驱继续：读 ROADMAP 取下一项。浏览器真测+commit。未说停不要停。
 ```

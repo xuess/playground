@@ -242,7 +242,11 @@
 - [x] **R192** smoke:r37 再跑一轮
 - [x] **R193** LOOP.md 自愈环与当前流程一致（文档对齐）
 - [x] **R194** DECISIONS 自驱条款仍生效（文档对齐）
-- [~] **R195** YEAR_ROADMAP 回写；冒烟再跑
+- [x] **R195** YEAR_ROADMAP 回写；冒烟再跑
+- [ ] **R196** 主岛 data-phase=alive 冷启动抽检
+- [ ] **R197** 跟芽芽走打开后 portals ≥3（age2）
+- [ ] **R198** age5 portals 含 seek/song（浏览器真点）
+- [ ] **R199** smoke:r37 再跑一轮
 
 - 多用户账号体系 / 云端社交
 
