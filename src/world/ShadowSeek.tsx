@@ -34,6 +34,7 @@ export function ShadowSeek({ onHome, onFound }: Props) {
 
   return (
     <section className={styles.scene} aria-label="影子捉迷藏" data-place="seek" data-found={found ? "1" : "0"}>
+      {found ? <div className={styles.celebrate} data-seek-celebrate aria-hidden /> : null}
       <header className={styles.brand}>
         <p className={styles.kicker}>Lunara</p>
         <h1 className={styles.title}>影子捉迷藏</h1>
