@@ -1214,7 +1214,11 @@
   .sproutFace::before,
   .sproutFace::after,
   .sproutCore,
-  .sproutGlow {
+  .sproutGlow,
+  .transit,
+  .transitText,
+  .memoryStar,
+  .vaultNote {
     transition: none !important;
     animation: none !important;
   }

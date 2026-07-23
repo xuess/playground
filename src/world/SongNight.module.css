@@ -140,3 +140,10 @@
     transform: scale(1.08);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .orbHit {
+    animation: none !important;
+  }
+}

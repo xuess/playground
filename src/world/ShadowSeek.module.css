@@ -180,3 +180,12 @@
     opacity: 1;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .spot,
+  .miss,
+  .celebrate,
+  .yaya {
+    animation: none !important;
+  }
+}
