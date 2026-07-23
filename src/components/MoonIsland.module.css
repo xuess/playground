@@ -433,6 +433,11 @@
 
 .ageSparse .hint {
   font-size: 1.15rem;
+  bottom: max(5.5rem, calc(env(safe-area-inset-bottom) + 4.2rem));
+}
+
+.ageSparse .waysToggle {
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
 }
 
 .ageSparse .sprout {

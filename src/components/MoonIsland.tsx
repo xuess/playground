@@ -655,7 +655,7 @@ export function MoonIsland() {
         {festive ? `岛上升起一颗星：${festive}` : softTip ? softTip : line}
       </p>
 
-      {presenceOn ? (
+      {presenceOn && !profile.sparseUi ? (
         <button type="button" className={styles.callBtn} onClick={callYaya} data-call="true">
           叫芽芽
         </button>
