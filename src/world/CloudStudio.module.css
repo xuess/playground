@@ -71,8 +71,8 @@
 
 .swatch,
 .swatchOn {
-  width: 44px;
-  height: 44px;
+  width: max(48px, var(--touch-min));
+  height: max(48px, var(--touch-min));
   border-radius: 50%;
   border: 2px solid rgba(28, 42, 34, 0.15);
   cursor: pointer;

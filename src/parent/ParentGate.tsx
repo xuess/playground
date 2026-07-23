@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { loadMuted, setMuted } from "@/world/ambient";
+import { loadMuted, loadQuietHours, setMuted, setQuietHours } from "@/world/ambient";
 import { buildParentStories } from "@/parent/stories";
 import { getAgeProfile, saveAgeBand, type AgeBand } from "@/age/engine";
 import { getChildName, setChildName } from "@/lib/childName";
@@ -36,6 +36,17 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
         setStep("panel");
         setDigits("");
         setMuteAll(loadMuted());
+        setQuiet(loadQuietHours());
+        try {
+          const raw = window.localStorage.getItem("lunara.parent.v1");
+          if (raw) {
+            const parsed = JSON.parse(raw) as { minutes?: number; quiet?: boolean };
+            if (typeof parsed.minutes === "number") setMinutes(parsed.minutes);
+            if (typeof parsed.quiet === "boolean") setQuiet(parsed.quiet);
+          }
+        } catch {
+          /* ignore */
+        }
       } else {
         setErr("不对哦，再试试（默认 1234）");
         setDigits("");
@@ -50,6 +61,8 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
       "lunara.parent.v1",
       JSON.stringify({ minutes, quiet, updatedAt: Date.now() }),
     );
+    setMuted(muteAll);
+    setQuietHours(quiet);
     onSaved(band);
     onClose();
     setStep("gate");
@@ -153,7 +166,7 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
               data-parent-quiet
               onChange={(e) => setQuiet(e.target.checked)}
             />
-            安静时段：降低提示音量感（夜间更柔）
+            安静时段：压低环境音与交互音（夜间更柔）
           </label>
           <p className={styles.hint}>当前档位语气：{getAgeProfile(band).yayaTone}</p>
           <a className={styles.link} href="/privacy" data-privacy-link>

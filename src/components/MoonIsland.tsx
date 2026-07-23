@@ -5,7 +5,14 @@ import { packsForAge } from "@/content/packs";
 import { ParentGate } from "@/parent/ParentGate";
 import { getAgeProfile, loadAgeBand, welcomeByTone, type AgeProfile } from "@/age/engine";
 import { getChildName } from "@/lib/childName";
-import { ensureAmbient, playBloomChime, playSoftWhoosh, setAmbientForAtmosphere } from "@/world/ambient";
+import {
+  ensureAmbient,
+  loadMuted,
+  loadQuietHours,
+  playBloomChime,
+  playSoftWhoosh,
+  setAmbientForAtmosphere,
+} from "@/world/ambient";
 import type { Atmosphere } from "@/world/atmosphere";
 import { ATMOSPHERE_LABEL, nextAtmosphere } from "@/world/atmosphere";
 import { loadVault, saveMelody, type MelodyWork } from "@/world/vault";
@@ -268,10 +275,23 @@ export function MoonIsland() {
     setMilestones(loadMilestones());
     setVault(loadVault());
     setDoodles(loadDoodles());
+    loadMuted();
+    loadQuietHours();
 
     if (frozen) {
       setPhase(frozen);
       if (frozen === "alive") setPlace(startPlace);
+      setBooted(true);
+      return;
+    }
+
+    // 回访：跳过长仪式，直接苏醒（仍可用 ?at= 强制看仪式）
+    const returning = window.localStorage.getItem("lunara.visited.v1") === "1";
+    if (returning) {
+      setPhase("alive");
+      setPlace(startPlace);
+      setSoftTip("芽芽一直在这儿等你。");
+      window.setTimeout(() => setSoftTip(null), 3200);
       setBooted(true);
       return;
     }
@@ -282,6 +302,15 @@ export function MoonIsland() {
     );
     return () => timers.forEach((id) => window.clearTimeout(id));
   }, []);
+
+  useEffect(() => {
+    if (phase !== "alive") return;
+    try {
+      window.localStorage.setItem("lunara.visited.v1", "1");
+    } catch {
+      /* ignore */
+    }
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== "alive") return;
