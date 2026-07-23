@@ -485,6 +485,18 @@
   outline-offset: 3px;
 }
 
+.quietMode {
+  filter: saturate(0.88) brightness(0.92);
+}
+
+.quietMode .hint {
+  color: rgba(244, 240, 230, 0.55);
+}
+
+.quietMode .sproutGlow {
+  opacity: 0.65;
+}
+
 .hangings {
   position: absolute;
   inset: 0;

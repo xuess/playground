@@ -7,6 +7,7 @@ import { getAgeProfile, loadAgeBand, welcomeByTone, type AgeProfile } from "@/ag
 import { getChildName } from "@/lib/childName";
 import {
   ensureAmbient,
+  isQuietHours,
   loadMuted,
   loadQuietHours,
   playBloomChime,
@@ -126,6 +127,7 @@ export function MoonIsland() {
   const [showWays, setShowWays] = useState(false);
   const [viewingDoodle, setViewingDoodle] = useState<Doodle | null>(null);
   const [season, setSeason] = useState<SeasonId>("spring");
+  const [quietOn, setQuietOn] = useState(false);
   const brandTaps = useRef(0);
   const brandTimer = useRef<number | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
@@ -292,6 +294,7 @@ export function MoonIsland() {
     setDoodles(loadDoodles());
     loadMuted();
     loadQuietHours();
+    setQuietOn(isQuietHours());
     const currentSeason = readSeason();
     setSeason(currentSeason);
 
@@ -453,7 +456,7 @@ export function MoonIsland() {
   return (
     <>
     <section
-      className={`${styles.island} ${styles[`phase_${phase}`]} ${styles[`sky_${atmosphere}`]} ${presenceOn ? styles[`mood_${mood}`] : ""} ${profile.sparseUi ? styles.ageSparse : styles.ageRich}`}
+      className={`${styles.island} ${styles[`phase_${phase}`]} ${styles[`sky_${atmosphere}`]} ${presenceOn ? styles[`mood_${mood}`] : ""} ${profile.sparseUi ? styles.ageSparse : styles.ageRich} ${quietOn ? styles.quietMode : ""}`}
       aria-label="月芽岛"
       data-phase={phase}
       data-place={place}
@@ -461,6 +464,7 @@ export function MoonIsland() {
       data-age={profile.band}
       data-season={season}
       data-birthday={isBirthdayToday(loadBirthday()) ? "1" : "0"}
+      data-quiet={quietOn ? "1" : "0"}
       data-tone={profile.yayaTone}
       data-stars={milestones.length}
       data-vault={vault.length}
@@ -687,6 +691,8 @@ export function MoonIsland() {
       onSaved={(band) => {
         setProfile(getAgeProfile(band));
         setName(getChildName());
+        loadQuietHours();
+        setQuietOn(isQuietHours());
       }}
     />
     </>
