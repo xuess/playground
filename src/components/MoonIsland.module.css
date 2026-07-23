@@ -150,10 +150,54 @@
   bottom: 28%;
   left: 50%;
   translate: -50% 0;
-  width: 72px;
-  height: 72px;
+  width: max(72px, var(--touch-min));
+  height: max(72px, var(--touch-min));
   z-index: 3;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   animation: breathe 3.8s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sprout:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+.sprout:focus-visible {
+  outline: 3px solid rgba(239, 211, 106, 0.65);
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+
+.sproutFace {
+  position: absolute;
+  inset: 22px 18px 28px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.sproutFace::before,
+.sproutFace::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(60, 48, 28, 0.55);
+}
+
+.sproutFace::before {
+  left: 28%;
+}
+
+.sproutFace::after {
+  right: 28%;
 }
 
 .sproutCore {
@@ -242,7 +286,7 @@
 .hint {
   position: absolute;
   z-index: 5;
-  bottom: max(1.75rem, env(safe-area-inset-bottom));
+  bottom: max(4.75rem, calc(env(safe-area-inset-bottom) + 3.5rem));
   left: 50%;
   translate: -50% 0;
   margin: 0;
@@ -253,6 +297,105 @@
   letter-spacing: 0.04em;
   color: rgba(244, 240, 230, 0.68);
   transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.callBtn {
+  position: absolute;
+  z-index: 8;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  min-width: 8.5rem;
+  min-height: var(--touch-min);
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 230, 0.22);
+  background: rgba(15, 24, 41, 0.42);
+  color: var(--color-moon-milk);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.callBtn:active {
+  transform: translate(-50%, 0) scale(0.97);
+  background: rgba(239, 211, 106, 0.18);
+}
+
+/* Presence moods（仅 alive） */
+.mood_welcome .sproutFace,
+.mood_happy .sproutFace,
+.mood_listening .sproutFace,
+.mood_sleepy .sproutFace,
+.mood_idle .sproutFace {
+  opacity: 1;
+}
+
+.mood_happy .sprout {
+  animation: bounceHappy 0.7s ease, breathe 3.8s ease-in-out 0.7s infinite;
+}
+
+.mood_happy .sproutGlow {
+  background: radial-gradient(circle, rgba(239, 211, 106, 0.55), transparent 68%);
+}
+
+.mood_listening .sprout {
+  animation: listenPulse 0.9s ease infinite;
+}
+
+.mood_sleepy .sprout {
+  animation: breatheSleepy 5.2s ease-in-out infinite;
+  filter: brightness(0.92);
+}
+
+.mood_sleepy .sproutFace::before,
+.mood_sleepy .sproutFace::after {
+  height: 2px;
+  border-radius: 2px;
+  top: 42%;
+}
+
+.mood_sleepy .sproutGlow {
+  opacity: 0.55;
+}
+
+@keyframes bounceHappy {
+  0%,
+  100% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  40% {
+    transform: translate(-50%, -10px) scale(1.12);
+  }
+  70% {
+    transform: translate(-50%, 2px) scale(0.98);
+  }
+}
+
+@keyframes listenPulse {
+  0%,
+  100% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  50% {
+    transform: translate(-50%, 0) scale(1.06);
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes breatheSleepy {
+  0%,
+  100% {
+    transform: translate(-50%, 0) scale(1);
+    filter: brightness(0.92);
+  }
+  50% {
+    transform: translate(-50%, 2px) scale(1.03);
+    filter: brightness(0.86);
+  }
 }
 
 /* —— R3 入岛仪式阶段 —— */

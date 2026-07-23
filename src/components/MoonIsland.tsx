@@ -1,16 +1,18 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { getChildName } from "@/lib/childName";
 import styles from "./MoonIsland.module.css";
 
 export type RitualPhase = "night" | "gather" | "sprout" | "awaken" | "alive";
+export type YaYaMood = "welcome" | "idle" | "happy" | "sleepy" | "listening";
 
-const PHASE_COPY: Record<RitualPhase, string> = {
+const RITUAL_COPY: Record<RitualPhase, string> = {
   night: "夜还很安静……",
   gather: "月光，正在聚过来。",
   sprout: "芽芽，来了。",
   awaken: "岛，轻轻醒了。",
-  alive: "摸摸亮亮的小芽——它在等你。",
+  alive: "",
 };
 
 const TIMELINE: { at: number; phase: RitualPhase }[] = [
@@ -29,16 +31,66 @@ function readFrozenPhase(): RitualPhase | null {
   return null;
 }
 
+function moodLine(mood: YaYaMood, name: string): string {
+  switch (mood) {
+    case "welcome":
+      return `${name}，你好呀。我是芽芽。`;
+    case "happy":
+      return `嗯！${name}叫我啦～`;
+    case "listening":
+      return "我在听……";
+    case "sleepy":
+      return "芽芽有一点点困……你还在就好。";
+    case "idle":
+    default:
+      return "摸摸我，或者再叫我一声。";
+  }
+}
+
 /**
- * R3 入岛仪式：夜 → 月光聚合 → 芽芽出现 → 岛苏醒。
- * 验收可用 ?at=gather|sprout|awaken|alive 冻结阶段。
+ * R3 入岛仪式 + R4 芽芽 Presence。
+ * 验收：/?at=alive 跳过仪式；点击芽芽可呼唤。
  */
 export function MoonIsland() {
   const [phase, setPhase] = useState<RitualPhase>("night");
   const [booted, setBooted] = useState(false);
+  const [name, setName] = useState("宝贝");
+  const [mood, setMood] = useState<YaYaMood>("welcome");
+  const idleTimer = useRef<number | null>(null);
+  const moodTimer = useRef<number | null>(null);
+
+  const clearTimers = useCallback(() => {
+    if (idleTimer.current) window.clearTimeout(idleTimer.current);
+    if (moodTimer.current) window.clearTimeout(moodTimer.current);
+    idleTimer.current = null;
+    moodTimer.current = null;
+  }, []);
+
+  const scheduleIdle = useCallback(() => {
+    if (idleTimer.current) window.clearTimeout(idleTimer.current);
+    idleTimer.current = window.setTimeout(() => {
+      setMood("sleepy");
+      idleTimer.current = window.setTimeout(() => setMood("idle"), 4200);
+    }, 9000);
+  }, []);
+
+  const callYaya = useCallback(() => {
+    if (phase !== "alive") return;
+    clearTimers();
+    setMood("listening");
+    moodTimer.current = window.setTimeout(() => {
+      setMood("happy");
+      moodTimer.current = window.setTimeout(() => {
+        setMood("idle");
+        scheduleIdle();
+      }, 2200);
+    }, 480);
+  }, [phase, clearTimers, scheduleIdle]);
 
   useLayoutEffect(() => {
     const frozen = readFrozenPhase();
+    setName(getChildName());
+
     if (frozen) {
       setPhase(frozen);
       setBooted(true);
@@ -52,19 +104,36 @@ export function MoonIsland() {
     return () => timers.forEach((id) => window.clearTimeout(id));
   }, []);
 
+  useEffect(() => {
+    if (phase !== "alive") return;
+    setMood("welcome");
+    const t = window.setTimeout(() => {
+      setMood("idle");
+      scheduleIdle();
+    }, 3200);
+    return () => {
+      window.clearTimeout(t);
+      clearTimers();
+    };
+  }, [phase, scheduleIdle, clearTimers]);
+
   if (!booted) {
     return (
-      <section className={styles.island} aria-label="月芽岛入岛仪式" aria-busy="true" data-phase="boot">
+      <section className={styles.island} aria-label="月芽岛" aria-busy="true" data-phase="boot">
         <div className={styles.veil} aria-hidden />
       </section>
     );
   }
 
+  const line = phase === "alive" ? moodLine(mood, name) : RITUAL_COPY[phase];
+  const presenceOn = phase === "alive";
+
   return (
     <section
-      className={`${styles.island} ${styles[`phase_${phase}`]}`}
-      aria-label="月芽岛入岛仪式"
+      className={`${styles.island} ${styles[`phase_${phase}`]} ${presenceOn ? styles[`mood_${mood}`] : ""}`}
+      aria-label="月芽岛"
       data-phase={phase}
+      data-mood={presenceOn ? mood : undefined}
     >
       <div className={styles.veil} aria-hidden />
 
@@ -90,11 +159,22 @@ export function MoonIsland() {
         <div className={styles.hillFar} />
         <div className={styles.hillNear} />
       </div>
-      <div className={styles.sprout} aria-hidden title="芽芽">
-        <span className={styles.sproutCore} />
-        <span className={styles.sproutLeaf} />
-        <span className={styles.sproutGlow} />
-      </div>
+
+      <button
+        type="button"
+        className={styles.sprout}
+        title="呼唤芽芽"
+        aria-label="呼唤芽芽"
+        data-yaya="true"
+        disabled={!presenceOn}
+        onClick={callYaya}
+      >
+        <span className={styles.sproutCore} aria-hidden />
+        <span className={styles.sproutLeaf} aria-hidden />
+        <span className={styles.sproutGlow} aria-hidden />
+        <span className={styles.sproutFace} aria-hidden data-face />
+      </button>
+
       <div className={styles.grain} aria-hidden />
 
       <header className={styles.brand}>
@@ -104,8 +184,14 @@ export function MoonIsland() {
       </header>
 
       <p className={styles.hint} aria-live="polite">
-        {PHASE_COPY[phase]}
+        {line}
       </p>
+
+      {presenceOn ? (
+        <button type="button" className={styles.callBtn} onClick={callYaya} data-call="true">
+          叫芽芽
+        </button>
+      ) : null}
     </section>
   );
 }
