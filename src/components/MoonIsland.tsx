@@ -7,6 +7,7 @@ import { getAgeProfile, loadAgeBand, welcomeByTone, type AgeProfile } from "@/ag
 import { getChildName } from "@/lib/childName";
 import {
   ensureAmbient,
+  isMuted,
   isQuietHours,
   loadMuted,
   loadQuietHours,
@@ -129,6 +130,7 @@ export function MoonIsland() {
   const [viewingDoodle, setViewingDoodle] = useState<Doodle | null>(null);
   const [season, setSeason] = useState<SeasonId>("spring");
   const [quietOn, setQuietOn] = useState(false);
+  const [mutedOn, setMutedOn] = useState(false);
   const waysIntroSaid = useRef(false);
   const seekFoundRef = useRef(false);
   const tipHoldUntil = useRef(0);
@@ -414,6 +416,7 @@ export function MoonIsland() {
     loadMuted();
     loadQuietHours();
     setQuietOn(isQuietHours());
+    setMutedOn(isMuted());
     const currentSeason = readSeason();
     setSeason(currentSeason);
 
@@ -628,6 +631,7 @@ export function MoonIsland() {
       data-season={season}
       data-birthday={isBirthdayToday(loadBirthday()) ? "1" : "0"}
       data-quiet={quietOn ? "1" : "0"}
+      data-muted={mutedOn ? "1" : "0"}
       data-tone={profile.yayaTone}
       data-stars={milestones.length}
       data-vault={vault.length}
@@ -883,6 +887,10 @@ export function MoonIsland() {
         setName(getChildName());
         loadQuietHours();
         setQuietOn(isQuietHours());
+        const muted = loadMuted();
+        setMutedOn(muted);
+        setSoftTip(muted ? "声音先歇一会儿。" : "可以听见岛的声音了。");
+        window.setTimeout(() => setSoftTip(null), 2800);
       }}
       onClearTraces={() => {
         setMemory(clearWorldTraces());
