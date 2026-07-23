@@ -108,6 +108,7 @@ export function MoonIsland() {
   const [festive, setFestive] = useState<string | null>(null);
   const [parentOpen, setParentOpen] = useState(false);
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
+  const [showWays, setShowWays] = useState(false);
   const brandTaps = useRef(0);
   const brandTimer = useRef<number | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
@@ -434,39 +435,63 @@ export function MoonIsland() {
         <>
           <button
             type="button"
-            className={`${styles.portal} ${styles.portalGarden}`}
-            data-portal="garden"
-            onClick={() => goPlace("garden")}
+            className={styles.waysToggle}
+            data-ways-toggle
+            onClick={() => setShowWays((v) => !v)}
           >
-            花园
+            {showWays ? "收起" : "跟芽芽走"}
           </button>
-          <button
-            type="button"
-            className={`${styles.portal} ${styles.portalTide}`}
-            data-portal="tide"
-            onClick={() => goPlace("tide")}
-          >
-            潮汐
-          </button>
-          {packsForAge(profile.band).some((p) => p.placeId === "song") ? (
+          {showWays ? (
+            <div className={styles.ways} data-ways="true">
               <button
                 type="button"
-                className={`${styles.portal} ${styles.portalSong}`}
-                data-portal="song"
-                onClick={() => goPlace("song")}
+                className={`${styles.portal} ${styles.portalGarden}`}
+                data-portal="garden"
+                onClick={() => {
+                  setShowWays(false);
+                  goPlace("garden");
+                }}
               >
-                声之夜
+                花园
               </button>
-          ) : null}
-          {packsForAge(profile.band).some((p) => p.placeId === "seek") ? (
               <button
                 type="button"
-                className={`${styles.portal} ${styles.portalSeek}`}
-                data-portal="seek"
-                onClick={() => goPlace("seek")}
+                className={`${styles.portal} ${styles.portalTide}`}
+                data-portal="tide"
+                onClick={() => {
+                  setShowWays(false);
+                  goPlace("tide");
+                }}
               >
-                捉迷藏
+                潮汐
               </button>
+              {packsForAge(profile.band).some((p) => p.placeId === "song") ? (
+                <button
+                  type="button"
+                  className={`${styles.portal} ${styles.portalSong}`}
+                  data-portal="song"
+                  onClick={() => {
+                    setShowWays(false);
+                    goPlace("song");
+                  }}
+                >
+                  声之夜
+                </button>
+              ) : null}
+              {packsForAge(profile.band).some((p) => p.placeId === "seek") ? (
+                <button
+                  type="button"
+                  className={`${styles.portal} ${styles.portalSeek}`}
+                  data-portal="seek"
+                  onClick={() => {
+                    setShowWays(false);
+                    goPlace("seek");
+                  }}
+                >
+                  捉迷藏
+                </button>
+              ) : null}
+            </div>
           ) : null}
         </>
       ) : null}

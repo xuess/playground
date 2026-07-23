@@ -365,9 +365,8 @@
 }
 
 .portal {
-  position: absolute;
+  position: relative;
   z-index: 4;
-  bottom: 34%;
   min-width: var(--touch-min);
   min-height: var(--touch-min);
   padding: 0.55rem 0.9rem;
@@ -381,25 +380,44 @@
   cursor: pointer;
 }
 
-.portalGarden {
-  left: 8%;
-}
-
-.portalTide {
-  right: 8%;
-  left: auto;
-}
-
-.portalSong {
+.waysToggle {
+  position: absolute;
+  z-index: 5;
   left: 50%;
-  bottom: 18%;
+  bottom: 22%;
   translate: -50% 0;
+  min-height: var(--touch-min);
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 230, 0.22);
+  background: rgba(15, 24, 41, 0.45);
+  color: var(--color-moon-milk);
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
 }
 
+.ways {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 30%;
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: center;
+  width: min(92vw, 28rem);
+}
+
+.portalGarden,
+.portalTide,
+.portalSong,
 .portalSeek {
-  left: 50%;
-  bottom: 10%;
-  translate: -50% 0;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  translate: none;
 }
 
 .ageSparse .title {
