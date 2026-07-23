@@ -4,19 +4,19 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R167 完成；R168 进行中 |
+| 阶段 | R1–R170 完成；R171 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~151，未 push |
-| 最新 | R166–R167：画室 5 色与 3 笔粗细可切换 |
+| git | ahead ~153，未 push |
+| 最新 | R169–R170：画室擦掉；家长错误密码提示 |
 
 ## 证据
 
-- `evidence/20260723-R166-palette.png`
-- `evidence/20260723-R167-brushes.png`
+- `evidence/20260723-R169-clear.png`
+- `evidence/20260723-R170-bad-pin.png`
 
 ## 下一句
 
 ```text
-自驱继续 R168：smoke。未说停不要停。
+自驱继续 R171：YEAR_ROADMAP + smoke。未说停不要停。
 ```
