@@ -4,21 +4,20 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R124 完成；R125 进行中 |
+| 阶段 | R1–R128 完成；R129 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~127，未 push |
-| 最新 | R122–R124：进潮汐/画室/声之夜 transit |
+| git | ahead ~129，未 push |
+| 最新 | R126–R128：进捉迷藏、昼夜三连、空家长季节故事 |
 
 ## 证据
 
-- `evidence/20260723-R121-smoke.json`
-- `evidence/20260723-R122-tide-enter.png`
-- `evidence/20260723-R123-draw-enter.png`
-- `evidence/20260723-R124-song-enter.png`
+- `evidence/20260723-R126-seek-enter.png`
+- `evidence/20260723-R127-sky-cycle.png`
+- `evidence/20260723-R128-season-story.png`
 
 ## 下一句
 
 ```text
-自驱继续 R125：YEAR_ROADMAP + smoke。未说停不要停。
+自驱继续 R129：smoke。未说停不要停。
 ```
