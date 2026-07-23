@@ -482,7 +482,7 @@ export function MoonIsland() {
   }, [phase, parentOpen]);
 
   useEffect(() => {
-    if (phase !== "alive" || parentOpen || place !== "home") return;
+    if (phase !== "alive" || parentOpen || place !== "home" || showWays) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const gurgle = window.setTimeout(() => {
       setSoftTip((prev) => prev ?? (profile.shortCopy ? "……芽芽在。" : "我在这儿陪你。"));
@@ -493,7 +493,7 @@ export function MoonIsland() {
       }, 2800);
     }, 14000);
     return () => window.clearTimeout(gurgle);
-  }, [phase, parentOpen, place, profile.shortCopy]);
+  }, [phase, parentOpen, place, showWays, profile.shortCopy]);
 
   if (!booted) {
     return (
