@@ -1,0 +1,10 @@
+{
+  "phases": [
+    "night",
+    "gather",
+    "sprout",
+    "awaken",
+    "alive"
+  ],
+  "ok": true
+}
