@@ -4,19 +4,19 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R152 完成；R153 进行中 |
+| 阶段 | R1–R155 完成；R156 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~141，未 push |
-| 最新 | R151：矮横屏 ways 上移不挡芽芽；R152 隐私无外链 |
+| git | ahead ~143，未 push |
+| 最新 | R154–R155：README 可跑；Lunara/月芽品牌可见 |
 
 ## 证据
 
-- `evidence/20260723-R151-landscape.png`
-- `evidence/20260723-R152-privacy.png`
+- `evidence/20260723-R154-report.json`
+- `evidence/20260723-R155-brand.png`
 
 ## 下一句
 
 ```text
-自驱继续 R153：YEAR_ROADMAP + smoke。未说停不要停。
+自驱继续 R156：smoke。未说停不要停。
 ```
