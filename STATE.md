@@ -4,19 +4,19 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R109 完成；R110 进行中 |
+| 阶段 | R1–R110 完成；R111 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~117，未 push |
-| 最新 | R109：开花 tip 持有期内不被咕哝盖住 |
+| git | ahead ~118，未 push |
+| 最新 | R110：离开潮汐 transit「潮印还在」 |
 
 ## 证据
 
-- `evidence/20260723-R109-bloom-tip.png`
-- `evidence/20260723-R109-report.json`
+- `evidence/20260723-R110-tide-leave.png`
+- `evidence/20260723-R110-report.json`
 
 ## 下一句
 
 ```text
-自驱继续 R110：离开潮汐 transit。浏览器真测+commit。未说停不要停。
+自驱继续 R111：两岁档无叫芽芽按钮。浏览器真测+commit。未说停不要停。
 ```
