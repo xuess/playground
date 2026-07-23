@@ -4,14 +4,14 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R20 闭环 + 入口打磨 |
+| 阶段 | R1–R20 完成 + 持续打磨中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| 自驱 | 开 |
-| git | ahead ~20（未 push） |
+| git | ahead 约 25，未 push |
+| 最新 | 入口「跟芽芽走」· 休息温柔提醒修好 |
 
 ## 下一句
 
 ```text
-自驱继续打磨：读 PROMPT 完成检查清单与 YEAR_ROADMAP Year1。优先：时长温柔提醒、音效层次、芽芽更像生命、新 Content Pack。每项浏览器验收+commit。未说停不要停。
+自驱继续：按 YEAR_ROADMAP Year1 打磨与新增 Content Pack（如云朵画室）。浏览器验收+commit。未说停不要停。
 ```
