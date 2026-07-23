@@ -171,7 +171,15 @@ export function MoonIsland() {
     setAtmosphere((a) => {
       const next = nextAtmosphere(a);
       setAmbientForAtmosphere(next);
-      setMood("idle");
+      setMood("happy");
+      const skyTip =
+        next === "dawn"
+          ? "天亮一点点啦。"
+          : next === "day"
+            ? "阳光暖暖的。"
+            : "夜晚又回来啦。";
+      setSoftTip(skyTip);
+      window.setTimeout(() => setSoftTip(null), 2800);
       return next;
     });
   }, [phase]);
