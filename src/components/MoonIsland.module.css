@@ -203,6 +203,8 @@
   height: 5px;
   border-radius: 50%;
   background: rgba(60, 48, 28, 0.55);
+  transform-origin: center;
+  animation: yayaBlink 5.6s ease-in-out infinite;
 }
 
 .sproutFace::before {
@@ -211,6 +213,7 @@
 
 .sproutFace::after {
   right: 28%;
+  animation-delay: 0.08s;
 }
 
 .sproutCore {
@@ -220,6 +223,7 @@
   background:
     radial-gradient(circle at 38% 32%, #fff8d6, var(--color-firefly) 46%, #c39a36 100%);
   box-shadow: 0 0 26px var(--color-glow);
+  animation: coreGlow 4.2s ease-in-out infinite;
 }
 
 .sproutLeaf {
@@ -241,6 +245,7 @@
   border-radius: 50%;
   background: radial-gradient(circle, rgba(239, 211, 106, 0.38), transparent 68%);
   pointer-events: none;
+  animation: glowPulse 4.2s ease-in-out infinite;
 }
 
 .grain {
@@ -605,6 +610,7 @@
   height: 2px;
   border-radius: 2px;
   top: 42%;
+  animation: none;
 }
 
 .mood_sleepy .sproutGlow {
@@ -952,8 +958,42 @@
     filter: brightness(1);
   }
   50% {
-    transform: translate(-50%, 0) scale(1.07);
-    filter: brightness(1.1);
+    transform: translate(-50%, -4px) scale(1.08);
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes yayaBlink {
+  0%,
+  42%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes coreGlow {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
   }
 }
 
@@ -1012,7 +1052,11 @@
   .grain,
   .veil,
   .motes,
-  .hint {
+  .hint,
+  .sproutFace::before,
+  .sproutFace::after,
+  .sproutCore,
+  .sproutGlow {
     transition: none !important;
     animation: none !important;
   }

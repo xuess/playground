@@ -15,6 +15,7 @@ export function CloudStudio({ onHome, onSave }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const [color, setColor] = useState(COLORS[0]);
+  const [brush, setBrush] = useState<12 | 22 | 34>(22);
   const [dirty, setDirty] = useState(false);
 
   useEffect(() => {
@@ -52,7 +53,7 @@ export function CloudStudio({ onHome, onSave }: Props) {
     if (!ctx) return;
     const { x, y } = pos(e);
     ctx.strokeStyle = color;
-    ctx.lineWidth = 18;
+    ctx.lineWidth = brush;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.beginPath();
@@ -128,6 +129,26 @@ export function CloudStudio({ onHome, onSave }: Props) {
             onClick={() => setColor(c)}
           />
         ))}
+        <span className={styles.brushGroup} role="group" aria-label="粗细">
+          {(
+            [
+              [12, "细"],
+              [22, "中"],
+              [34, "粗"],
+            ] as const
+          ).map(([size, label]) => (
+            <button
+              key={size}
+              type="button"
+              className={brush === size ? styles.brushOn : styles.brush}
+              data-brush={size}
+              aria-label={`${label}笔`}
+              onClick={() => setBrush(size)}
+            >
+              {label}
+            </button>
+          ))}
+        </span>
         <button type="button" className={styles.tool} data-clear onClick={clear}>
           擦掉
         </button>
