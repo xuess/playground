@@ -1214,6 +1214,29 @@
   }
 }
 
+/* 矮横屏：跟芽芽走入口区上移，避免挡芽芽 */
+@media (max-height: 430px) and (orientation: landscape) {
+  .ways {
+    top: 14%;
+    width: min(96vw, 34rem);
+  }
+
+  .sprout,
+  .ageSparse .sprout {
+    bottom: 16%;
+  }
+
+  .waysToggle,
+  .ageSparse .waysToggle {
+    bottom: max(0.4rem, env(safe-area-inset-bottom));
+  }
+
+  .hint,
+  .ageSparse .hint {
+    bottom: max(3.2rem, calc(env(safe-area-inset-bottom) + 2.4rem));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .moon,
   .land,
