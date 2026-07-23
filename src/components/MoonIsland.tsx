@@ -559,6 +559,9 @@ export function MoonIsland() {
           </button>
           {showWays ? (
             <div className={styles.ways} data-ways="true">
+              <p className={styles.waysGuide} data-ways-guide>
+                {profile.sparseUi ? "去哪儿玩？" : "跟我走，选一个地方。"}
+              </p>
               <button
                 type="button"
                 className={`${styles.portal} ${styles.portalGarden}`}
