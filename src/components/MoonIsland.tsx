@@ -241,8 +241,10 @@ export function MoonIsland() {
       return next;
     });
     setMood("happy");
+    setSoftTip(profile.shortCopy ? "花开了。" : "一朵花开了，给你。");
+    window.setTimeout(() => setSoftTip(null), 2400);
     celebrate("first_bloom");
-  }, [celebrate]);
+  }, [celebrate, profile.shortCopy]);
 
   const touchTide = useCallback(() => {
     playBloomChime();
@@ -252,7 +254,9 @@ export function MoonIsland() {
       return next;
     });
     setMood("happy");
-  }, []);
+    setSoftTip(profile.shortCopy ? "亮印留下了。" : "潮水留下一颗小亮印。");
+    window.setTimeout(() => setSoftTip(null), 2400);
+  }, [profile.shortCopy]);
 
   const goPlace = useCallback(
     (next: PlaceId) => {
@@ -559,7 +563,7 @@ export function MoonIsland() {
         onCycleSky={cycleSky}
         onPlant={plantBloom}
         onTideTouch={touchTide}
-        line={line}
+        line={softTip ?? line}
       />
     );
   }
