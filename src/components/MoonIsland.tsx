@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { getAgeProfile, loadAgeBand, welcomeByTone, type AgeProfile } from "@/age/engine";
 import { getChildName } from "@/lib/childName";
 import { ensureAmbient, playBloomChime, playSoftWhoosh, setAmbientForAtmosphere } from "@/world/ambient";
 import type { Atmosphere } from "@/world/atmosphere";
@@ -52,33 +53,34 @@ function readStartPlace(): PlaceId {
   return "home";
 }
 
-function moodLine(mood: YaYaMood, name: string, place: PlaceId): string {
+function moodLine(mood: YaYaMood, name: string, place: PlaceId, profile: AgeProfile): string {
   if (place === "song") {
-    if (mood === "happy") return `好听！再敲一个吧，${name}。`;
-    if (mood === "welcome") return `${name}，今晚的光会唱歌。`;
-    return "一个一个摸摸看。";
+    if (mood === "happy") return profile.shortCopy ? "好听！" : `好听！再敲一个吧，${name}。`;
+    if (mood === "welcome") return profile.shortCopy ? "光会唱歌。" : `${name}，今晚的光会唱歌。`;
+    return "摸摸看。";
   }
   if (place === "garden") {
-    if (mood === "happy") return `花园里也听得到你，${name}。`;
-    if (mood === "welcome") return `${name}，花园在轻轻香。`;
-    return "花朵好像在看你。";
+    if (mood === "happy") return profile.shortCopy ? "开花啦。" : `花园里也听得到你，${name}。`;
+    if (mood === "welcome") return profile.shortCopy ? "香香的。" : `${name}，花园在轻轻香。`;
+    return profile.shortCopy ? "摸摸地。" : "花朵好像在看你。";
   }
   if (place === "tide") {
-    if (mood === "happy") return `潮水也说：嗯，听到啦。`;
-    if (mood === "welcome") return `${name}，潮汐滩到了。`;
-    return "听听潮水，一来一回。";
+    if (mood === "happy") return profile.shortCopy ? "哗——" : `潮水也说：嗯，听到啦。`;
+    if (mood === "welcome") return profile.shortCopy ? "听潮水。" : `${name}，潮汐滩到了。`;
+    return profile.shortCopy ? "摸摸水。" : "听听潮水，一来一回。";
   }
   switch (mood) {
     case "welcome":
-      return `${name}，你好呀。我是芽芽。`;
+      return welcomeByTone(profile.yayaTone, name);
     case "happy":
-      return `嗯！${name}叫我啦～`;
+      return profile.shortCopy ? "嗯！" : `嗯！${name}叫我啦～`;
     case "listening":
-      return "我在听……";
+      return profile.shortCopy ? "……" : "我在听……";
     case "sleepy":
-      return "芽芽有一点点困……你还在就好。";
+      return profile.shortCopy ? "困……" : "芽芽有一点点困……你还在就好。";
     case "idle":
     default:
+      if (profile.sparseUi) return "摸摸芽芽。左边花园，右边潮汐。";
       return "摸摸我；左边花园，右边潮汐；上面月亮可换天亮天黑。";
   }
 }
@@ -91,6 +93,7 @@ export function MoonIsland() {
   const [memory, setMemory] = useState<WorldMemory>({ gardenBlooms: [], tideMarks: 0, updatedAt: 0 });
   const [transit, setTransit] = useState<string | null>(null);
   const [name, setName] = useState("宝贝");
+  const [profile, setProfile] = useState<AgeProfile>(() => getAgeProfile("2"));
   const [mood, setMood] = useState<YaYaMood>("welcome");
   const idleTimer = useRef<number | null>(null);
   const moodTimer = useRef<number | null>(null);
@@ -200,6 +203,7 @@ export function MoonIsland() {
     const startPlace = readStartPlace();
     setName(getChildName());
     setMemory(loadMemory());
+    setProfile(getAgeProfile(loadAgeBand()));
 
     if (frozen) {
       setPhase(frozen);
@@ -246,7 +250,10 @@ export function MoonIsland() {
 
   const presenceOn = phase === "alive";
   const line = presenceOn
-    ? [moodLine(mood, name, place), mood === "idle" ? `现在是${ATMOSPHERE_LABEL[atmosphere]}。` : ""]
+    ? [
+        moodLine(mood, name, place, profile),
+        mood === "idle" && !profile.shortCopy ? `现在是${ATMOSPHERE_LABEL[atmosphere]}。` : "",
+      ]
         .filter(Boolean)
         .join("")
     : RITUAL_COPY[phase];
@@ -291,11 +298,13 @@ export function MoonIsland() {
 
   return (
     <section
-      className={`${styles.island} ${styles[`phase_${phase}`]} ${styles[`sky_${atmosphere}`]} ${presenceOn ? styles[`mood_${mood}`] : ""}`}
+      className={`${styles.island} ${styles[`phase_${phase}`]} ${styles[`sky_${atmosphere}`]} ${presenceOn ? styles[`mood_${mood}`] : ""} ${profile.sparseUi ? styles.ageSparse : styles.ageRich}`}
       aria-label="月芽岛"
       data-phase={phase}
       data-place={place}
       data-atmosphere={atmosphere}
+      data-age={profile.band}
+      data-tone={profile.yayaTone}
       data-mood={presenceOn ? mood : undefined}
     >
       <div className={styles.veil} aria-hidden />
@@ -348,22 +357,26 @@ export function MoonIsland() {
           >
             潮汐
           </button>
-          <button
-            type="button"
-            className={`${styles.portal} ${styles.portalSong}`}
-            data-portal="song"
-            onClick={() => goPlace("song")}
-          >
-            声之夜
-          </button>
-          <button
-            type="button"
-            className={`${styles.portal} ${styles.portalSeek}`}
-            data-portal="seek"
-            onClick={() => goPlace("seek")}
-          >
-            捉迷藏
-          </button>
+          {profile.showAdvancedPlaces ? (
+            <>
+              <button
+                type="button"
+                className={`${styles.portal} ${styles.portalSong}`}
+                data-portal="song"
+                onClick={() => goPlace("song")}
+              >
+                声之夜
+              </button>
+              <button
+                type="button"
+                className={`${styles.portal} ${styles.portalSeek}`}
+                data-portal="seek"
+                onClick={() => goPlace("seek")}
+              >
+                捉迷藏
+              </button>
+            </>
+          ) : null}
         </>
       ) : null}
 
@@ -387,7 +400,9 @@ export function MoonIsland() {
       <header className={styles.brand}>
         <p className={styles.mark}>Lunara</p>
         <h1 className={styles.title}>月芽</h1>
-        <p className={styles.line}>只为你发光的小岛，正在轻轻醒来。</p>
+        {profile.shortCopy ? null : (
+          <p className={styles.line}>只为你发光的小岛，正在轻轻醒来。</p>
+        )}
       </header>
 
       <p className={styles.hint} aria-live="polite">

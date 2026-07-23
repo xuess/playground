@@ -394,6 +394,24 @@
   translate: -50% 0;
 }
 
+.ageSparse .title {
+  font-size: clamp(4.4rem, 18vw, 7.5rem);
+}
+
+.ageSparse .hint {
+  font-size: 1.15rem;
+}
+
+.ageSparse .portal {
+  min-width: 72px;
+  min-height: 72px;
+  font-size: 1.05rem;
+}
+
+.ageRich .hint {
+  font-size: 0.98rem;
+}
+
 .portal:active {
   transform: scale(0.96);
   background: rgba(239, 211, 106, 0.16);
