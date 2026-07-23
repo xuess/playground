@@ -470,6 +470,11 @@
   border-width: 3px;
 }
 
+.ageRich .ripple {
+  width: 22px;
+  height: 22px;
+}
+
 .ageRich .hint {
   font-size: 0.98rem;
 }
