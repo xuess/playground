@@ -171,9 +171,14 @@
 - [x] **R138** 打开跟芽芽走后 data-ways=true（浏览器真点）
 - [x] **R139** 收起跟芽芽走后 data-ways 消失（浏览器真点）
 - [~] **R140** YEAR_ROADMAP 回写；冒烟再跑
-- [ ] **R141** 主岛 data-muted 初始与 localStorage 一致（浏览器真点）
-- [ ] **R142** 家长清空痕迹后 data-blooms/data-tide 归零链路（浏览器真点）
-- [ ] **R143** smoke:r37 再跑一轮
+- [x] **R140** YEAR_ROADMAP 回写；冒烟再跑
+- [x] **R141** 主岛 data-muted 初始与 localStorage 一致（浏览器真点）
+- [x] **R142** 家长清空痕迹后 data-blooms/data-tide 归零链路（浏览器真点）
+- [~] **R143** smoke:r37 再跑一轮
+- [ ] **R144** 入岛仪式 gather 阶段 data-phase=gather（?ritual=1）
+- [ ] **R145** 入岛仪式 sprout 阶段芽芽出现（浏览器录阶段）
+- [ ] **R146** awaken 后进入 alive（浏览器录阶段）
+- [ ] **R147** YEAR_ROADMAP 回写；冒烟再跑
 
 - 多用户账号体系 / 云端社交
 
