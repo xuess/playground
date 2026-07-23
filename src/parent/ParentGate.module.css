@@ -35,8 +35,25 @@
   font-size: 0.92rem;
 }
 
-.err {
+.hint {
   color: #e8a06a;
+}
+
+.stories {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.4rem 0 0.9rem;
+}
+
+.story {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.7rem;
+  background: rgba(239, 211, 106, 0.08);
+  border: 1px solid rgba(239, 211, 106, 0.18);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(244, 240, 230, 0.88);
 }
 
 .dots {

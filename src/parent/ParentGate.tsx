@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { buildParentStories } from "@/parent/stories";
 import { getAgeProfile, saveAgeBand, type AgeBand } from "@/age/engine";
 import { getChildName, setChildName } from "@/lib/childName";
 import styles from "./ParentGate.module.css";
@@ -90,6 +91,13 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
       ) : (
         <div className={styles.card} data-parent-panel="true">
           <h2 className={styles.title}>守护设置</h2>
+          <div className={styles.stories} data-parent-stories>
+            {buildParentStories().map((s) => (
+              <p key={s} className={styles.story}>
+                {s}
+              </p>
+            ))}
+          </div>
           <label className={styles.label}>
             孩子昵称
             <input
@@ -136,6 +144,9 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
             安静时段：降低提示音量感（夜间更柔）
           </label>
           <p className={styles.hint}>当前档位语气：{getAgeProfile(band).yayaTone}</p>
+          <a className={styles.link} href="/privacy" data-privacy-link>
+            阅读隐私与安全说明
+          </a>
           <button type="button" className={styles.save} data-parent-save onClick={save}>
             保存
           </button>
