@@ -462,12 +462,22 @@
 
 .vaultNote {
   position: absolute;
-  width: 14px;
-  height: 18px;
-  border-radius: 4px 4px 8px 8px;
-  background: linear-gradient(180deg, rgba(244, 240, 230, 0.9), rgba(127, 158, 154, 0.75));
-  box-shadow: 0 0 12px rgba(127, 158, 154, 0.45);
+  z-index: 11;
+  width: max(28px, calc(var(--touch-min) * 0.55));
+  height: max(34px, calc(var(--touch-min) * 0.65));
+  border: none;
+  border-radius: 6px 6px 12px 12px;
+  background: linear-gradient(180deg, rgba(244, 240, 230, 0.95), rgba(127, 158, 154, 0.8));
+  box-shadow: 0 0 14px rgba(127, 158, 154, 0.55);
   animation: drift 8s ease-in-out infinite alternate;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vaultNote:focus-visible {
+  outline: 3px solid rgba(239, 211, 106, 0.7);
+  outline-offset: 3px;
 }
 
 .hangings {

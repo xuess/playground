@@ -10,6 +10,7 @@ import {
   loadMuted,
   loadQuietHours,
   playBloomChime,
+  playMelodyNote,
   playSoftWhoosh,
   setAmbientForAtmosphere,
 } from "@/world/ambient";
@@ -208,6 +209,15 @@ export function MoonIsland() {
       setFestive(list.find((m) => m.id === id)?.title ?? "一颗新星星");
       window.setTimeout(() => setFestive(null), 2800);
     }
+  }, []);
+
+  const playVault = useCallback((work: MelodyWork) => {
+    ensureAmbient();
+    setSoftTip("听听挂在岛上的小旋律。");
+    work.notes.forEach((n, i) => {
+      window.setTimeout(() => playMelodyNote(n), i * 320);
+    });
+    window.setTimeout(() => setSoftTip(null), Math.max(2200, work.notes.length * 320 + 600));
   }, []);
 
   const plantBloom = useCallback((x: number, y: number) => {
@@ -483,17 +493,20 @@ export function MoonIsland() {
             data-memory-star={m.id}
           />
         ))}
+      </div>
+      <div className={styles.hangings} aria-label="挂在岛上的创作">
         {vault.map((w, i) => (
-          <span
+          <button
             key={w.id}
+            type="button"
             className={styles.vaultNote}
             style={{ left: `${30 + i * 10}%`, top: `${48 + (i % 3) * 5}%` }}
-            title="挂在岛上的小旋律"
+            title="听听挂在岛上的小旋律"
+            aria-label="听听挂在岛上的小旋律"
             data-vault-note={w.id}
+            onClick={() => playVault(w)}
           />
         ))}
-      </div>
-      <div className={styles.hangings} aria-label="挂在岛上的画">
         {doodles.map((d, i) => (
           <button
             key={d.id}
