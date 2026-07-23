@@ -254,9 +254,12 @@
 - [x] **R224** 芽芽 sprout aria-label 呼唤芽芽（浏览器真点）
 - [x] **R225** waysToggle data-ways-toggle 存在（浏览器真点）
 - [x] **R226** smoke:portals 再跑一轮
-- [ ] **R227** YEAR_ROADMAP 回写至 R226
-- [ ] **R228** STATE 写清 ahead 提交数
-- [ ] **R229** smoke:r37 再跑一轮
+- [x] **R227** YEAR_ROADMAP 回写至 R226
+- [x] **R228** STATE 写清 ahead 提交数
+- [x] **R229** smoke:r37 再跑一轮
+- [ ] **R230** 画室 data-place=draw 冷启动 place=draw
+- [ ] **R231** 潮汐 data-place=tide 冷启动 place=tide
+- [ ] **R232** smoke:portals 再跑一轮
 
 - 多用户账号体系 / 云端社交
 
