@@ -243,10 +243,13 @@
 - [x] **R193** LOOP.md 自愈环与当前流程一致（文档对齐）
 - [x] **R194** DECISIONS 自驱条款仍生效（文档对齐）
 - [x] **R195** YEAR_ROADMAP 回写；冒烟再跑
-- [ ] **R196** 主岛 data-phase=alive 冷启动抽检
-- [ ] **R197** 跟芽芽走打开后 portals ≥3（age2）
-- [ ] **R198** age5 portals 含 seek/song（浏览器真点）
-- [ ] **R199** smoke:r37 再跑一轮
+- [x] **R196** 主岛 data-phase=alive 冷启动抽检
+- [x] **R197** 跟芽芽走打开后 portals ≥3（age2）
+- [x] **R198** age5 portals 含 seek/song（浏览器真点）
+- [x] **R199** smoke:r37 再跑一轮
+- [~] **R200** 进捉迷藏 portal 真点（age5）
+- [ ] **R201** 进声之夜 portal 真点（age5）
+- [ ] **R202** YEAR_ROADMAP 回写至 R200；冒烟再跑
 
 - 多用户账号体系 / 云端社交
 
