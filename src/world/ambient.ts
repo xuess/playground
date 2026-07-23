@@ -65,6 +65,27 @@ export function playBloomChime(): void {
   o.stop(now + 0.4);
 }
 
+const NOTE_FREQ = [262, 294, 330, 392, 440] as const;
+
+export function playMelodyNote(index: number): void {
+  ensureAmbient();
+  if (!ctx) return;
+  void ctx.resume();
+  const now = ctx.currentTime;
+  const freq = NOTE_FREQ[((index % NOTE_FREQ.length) + NOTE_FREQ.length) % NOTE_FREQ.length];
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = "sine";
+  o.frequency.setValueAtTime(freq, now);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.exponentialRampToValueAtTime(0.07, now + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+  o.connect(g);
+  g.connect(ctx.destination);
+  o.start(now);
+  o.stop(now + 0.6);
+}
+
 export function playSoftWhoosh(): void {
   ensureAmbient();
   if (!ctx) return;

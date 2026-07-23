@@ -13,6 +13,7 @@ import {
   type WorldMemory,
 } from "@/world/memory";
 import { PlaceScene } from "@/world/PlaceScene";
+import { SongNight } from "@/world/SongNight";
 import type { PlaceId } from "@/world/places";
 import styles from "./MoonIsland.module.css";
 
@@ -46,11 +47,16 @@ function readFrozenPhase(): RitualPhase | null {
 function readStartPlace(): PlaceId {
   if (typeof window === "undefined") return "home";
   const p = new URLSearchParams(window.location.search).get("place");
-  if (p === "garden" || p === "tide" || p === "home") return p;
+  if (p === "garden" || p === "tide" || p === "home" || p === "song") return p;
   return "home";
 }
 
 function moodLine(mood: YaYaMood, name: string, place: PlaceId): string {
+  if (place === "song") {
+    if (mood === "happy") return `好听！再敲一个吧，${name}。`;
+    if (mood === "welcome") return `${name}，今晚的光会唱歌。`;
+    return "一个一个摸摸看。";
+  }
   if (place === "garden") {
     if (mood === "happy") return `花园里也听得到你，${name}。`;
     if (mood === "welcome") return `${name}，花园在轻轻香。`;
@@ -244,6 +250,15 @@ export function MoonIsland() {
         .join("")
     : RITUAL_COPY[phase];
 
+  if (presenceOn && place === "song") {
+    return (
+      <SongNight
+        onHome={() => goPlace("home")}
+        line={line}
+      />
+    );
+  }
+
   if (presenceOn && (place === "garden" || place === "tide")) {
     return (
       <PlaceScene
@@ -319,6 +334,14 @@ export function MoonIsland() {
             onClick={() => goPlace("tide")}
           >
             潮汐
+          </button>
+          <button
+            type="button"
+            className={`${styles.portal} ${styles.portalSong}`}
+            data-portal="song"
+            onClick={() => goPlace("song")}
+          >
+            声之夜
           </button>
         </>
       ) : null}

@@ -1,0 +1,52 @@
+"use client";
+
+import { playMelodyNote } from "@/world/ambient";
+import styles from "./SongNight.module.css";
+
+type Props = {
+  onHome: () => void;
+  line: string;
+};
+
+const ORBS = [
+  { i: 0, label: "叮" },
+  { i: 1, label: "咚" },
+  { i: 2, label: "当" },
+  { i: 3, label: "铃" },
+  { i: 4, label: "嗡" },
+];
+
+export function SongNight({ onHome, line }: Props) {
+  return (
+    <section className={styles.scene} aria-label="声之夜" data-place="song">
+      <div className={styles.glow} aria-hidden />
+      <header className={styles.brand}>
+        <p className={styles.kicker}>Lunara</p>
+        <h1 className={styles.title}>声之夜</h1>
+        <p className={styles.tip}>摸摸会发光的小点，听听短短的旋律。</p>
+      </header>
+
+      <div className={styles.orbs} role="group" aria-label="发光音点">
+        {ORBS.map((orb) => (
+          <button
+            key={orb.i}
+            type="button"
+            className={styles.orb}
+            style={{ ["--i" as string]: orb.i }}
+            data-note={orb.i}
+            aria-label={`音点${orb.label}`}
+            onClick={() => playMelodyNote(orb.i)}
+          />
+        ))}
+      </div>
+
+      <p className={styles.line} aria-live="polite">
+        {line}
+      </p>
+
+      <button type="button" className={styles.homeBtn} data-home="true" onClick={onHome}>
+        回小岛
+      </button>
+    </section>
+  );
+}
