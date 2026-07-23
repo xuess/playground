@@ -4,20 +4,14 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R202 完成；R203 进行中 |
+| 阶段 | R1–R206 完成；R207 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~171，未 push |
-| 最新 | R200–R202：进 seek/song portal + YEAR 回写 |
-
-## 证据
-
-- `evidence/20260723-R200-seek.png`
-- `evidence/20260723-R201-song.png`
-- `evidence/20260723-R202-smoke.json`
+| git | ahead ~172，未 push |
+| 最新 | R203–R206：花园/潮汐/画室 portal 真进 + smoke |
 
 ## 下一句
 
 ```text
-自驱继续 R203：进花园 portal。浏览器真测+commit。未说停不要停。
+自驱继续 R207：全 portal 往返冒烟脚本。浏览器真测+commit。未说停不要停。
 ```

@@ -250,10 +250,12 @@
 - [x] **R200** 进捉迷藏 portal 真点（age5）
 - [x] **R201** 进声之夜 portal 真点（age5）
 - [x] **R202** YEAR_ROADMAP 回写至 R200；冒烟再跑
-- [ ] **R203** 进花园 portal 真点（age2）
-- [ ] **R204** 进潮汐 portal 真点（age2）
-- [ ] **R205** 进画室 portal 真点（age2）
-- [ ] **R206** smoke:r37 再跑一轮
+- [x] **R203** 进花园 portal 真点（age2）
+- [x] **R204** 进潮汐 portal 真点（age2）
+- [x] **R205** 进画室 portal 真点（age2）
+- [x] **R206** smoke:r37 再跑一轮
+- [ ] **R207** 全 portal 往返冒烟脚本草稿入库
+- [ ] **R208** YEAR_ROADMAP 回写；冒烟再跑
 
 - 多用户账号体系 / 云端社交
 
