@@ -482,8 +482,17 @@ export function MoonIsland() {
   }, [phase, parentOpen]);
 
   useEffect(() => {
-    if (parentOpen) setSoftTip(null);
-  }, [parentOpen]);
+    if (phase !== "alive" || parentOpen || place !== "home") return;
+    const gurgle = window.setTimeout(() => {
+      setSoftTip((prev) => prev ?? (profile.shortCopy ? "……芽芽在。" : "我在这儿陪你。"));
+      window.setTimeout(() => {
+        setSoftTip((prev) =>
+          prev === "……芽芽在。" || prev === "我在这儿陪你。" ? null : prev,
+        );
+      }, 2800);
+    }, 14000);
+    return () => window.clearTimeout(gurgle);
+  }, [phase, parentOpen, place, profile.shortCopy]);
 
   if (!booted) {
     return (
