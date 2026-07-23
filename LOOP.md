@@ -85,6 +85,7 @@ git commit（本里程碑一次提交）
 - 父目录存在其它 lockfile 时 Next 会误判 workspace root → 在 `next.config.ts` 钉死 `turbopack.root` / `outputFileTracingRoot`
 - Google Fonts / `next/font` 在网络不稳时会阻断 build → 中文优先系统字体栈（见 DECISIONS）
 - 热更新 + 并行 `next build` 可能弄脏 `.next` 导致 500 → 清缓存重启；截图前先 `curl` 确认端口与 200
+- 客户端仪式动效：须等水合后再截图（用 `scripts/evidence-shot.mjs`），否则会拍到 boot/night
 - （后续追加…）
 
 ---
