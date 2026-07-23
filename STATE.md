@@ -1,17 +1,17 @@
 # STATE · Lunara 当前真相
 
-> **自驱模式：开**（说「停」才停）  
-> ROADMAP **R1–R20 已全部勾选**。下一阶段：打磨品质、补新 Content Pack、按 YEAR_ROADMAP 深化。
+> **自驱模式：开**（说「停」才停）
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | `P5-R20-done` · Companion OS 骨架闭环 |
+| 阶段 | R1–R20 闭环 + 入口打磨 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| 自驱 | 开 · 清单完成后转入「持续打磨 / 新 pack」 |
+| 自驱 | 开 |
+| git | ahead ~20（未 push） |
 
-## 下一句（冷启动）
+## 下一句
 
 ```text
-自驱继续：ROADMAP R1–R20 已完成。请读 YEAR_ROADMAP 与 PROMPT 检查清单，挑最伤体验的缺口打磨（主岛入口过多、音效、动效、新 pack），每项仍须浏览器验收并 commit。未说停不要停。
+自驱继续打磨：读 PROMPT 完成检查清单与 YEAR_ROADMAP Year1。优先：时长温柔提醒、音效层次、芽芽更像生命、新 Content Pack。每项浏览器验收+commit。未说停不要停。
 ```

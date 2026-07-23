@@ -19,6 +19,8 @@ const browser = await puppeteer.launch({
 try {
   const page = await browser.newPage();
   await page.goto(`${base}/?at=alive`, { waitUntil: "networkidle0", timeout: 30000 });
+  await page.waitForSelector("[data-ways-toggle]");
+  await page.click("[data-ways-toggle]");
   await page.waitForSelector("[data-portal='garden']");
   await page.click("[data-portal='garden']");
   await page.waitForSelector("[data-place='garden']");
