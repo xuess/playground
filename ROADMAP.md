@@ -271,8 +271,8 @@
 - [x] **R241** smoke:r37 再跑一轮
 - [x] **R243** 收起 ways 后 data-ways 消失（浏览器真点）
 - [x] **R246** STATE 刷新 ahead 与下一句
-- [~] **R247** 安静时段 data-quiet=1 可见（parent 真开）
-- [ ] **R248** 静音后 data-muted=1（家长保存）
+- [x] **R247** 安静时段 data-quiet=1 可见（parent 真开）
+- [~] **R248** 静音后 data-muted=1（家长保存）
 - [ ] **R249** smoke:r37 + smoke:portals 双绿
 
 - 多用户账号体系 / 云端社交
