@@ -269,21 +269,35 @@
 - [x] **R239** 主岛 data-phase 与 aria-label 同时存在
 - [x] **R240** 跟芽芽走收起后 mood 回 idle（浏览器真点）
 - [x] **R241** smoke:r37 再跑一轮
+- [x] **R242** smoke:portals 再跑一轮
 - [x] **R243** 收起 ways 后 data-ways 消失（浏览器真点）
+- [x] **R244** 展开 ways 时 data-mood=listening
+- [x] **R245** YEAR_ROADMAP 回写至 R244
 - [x] **R246** STATE 刷新 ahead 与下一句
 - [x] **R247** 安静时段 data-quiet=1 可见（parent 真开）
 - [x] **R248** 静音后 data-muted=1（家长保存）
+- [x] **R249** smoke:r37 + smoke:portals 双绿
+- [x] **R250** 取消静音后 data-muted=0（家长保存）
+- [x] **R251** 取消安静后 data-quiet=0（家长保存）
+- [x] **R252** 静音 tip「声音先歇一会儿。」可见
 - [x] **R253** YEAR_ROADMAP 回写至 R252
+- [x] **R254** STATE 刷新 ahead
+- [x] **R255** smoke:r37 + smoke:portals 双绿
+- [x] **R256** 冷启动 data-muted=0 data-quiet=0（清 localStorage）
 - [x] **R257** 芽芽 data-sprout 存在且可点
-- [~] **R258** 呼唤芽芽后 mood 短暂 happy/listening
-- [ ] **R259** ROADMAP 去重「不做什么」尾段
-- [ ] **R260** smoke:portals 再跑一轮
+- [x] **R258** 呼唤芽芽后 mood 短暂 happy/listening
+- [x] **R259** ROADMAP 去重「不做什么」尾段并补全缺失 R 勾选
+- [~] **R260** smoke:portals 再跑一轮
+- [ ] **R261** YEAR_ROADMAP 回写至 R260
+- [ ] **R262** STATE 刷新 ahead
+- [ ] **R263** 月亮 data-moon 可点换氛围
+- [ ] **R264** 氛围 day/night 切换后 data-atmosphere 更新
+- [ ] **R265** smoke:r37 再跑一轮
+- [ ] **R266** age2 无「叫芽芽」按钮（sparse）
+- [ ] **R267** age5 有 data-call 叫芽芽
+- [ ] **R268** smoke:portals 再跑一轮
 
-- 多用户账号体系 / 云端社交
-
-- 多用户账号体系 / 云端社交
-
-- 多用户账号体系 / 云端社交
+## 不做什么
 
 - 多用户账号体系 / 云端社交
 - 商城、内购逼迫、广告
