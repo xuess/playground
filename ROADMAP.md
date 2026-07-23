@@ -274,9 +274,8 @@
 - [x] **R247** 安静时段 data-quiet=1 可见（parent 真开）
 - [x] **R248** 静音后 data-muted=1（家长保存）
 - [x] **R253** YEAR_ROADMAP 回写至 R252
-- [x] **R255** smoke:r37 + smoke:portals 双绿
-- [~] **R256** 冷启动 data-muted=0 data-quiet=0（清 localStorage）
-- [ ] **R257** 芽芽 data-sprout 存在且可点
+- [x] **R256** 冷启动 data-muted=0 data-quiet=0（清 localStorage）
+- [~] **R257** 芽芽 data-sprout 存在且可点
 - [ ] **R258** 呼唤芽芽后 mood 短暂 happy/listening
 - [ ] **R259** ROADMAP 去重「不做什么」尾段
 - [ ] **R260** smoke:portals 再跑一轮
