@@ -4,14 +4,15 @@
 
 ## Now
 
-- **阶段**：R1–R273 完成；**R274 进行中**（季节 tip）
+- **阶段**：R1–R275 完成；**R276 进行中**（smoke:portals）
 - **产品**：Lunara · 月芽 — 外置记忆 OS + 主岛世界（芽芽）
 - **预览**：`http://localhost:3000`（`/?at=alive` 可跳过仪式）
 - **自驱**：授权写在 `DECISIONS.md`；用户不说「停」就继续打磨与真测；每项里程碑验收后 commit（勿 push）
+- **证据**：`evidence/20260723-R274-season.png`、`evidence/20260723-R275-birthday.png`
 
 ## Open
 
-1. R274：季节 tip
+1. R276：smoke:portals
 2. 勿 push，除非用户明确要求
 
 ## Blockers
