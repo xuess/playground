@@ -257,9 +257,12 @@
 - [x] **R227** YEAR_ROADMAP 回写至 R226
 - [x] **R228** STATE 写清 ahead 提交数
 - [x] **R229** smoke:r37 再跑一轮
-- [ ] **R230** 画室 data-place=draw 冷启动 place=draw
-- [ ] **R231** 潮汐 data-place=tide 冷启动 place=tide
-- [ ] **R232** smoke:portals 再跑一轮
+- [x] **R230** 画室 data-place=draw 冷启动 place=draw
+- [x] **R231** 潮汐 data-place=tide 冷启动 place=tide
+- [x] **R232** smoke:portals 再跑一轮
+- [ ] **R233** place=garden 冷启动
+- [ ] **R234** place=song 冷启动（age5）
+- [ ] **R235** place=seek 冷启动（age5）
 
 - 多用户账号体系 / 云端社交
 
