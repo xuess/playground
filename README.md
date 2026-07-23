@@ -13,7 +13,8 @@
 | [`ROADMAP.md`](./ROADMAP.md) | 唯一有序任务来源 |
 | [`DECISIONS.md`](./DECISIONS.md) | 已拍板决策 |
 | [`VERIFY.md`](./VERIFY.md) | 验收（**强制浏览器实测**） |
-| [`LOOP.md`](./LOOP.md) | 持续闭环 · 自我疗愈 · 自我进化 |
+| [`YEAR_ROADMAP.md`](./YEAR_ROADMAP.md) | 四年内容演进蓝图 |
+| [`src/content/`](./src/content/) | Content Pack 扩展约定 |
 
 新开 AI 会话时，粘贴 `STATE.md` 里的「下一会话第一句指令」。
 

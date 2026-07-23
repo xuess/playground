@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { packsForAge } from "@/content/packs";
 import { ParentGate } from "@/parent/ParentGate";
 import { getAgeProfile, loadAgeBand, welcomeByTone, type AgeProfile } from "@/age/engine";
 import { getChildName } from "@/lib/childName";
@@ -447,8 +448,7 @@ export function MoonIsland() {
           >
             潮汐
           </button>
-          {profile.showAdvancedPlaces ? (
-            <>
+          {packsForAge(profile.band).some((p) => p.placeId === "song") ? (
               <button
                 type="button"
                 className={`${styles.portal} ${styles.portalSong}`}
@@ -457,6 +457,8 @@ export function MoonIsland() {
               >
                 声之夜
               </button>
+          ) : null}
+          {packsForAge(profile.band).some((p) => p.placeId === "seek") ? (
               <button
                 type="button"
                 className={`${styles.portal} ${styles.portalSeek}`}
@@ -465,7 +467,6 @@ export function MoonIsland() {
               >
                 捉迷藏
               </button>
-            </>
           ) : null}
         </>
       ) : null}
