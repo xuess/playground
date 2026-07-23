@@ -263,9 +263,12 @@
 - [x] **R233** place=garden 冷启动
 - [x] **R234** place=song 冷启动（age5）
 - [x] **R235** place=seek 冷启动（age5）
-- [ ] **R236** YEAR_ROADMAP 回写至 R235
-- [ ] **R237** smoke:r37 + smoke:portals 双绿
-- [ ] **R238** STATE 刷新 ahead 与下一句
+- [x] **R236** YEAR_ROADMAP 回写至 R235
+- [x] **R237** smoke:r37 + smoke:portals 双绿
+- [x] **R238** STATE 刷新 ahead 与下一句
+- [ ] **R239** 主岛 data-phase 与 aria-label 同时存在
+- [ ] **R240** 跟芽芽走收起后 mood 回 idle（浏览器真点）
+- [ ] **R241** smoke:r37 再跑一轮
 
 - 多用户账号体系 / 云端社交
 
