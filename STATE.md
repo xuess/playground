@@ -4,19 +4,20 @@
 
 ## Now
 
-- **阶段**：R1–R239 完成；**R240 进行中**（跟芽芽走收起后 mood 回 idle）
+- **阶段**：R1–R240 完成；**R241 进行中**（smoke:r37）
 - **产品**：Lunara · 月芽 — 外置记忆 OS + 主岛世界（芽芽）
 - **预览**：`http://localhost:3000`（`/?at=alive` 可跳过仪式）
 - **自驱**：授权写在 `DECISIONS.md`；用户不说「停」就继续打磨与真测；每项里程碑验收后 commit（勿 push）
-- **证据**：`evidence/20260723-R239-phase-aria.png`（aria=月芽岛，data-phase=alive）
+- **证据**：`evidence/20260723-R240-ways-close-idle.png`（展开 listening → 收起 idle）
 
 ## Done this session（摘）
 
-- R239：主岛 `aria-label=月芽岛` 与 `data-phase=alive` 并存
+- R239：主岛 aria-label + data-phase
+- R240：收起「跟芽芽走」后 data-mood=idle
 
 ## Open
 
-1. R240：跟芽芽走收起后 mood 回 idle
+1. R241：smoke:r37
 2. 勿 push，除非用户明确要求
 
 ## Blockers

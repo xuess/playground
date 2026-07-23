@@ -267,7 +267,7 @@
 - [x] **R237** smoke:r37 + smoke:portals 双绿
 - [x] **R238** STATE 刷新 ahead 与下一句
 - [x] **R239** 主岛 data-phase 与 aria-label 同时存在
-- [ ] **R240** 跟芽芽走收起后 mood 回 idle（浏览器真点）
+- [x] **R240** 跟芽芽走收起后 mood 回 idle（浏览器真点）
 - [ ] **R241** smoke:r37 再跑一轮
 - [ ] **R242** smoke:portals 再跑一轮
 - [ ] **R243** 收起 ways 后 data-ways 消失（浏览器真点）
