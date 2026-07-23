@@ -4,19 +4,19 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R89 完成；R90 进行中 |
+| 阶段 | R1–R90 完成；R91 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~97，未 push |
-| 最新 | R89：家长故事含找到芽芽摘要 |
+| git | ahead ~98，未 push |
+| 最新 | R90：YEAR_ROADMAP 回写至 R89，smoke 全绿 |
 
 ## 证据
 
-- `evidence/20260723-R89-find-story.png`
-- `evidence/20260723-R89-report.json`
+- `evidence/20260723-R90-smoke.json`
+- `YEAR_ROADMAP.md`
 
 ## 下一句
 
 ```text
-自驱继续 R90：YEAR_ROADMAP 回写 + smoke。未说停不要停。
+自驱继续 R91：挂画 Esc 收起。浏览器真测+commit。未说停不要停。
 ```
