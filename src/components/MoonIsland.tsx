@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getChildName } from "@/lib/childName";
+import { ensureAmbient, setAmbientForAtmosphere } from "@/world/ambient";
+import type { Atmosphere } from "@/world/atmosphere";
+import { ATMOSPHERE_LABEL, nextAtmosphere } from "@/world/atmosphere";
 import { PlaceScene } from "@/world/PlaceScene";
 import type { PlaceId } from "@/world/places";
 import styles from "./MoonIsland.module.css";
@@ -62,7 +65,7 @@ function moodLine(mood: YaYaMood, name: string, place: PlaceId): string {
       return "芽芽有一点点困……你还在就好。";
     case "idle":
     default:
-      return "摸摸我，或者去左边花园、右边潮汐滩看看。";
+      return "摸摸我；左边花园，右边潮汐；上面月亮可换天亮天黑。";
   }
 }
 
@@ -70,6 +73,7 @@ export function MoonIsland() {
   const [phase, setPhase] = useState<RitualPhase>("night");
   const [booted, setBooted] = useState(false);
   const [place, setPlace] = useState<PlaceId>("home");
+  const [atmosphere, setAtmosphere] = useState<Atmosphere>("night");
   const [name, setName] = useState("宝贝");
   const [mood, setMood] = useState<YaYaMood>("welcome");
   const idleTimer = useRef<number | null>(null);
@@ -92,6 +96,8 @@ export function MoonIsland() {
 
   const callYaya = useCallback(() => {
     if (phase !== "alive") return;
+    ensureAmbient();
+    setAmbientForAtmosphere(atmosphere);
     clearTimers();
     setMood("listening");
     moodTimer.current = window.setTimeout(() => {
@@ -101,7 +107,18 @@ export function MoonIsland() {
         scheduleIdle();
       }, 2200);
     }, 480);
-  }, [phase, clearTimers, scheduleIdle]);
+  }, [phase, atmosphere, clearTimers, scheduleIdle]);
+
+  const cycleSky = useCallback(() => {
+    if (phase !== "alive") return;
+    ensureAmbient();
+    setAtmosphere((a) => {
+      const next = nextAtmosphere(a);
+      setAmbientForAtmosphere(next);
+      setMood("idle");
+      return next;
+    });
+  }, [phase]);
 
   const goPlace = useCallback(
     (next: PlaceId) => {
@@ -158,14 +175,20 @@ export function MoonIsland() {
   }
 
   const presenceOn = phase === "alive";
-  const line = presenceOn ? moodLine(mood, name, place) : RITUAL_COPY[phase];
+  const line = presenceOn
+    ? [moodLine(mood, name, place), mood === "idle" ? `现在是${ATMOSPHERE_LABEL[atmosphere]}。` : ""]
+        .filter(Boolean)
+        .join("")
+    : RITUAL_COPY[phase];
 
   if (presenceOn && (place === "garden" || place === "tide")) {
     return (
       <PlaceScene
         place={place}
+        atmosphere={atmosphere}
         onHome={() => goPlace("home")}
         onCallYaya={callYaya}
+        onCycleSky={cycleSky}
         line={line}
       />
     );
@@ -173,10 +196,11 @@ export function MoonIsland() {
 
   return (
     <section
-      className={`${styles.island} ${styles[`phase_${phase}`]} ${presenceOn ? styles[`mood_${mood}`] : ""}`}
+      className={`${styles.island} ${styles[`phase_${phase}`]} ${styles[`sky_${atmosphere}`]} ${presenceOn ? styles[`mood_${mood}`] : ""}`}
       aria-label="月芽岛"
       data-phase={phase}
       data-place={place}
+      data-atmosphere={atmosphere}
       data-mood={presenceOn ? mood : undefined}
     >
       <div className={styles.veil} aria-hidden />
@@ -197,7 +221,14 @@ export function MoonIsland() {
         <span className={`${styles.star} ${styles.starD}`} />
       </div>
       <div className={styles.aurora} aria-hidden />
-      <div className={styles.moon} aria-hidden />
+      <button
+        type="button"
+        className={styles.moon}
+        aria-label="摸摸月亮，换换天亮天黑"
+        data-moon="true"
+        disabled={!presenceOn}
+        onClick={cycleSky}
+      />
       <div className={styles.mist} aria-hidden />
       <div className={styles.land} aria-hidden>
         <div className={styles.hillFar} />

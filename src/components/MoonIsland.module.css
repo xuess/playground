@@ -84,14 +84,27 @@
   height: min(28vw, 148px);
   translate: -50% 0;
   border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   background:
     radial-gradient(circle at 32% 30%, #fffdf5, var(--color-moon-milk) 42%, #cfc4ad 100%);
   box-shadow:
     0 0 48px rgba(239, 211, 106, 0.28),
     0 0 120px rgba(244, 240, 230, 0.14),
     inset -14px -10px 28px rgba(90, 78, 52, 0.12);
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.moon:disabled {
+  cursor: default;
   pointer-events: none;
-  z-index: 1;
+}
+
+.moon:focus-visible {
+  outline: 3px solid rgba(239, 211, 106, 0.55);
+  outline-offset: 6px;
 }
 
 .mist {
@@ -354,6 +367,56 @@
 .portal:active {
   transform: scale(0.96);
   background: rgba(239, 211, 106, 0.16);
+}
+
+/* R6 昼夜氛围 */
+.sky_night {
+  /* 默认夜，保持现有背景 */
+}
+
+.sky_dawn {
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 20%, rgba(232, 160, 106, 0.35), transparent 58%),
+    radial-gradient(ellipse 100% 70% at 50% 105%, rgba(106, 133, 100, 0.35), transparent 52%),
+    linear-gradient(180deg, #1a2035 0%, #3a3a55 35%, #c48762 78%, #e8b07a 100%);
+}
+
+.sky_dawn .moon {
+  background: radial-gradient(circle at 32% 30%, #fff6e4, #f0d2a8 50%, #d9a878 100%);
+  box-shadow: 0 0 60px rgba(232, 160, 106, 0.4), 0 0 120px rgba(240, 200, 140, 0.2);
+}
+
+.sky_day {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 8%, rgba(255, 244, 210, 0.55), transparent 55%),
+    radial-gradient(ellipse 100% 70% at 50% 105%, rgba(120, 160, 110, 0.45), transparent 52%),
+    linear-gradient(180deg, #7eb6d9 0%, #a9d0ef 40%, #d7ebe3 72%, #6f9a68 100%);
+}
+
+.sky_day .moon {
+  background: radial-gradient(circle at 32% 30%, #fffef5, #ffe9a8 48%, #f0c86a 100%);
+  box-shadow: 0 0 70px rgba(255, 220, 120, 0.55), 0 0 140px rgba(255, 240, 180, 0.28);
+}
+
+.sky_day .mark,
+.sky_day .title,
+.sky_day .line,
+.sky_day .hint {
+  color: #1c2a22;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.25);
+}
+
+.sky_day .mark,
+.sky_day .line,
+.sky_day .hint {
+  color: rgba(20, 36, 28, 0.78);
+}
+
+.sky_day .portal,
+.sky_day .callBtn {
+  background: rgba(255, 255, 255, 0.35);
+  color: #1c2a22;
+  border-color: rgba(28, 42, 34, 0.15);
 }
 
 /* Presence moods（仅 alive） */

@@ -1,24 +1,35 @@
 "use client";
 
+import type { Atmosphere } from "@/world/atmosphere";
 import styles from "./PlaceScene.module.css";
 
 type Props = {
   place: "garden" | "tide";
+  atmosphere: Atmosphere;
   onHome: () => void;
   onCallYaya: () => void;
+  onCycleSky: () => void;
   line: string;
 };
 
-export function PlaceScene({ place, onHome, onCallYaya, line }: Props) {
+export function PlaceScene({
+  place,
+  atmosphere,
+  onHome,
+  onCallYaya,
+  onCycleSky,
+  line,
+}: Props) {
   const title = place === "garden" ? "月光花园" : "潮汐滩";
   const tip =
     place === "garden" ? "花香轻轻的。想回家就点下面。" : "潮水一来一回。想回家就点下面。";
 
   return (
     <section
-      className={`${styles.scene} ${place === "garden" ? styles.garden : styles.tide}`}
+      className={`${styles.scene} ${place === "garden" ? styles.garden : styles.tide} ${styles[`sky_${atmosphere}`]}`}
       aria-label={title}
       data-place={place}
+      data-atmosphere={atmosphere}
     >
       <div className={styles.wash} aria-hidden />
       {place === "garden" ? (
@@ -33,6 +44,14 @@ export function PlaceScene({ place, onHome, onCallYaya, line }: Props) {
           <span className={`${styles.wave} ${styles.waveB}`} />
         </div>
       )}
+
+      <button
+        type="button"
+        className={styles.skyOrb}
+        aria-label="摸摸天空，换换天亮天黑"
+        data-moon="true"
+        onClick={onCycleSky}
+      />
 
       <button
         type="button"

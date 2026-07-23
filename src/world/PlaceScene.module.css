@@ -180,6 +180,62 @@
   cursor: pointer;
 }
 
+.skyOrb {
+  position: absolute;
+  top: max(5vh, 1.5rem);
+  left: 50%;
+  translate: -50% 0;
+  width: min(18vw, 88px);
+  height: min(18vw, 88px);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 3;
+  background: radial-gradient(circle at 32% 30%, #fffdf5, #f0d56a 55%, #c9a63a 100%);
+  box-shadow: 0 0 36px rgba(239, 211, 106, 0.35);
+}
+
+.sky_dawn {
+  filter: saturate(1.05);
+}
+
+.sky_dawn.garden {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 18%, rgba(232, 160, 106, 0.28), transparent 55%),
+    linear-gradient(180deg, #2a2430 0%, #6a4a3a 40%, #5a7a48 100%);
+}
+
+.sky_dawn.tide {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 12%, rgba(232, 180, 140, 0.22), transparent 55%),
+    linear-gradient(180deg, #1a2435 0%, #3a5060 45%, #2a6a70 100%);
+}
+
+.sky_day.garden {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 12%, rgba(255, 244, 200, 0.45), transparent 55%),
+    linear-gradient(180deg, #8ec4e8 0%, #c8e4c0 50%, #6a9a58 100%);
+}
+
+.sky_day.tide {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 10%, rgba(255, 250, 220, 0.4), transparent 55%),
+    linear-gradient(180deg, #7eb8d8 0%, #9fd0d8 48%, #3a8a90 100%);
+}
+
+.sky_day .kicker,
+.sky_day .title,
+.sky_day .tip,
+.sky_day .line {
+  color: #1c2a22;
+  text-shadow: none;
+}
+
+.sky_day .homeBtn {
+  background: rgba(255, 255, 255, 0.4);
+  color: #1c2a22;
+}
+
 @keyframes floaty {
   0%,
   100% {
