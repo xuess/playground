@@ -299,11 +299,15 @@
 - [x] **R281** smoke:r37 再跑一轮
 - [x] **R282** data-stars 为数字且 ≥0
 - [x] **R284** smoke:portals 再跑一轮
-- [x] **R286** STATE 刷新 ahead
-- [~] **R287** 潮汐涟漪后 data-tide-marks 增加
-- [ ] **R288** 花园开花后 data-blooms 增加（若有）
-- [ ] **R289** smoke:r37 + smoke:portals 双绿
+- [x] **R287** 潮汐涟漪后 data-tide-marks 增加
+- [x] **R288** 花园开花后 data-blooms 增加（若有）
+- [~] **R289** smoke:r37 + smoke:portals 双绿
 - [ ] **R290** reduced-motion 下仍可进岛（media emulate）
+- [ ] **R291** YEAR_ROADMAP 回写至 R290
+- [ ] **R292** STATE 刷新 ahead
+- [ ] **R293** 声之夜敲 2 音后可回家
+- [ ] **R294** 捉迷藏找到后 data-yaya-found
+- [ ] **R295** smoke:r37 再跑一轮
 
 ## 不做什么
 
