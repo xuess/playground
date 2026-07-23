@@ -290,6 +290,22 @@ export function MoonIsland() {
     };
   }, [phase, scheduleIdle, clearTimers]);
 
+  useEffect(() => {
+    if (phase !== "alive") return;
+    let minutes = 20;
+    try {
+      const raw = window.localStorage.getItem("lunara.parent.v1");
+      if (raw) minutes = JSON.parse(raw).minutes || 20;
+    } catch {
+      /* ignore */
+    }
+    const tip = window.setTimeout(() => {
+      setFestive("玩一会儿啦，要不要抱抱芽芽休息一下？");
+      window.setTimeout(() => setFestive(null), 5000);
+    }, Math.max(5, minutes) * 60 * 1000);
+    return () => window.clearTimeout(tip);
+  }, [phase]);
+
   if (!booted) {
     return (
       <section className={styles.island} aria-label="月芽岛" aria-busy="true" data-phase="boot">
