@@ -302,9 +302,10 @@ export function MoonIsland() {
       return;
     }
 
-    // 回访：跳过长仪式，直接苏醒（仍可用 ?at= 强制看仪式）
+    // 回访：跳过长仪式，直接苏醒（?ritual=1 可强制再看）
+    const forceRitual = new URLSearchParams(window.location.search).get("ritual") === "1";
     const returning = window.localStorage.getItem("lunara.visited.v1") === "1";
-    if (returning) {
+    if (returning && !forceRitual) {
       setPhase("alive");
       setPlace(startPlace);
       setBooted(true);

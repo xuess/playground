@@ -211,6 +211,21 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
           </a>
           <button
             type="button"
+            className={styles.link}
+            data-parent-ritual
+            onClick={() => {
+              try {
+                window.localStorage.removeItem("lunara.visited.v1");
+              } catch {
+                /* ignore */
+              }
+              window.location.href = "/?ritual=1";
+            }}
+          >
+            再看一次入岛仪式
+          </button>
+          <button
+            type="button"
             className={styles.save}
             data-parent-save
             onClick={() => {
