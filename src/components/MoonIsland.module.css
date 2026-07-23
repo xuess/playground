@@ -265,6 +265,7 @@
   padding: var(--space-md);
   margin-top: -14vh;
   max-width: 36rem;
+  pointer-events: none;
 }
 
 .mark {
@@ -284,6 +285,7 @@
   padding: 0.25rem 0.5rem;
   cursor: default;
   color: inherit;
+  pointer-events: auto;
 }
 
 .title {
@@ -387,7 +389,7 @@
 
 .waysToggle {
   position: absolute;
-  z-index: 5;
+  z-index: 12;
   left: 50%;
   bottom: 14%;
   translate: -50% 0;
@@ -404,7 +406,7 @@
 
 .ways {
   position: absolute;
-  z-index: 5;
+  z-index: 12;
   left: 50%;
   top: 42%;
   translate: -50% 0;
