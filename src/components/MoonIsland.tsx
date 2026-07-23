@@ -6,6 +6,7 @@ import { getChildName } from "@/lib/childName";
 import { ensureAmbient, playBloomChime, playSoftWhoosh, setAmbientForAtmosphere } from "@/world/ambient";
 import type { Atmosphere } from "@/world/atmosphere";
 import { ATMOSPHERE_LABEL, nextAtmosphere } from "@/world/atmosphere";
+import { loadVault, saveMelody, type MelodyWork } from "@/world/vault";
 import {
   loadMilestones,
   unlockMilestone,
@@ -101,6 +102,7 @@ export function MoonIsland() {
   const [name, setName] = useState("宝贝");
   const [profile, setProfile] = useState<AgeProfile>(() => getAgeProfile("2"));
   const [milestones, setMilestones] = useState<Milestone[]>([]);
+  const [vault, setVault] = useState<MelodyWork[]>([]);
   const [festive, setFestive] = useState<string | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
   const idleTimer = useRef<number | null>(null);
@@ -224,6 +226,7 @@ export function MoonIsland() {
     setMemory(loadMemory());
     setProfile(getAgeProfile(loadAgeBand()));
     setMilestones(loadMilestones());
+    setVault(loadVault());
 
     if (frozen) {
       setPhase(frozen);
@@ -296,6 +299,10 @@ export function MoonIsland() {
       <SongNight
         onHome={() => goPlace("home")}
         onNote={() => celebrate("first_song")}
+        onSaveMelody={(notes) => {
+          const next = saveMelody(notes);
+          setVault(next);
+        }}
         line={line}
       />
     );
@@ -328,6 +335,7 @@ export function MoonIsland() {
       data-age={profile.band}
       data-tone={profile.yayaTone}
       data-stars={milestones.length}
+      data-vault={vault.length}
       data-mood={presenceOn ? mood : undefined}
     >
       <div className={styles.veil} aria-hidden />
@@ -353,6 +361,15 @@ export function MoonIsland() {
             style={{ left: `${22 + i * 14}%`, top: `${18 + (i % 2) * 8}%` }}
             title={m.title}
             data-memory-star={m.id}
+          />
+        ))}
+        {vault.map((w, i) => (
+          <span
+            key={w.id}
+            className={styles.vaultNote}
+            style={{ left: `${30 + i * 10}%`, top: `${48 + (i % 3) * 5}%` }}
+            title="挂在岛上的小旋律"
+            data-vault-note={w.id}
           />
         ))}
       </div>

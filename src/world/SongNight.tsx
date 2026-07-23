@@ -1,11 +1,13 @@
 "use client";
 
+import { useRef } from "react";
 import { playMelodyNote } from "@/world/ambient";
 import styles from "./SongNight.module.css";
 
 type Props = {
   onHome: () => void;
   onNote?: () => void;
+  onSaveMelody?: (notes: number[]) => void;
   line: string;
 };
 
@@ -17,7 +19,9 @@ const ORBS = [
   { i: 4, label: "嗡" },
 ];
 
-export function SongNight({ onHome, onNote, line }: Props) {
+export function SongNight({ onHome, onNote, onSaveMelody, line }: Props) {
+  const seq = useRef<number[]>([]);
+
   return (
     <section className={styles.scene} aria-label="声之夜" data-place="song">
       <div className={styles.glow} aria-hidden />
@@ -38,6 +42,7 @@ export function SongNight({ onHome, onNote, line }: Props) {
             aria-label={`音点${orb.label}`}
             onClick={() => {
               playMelodyNote(orb.i);
+              seq.current = [...seq.current, orb.i].slice(-12);
               onNote?.();
             }}
           />
@@ -48,8 +53,16 @@ export function SongNight({ onHome, onNote, line }: Props) {
         {line}
       </p>
 
-      <button type="button" className={styles.homeBtn} data-home="true" onClick={onHome}>
-        回小岛
+      <button
+        type="button"
+        className={styles.homeBtn}
+        data-home="true"
+        onClick={() => {
+          onSaveMelody?.(seq.current);
+          onHome();
+        }}
+      >
+        带回小岛
       </button>
     </section>
   );
