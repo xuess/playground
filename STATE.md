@@ -4,15 +4,15 @@
 
 ## Now
 
-- **阶段**：R1–R270 完成；**R271 进行中**（隐私页 /privacy）
+- **阶段**：R1–R272 完成；**R273 进行中**（双冒烟）
 - **产品**：Lunara · 月芽 — 外置记忆 OS + 主岛世界（芽芽）
 - **预览**：`http://localhost:3000`（`/?at=alive` 可跳过仪式）
 - **自驱**：授权写在 `DECISIONS.md`；用户不说「停」就继续打磨与真测；每项里程碑验收后 commit（勿 push）
-- **本地**：ahead **207**（未 push）；下一句：打开 /privacy 中文页
+- **证据**：`evidence/20260723-R271-privacy.png`、`evidence/20260723-R272-privacy-link.png`
 
 ## Open
 
-1. R271：隐私页
+1. R273：双冒烟
 2. 勿 push，除非用户明确要求
 
 ## Blockers
