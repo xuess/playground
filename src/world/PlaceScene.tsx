@@ -36,7 +36,9 @@ export function PlaceScene({
   const title = place === "garden" ? "月光花园" : "潮汐滩";
   const tip =
     place === "garden"
-      ? "摸摸空地，会开一朵只属于你的花。"
+      ? blooms.length === 0
+        ? "空地上摸摸，会开一朵花。"
+        : "摸摸空地，会开一朵只属于你的花。"
       : "摸摸潮水，留下闪亮的小印记。";
 
   const spawnSplash = (x: number, y: number) => {

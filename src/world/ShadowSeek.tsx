@@ -19,15 +19,19 @@ export function ShadowSeek({ onHome, onFound }: Props) {
   const [found, setFound] = useState(false);
   const [tries, setTries] = useState(0);
   const [hint, setHint] = useState("芽芽藏起来啦。摸摸找找看。");
+  const [missId, setMissId] = useState<string | null>(null);
 
   const probe = (id: string) => {
     if (found) return;
     setTries((t) => t + 1);
     if (id === hideAt) {
       setFound(true);
+      setMissId(null);
       setHint("找到啦！芽芽笑嘻嘻。");
       onFound();
     } else {
+      setMissId(id);
+      window.setTimeout(() => setMissId((m) => (m === id ? null : m)), 420);
       setHint("这里没有……再摸摸别处。");
     }
   };
@@ -46,8 +50,9 @@ export function ShadowSeek({ onHome, onFound }: Props) {
           <button
             key={spot.id}
             type="button"
-            className={`${styles.spot} ${styles[`spot_${spot.id}`]} ${found && hideAt === spot.id ? styles.revealed : ""}`}
+            className={`${styles.spot} ${styles[`spot_${spot.id}`]} ${found && hideAt === spot.id ? styles.revealed : ""} ${missId === spot.id ? styles.miss : ""}`}
             data-spot={spot.id}
+            data-miss={missId === spot.id ? "1" : "0"}
             aria-label={spot.label}
             onClick={() => probe(spot.id)}
           >

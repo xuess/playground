@@ -80,6 +80,11 @@
   transform: scale(0.96);
 }
 
+.miss {
+  animation: missShake 0.42s ease;
+  background: rgba(180, 90, 70, 0.18);
+}
+
 .revealed {
   background: rgba(239, 211, 106, 0.2);
   box-shadow: 0 0 28px rgba(239, 211, 106, 0.35);
@@ -149,6 +154,19 @@
   100% {
     opacity: 0.55;
     transform: scale(1);
+  }
+}
+
+@keyframes missShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
   }
 }
 
