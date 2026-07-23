@@ -338,6 +338,24 @@
   background: rgba(239, 211, 106, 0.18);
 }
 
+.transit {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, rgba(95, 122, 90, 0.35), #0c1424 70%);
+}
+
+.transitText {
+  margin: 0;
+  padding: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  letter-spacing: 0.12em;
+  color: var(--color-moon-milk);
+  text-align: center;
+  animation: brandIn 0.8s ease both;
+}
+
 .portal {
   position: absolute;
   z-index: 4;

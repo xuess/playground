@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getChildName } from "@/lib/childName";
-import { ensureAmbient, setAmbientForAtmosphere } from "@/world/ambient";
+import { ensureAmbient, playBloomChime, playSoftWhoosh, setAmbientForAtmosphere } from "@/world/ambient";
 import type { Atmosphere } from "@/world/atmosphere";
 import { ATMOSPHERE_LABEL, nextAtmosphere } from "@/world/atmosphere";
 import {
@@ -82,6 +82,7 @@ export function MoonIsland() {
   const [place, setPlace] = useState<PlaceId>("home");
   const [atmosphere, setAtmosphere] = useState<Atmosphere>("night");
   const [memory, setMemory] = useState<WorldMemory>({ gardenBlooms: [], tideMarks: 0, updatedAt: 0 });
+  const [transit, setTransit] = useState<string | null>(null);
   const [name, setName] = useState("宝贝");
   const [mood, setMood] = useState<YaYaMood>("welcome");
   const idleTimer = useRef<number | null>(null);
@@ -129,6 +130,7 @@ export function MoonIsland() {
   }, [phase]);
 
   const plantBloom = useCallback((x: number, y: number) => {
+    playBloomChime();
     setMemory((prev) => {
       const next = addGardenBloom(prev, x, Math.min(82, Math.max(28, y)));
       saveMemory(next);
@@ -138,6 +140,7 @@ export function MoonIsland() {
   }, []);
 
   const touchTide = useCallback(() => {
+    playBloomChime();
     setMemory((prev) => {
       const next = addTideMark(prev);
       saveMemory(next);
@@ -149,6 +152,31 @@ export function MoonIsland() {
   const goPlace = useCallback(
     (next: PlaceId) => {
       if (phase !== "alive" && next !== "home") return;
+      ensureAmbient();
+      const leavingGarden = place === "garden" && next === "home";
+      const enteringGarden = next === "garden" && place !== "garden";
+      if (enteringGarden) {
+        playSoftWhoosh();
+        setTransit("走进花香里……");
+        window.setTimeout(() => {
+          setPlace("garden");
+          setTransit(null);
+          setMood("welcome");
+          scheduleIdle();
+        }, 1100);
+        return;
+      }
+      if (leavingGarden) {
+        playSoftWhoosh();
+        setTransit("花还在这儿等你。");
+        window.setTimeout(() => {
+          setPlace("home");
+          setTransit(null);
+          setMood("idle");
+          scheduleIdle();
+        }, 1000);
+        return;
+      }
       setPlace(next);
       setMood("welcome");
       clearTimers();
@@ -157,7 +185,7 @@ export function MoonIsland() {
         scheduleIdle();
       }, 2600);
     },
-    [phase, clearTimers, scheduleIdle],
+    [phase, place, clearTimers, scheduleIdle],
   );
 
   useLayoutEffect(() => {
@@ -197,6 +225,14 @@ export function MoonIsland() {
     return (
       <section className={styles.island} aria-label="月芽岛" aria-busy="true" data-phase="boot">
         <div className={styles.veil} aria-hidden />
+      </section>
+    );
+  }
+
+  if (transit) {
+    return (
+      <section className={styles.transit} aria-live="polite" data-transit="true">
+        <p className={styles.transitText}>{transit}</p>
       </section>
     );
   }
