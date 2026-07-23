@@ -22,6 +22,8 @@ import {
   saveMemory,
   type WorldMemory,
 } from "@/world/memory";
+import { CloudStudio } from "@/world/CloudStudio";
+import { loadDoodles, saveDoodle, type Doodle } from "@/world/doodles";
 import { PlaceScene } from "@/world/PlaceScene";
 import { ShadowSeek } from "@/world/ShadowSeek";
 import { SongNight } from "@/world/SongNight";
@@ -58,7 +60,8 @@ function readFrozenPhase(): RitualPhase | null {
 function readStartPlace(): PlaceId {
   if (typeof window === "undefined") return "home";
   const p = new URLSearchParams(window.location.search).get("place");
-  if (p === "garden" || p === "tide" || p === "home" || p === "song" || p === "seek") return p;
+  if (p === "garden" || p === "tide" || p === "home" || p === "song" || p === "seek" || p === "draw")
+    return p;
   return "home";
 }
 
@@ -89,8 +92,8 @@ function moodLine(mood: YaYaMood, name: string, place: PlaceId, profile: AgeProf
       return profile.shortCopy ? "困……" : "芽芽有一点点困……你还在就好。";
     case "idle":
     default:
-      if (profile.sparseUi) return "摸摸芽芽。左边花园，右边潮汐。";
-      return "摸摸我；左边花园，右边潮汐；上面月亮可换天亮天黑。";
+      if (profile.sparseUi) return "摸摸芽芽。点「跟芽芽走」去玩。";
+      return "摸摸我；点「跟芽芽走」去花园、潮汐或画室；月亮可换天亮天黑。";
   }
 }
 
@@ -105,6 +108,7 @@ export function MoonIsland() {
   const [profile, setProfile] = useState<AgeProfile>(() => getAgeProfile("2"));
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [vault, setVault] = useState<MelodyWork[]>([]);
+  const [doodles, setDoodles] = useState<Doodle[]>([]);
   const [festive, setFestive] = useState<string | null>(null);
   const [softTip, setSoftTip] = useState<string | null>(null);
   const [parentOpen, setParentOpen] = useState(false);
@@ -263,6 +267,7 @@ export function MoonIsland() {
     setProfile(getAgeProfile(loadAgeBand()));
     setMilestones(loadMilestones());
     setVault(loadVault());
+    setDoodles(loadDoodles());
 
     if (frozen) {
       setPhase(frozen);
@@ -333,6 +338,15 @@ export function MoonIsland() {
         .join("")
     : RITUAL_COPY[phase];
 
+  if (presenceOn && place === "draw") {
+    return (
+      <CloudStudio
+        onHome={() => goPlace("home")}
+        onSave={(dataUrl) => setDoodles(saveDoodle(dataUrl))}
+      />
+    );
+  }
+
   if (presenceOn && place === "seek") {
     return (
       <ShadowSeek
@@ -389,6 +403,7 @@ export function MoonIsland() {
       data-tone={profile.yayaTone}
       data-stars={milestones.length}
       data-vault={vault.length}
+      data-doodles={doodles.length}
       data-mood={presenceOn ? mood : undefined}
       data-ripple={ripples.length}
       onPointerDown={(e) => {
@@ -430,6 +445,17 @@ export function MoonIsland() {
             style={{ left: `${30 + i * 10}%`, top: `${48 + (i % 3) * 5}%` }}
             title="挂在岛上的小旋律"
             data-vault-note={w.id}
+          />
+        ))}
+        {doodles.map((d, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={d.id}
+            src={d.dataUrl}
+            alt="挂在岛上的画"
+            className={styles.doodleFrame}
+            style={{ left: `${12 + i * 12}%`, bottom: `${38 + (i % 2) * 6}%` }}
+            data-doodle={d.id}
           />
         ))}
       </div>
@@ -493,6 +519,19 @@ export function MoonIsland() {
                   }}
                 >
                   声之夜
+                </button>
+              ) : null}
+              {packsForAge(profile.band).some((p) => p.placeId === "draw") ? (
+                <button
+                  type="button"
+                  className={styles.portal}
+                  data-portal="draw"
+                  onClick={() => {
+                    setShowWays(false);
+                    goPlace("draw");
+                  }}
+                >
+                  画室
                 </button>
               ) : null}
               {packsForAge(profile.band).some((p) => p.placeId === "seek") ? (

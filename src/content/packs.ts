@@ -39,6 +39,13 @@ export const packs: ContentPack[] = [
     placeId: "tide",
     summary: "潮水一来一回，留下闪亮小印。",
   },
+  {
+    id: "pack-cloud-studio",
+    title: "云朵画室",
+    minAge: "2",
+    placeId: "draw",
+    summary: "手指在云上画画，作品可挂回小岛。",
+  },
 ];
 
 export function packsForAge(age: "2" | "3" | "4" | "5" | "6"): ContentPack[] {

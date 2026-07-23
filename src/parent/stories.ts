@@ -1,3 +1,4 @@
+import { loadDoodles } from "@/world/doodles";
 import { loadMilestones } from "@/world/milestones";
 import { loadMemory } from "@/world/memory";
 import { loadVault } from "@/world/vault";
@@ -7,6 +8,7 @@ export function buildParentStories(): string[] {
   const memory = loadMemory();
   const milestones = loadMilestones();
   const vault = loadVault();
+  const doodles = loadDoodles();
 
   if (memory.gardenBlooms.length > 0) {
     stories.push(`她在月光花园留下了 ${memory.gardenBlooms.length} 朵会发光的花。`);
@@ -16,6 +18,9 @@ export function buildParentStories(): string[] {
   }
   if (vault.length > 0) {
     stories.push(`岛上挂着 ${vault.length} 段她带回的小旋律。`);
+  }
+  if (doodles.length > 0) {
+    stories.push(`云朵画室里，有 ${doodles.length} 幅她挂回小岛的画。`);
   }
   for (const m of milestones) {
     stories.push(`升起过一颗星：${m.title}。`);

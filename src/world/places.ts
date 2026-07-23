@@ -1,4 +1,4 @@
-export type PlaceId = "home" | "garden" | "tide" | "song" | "seek";
+export type PlaceId = "home" | "garden" | "tide" | "song" | "seek" | "draw";
 
 export const PLACE_LABEL: Record<PlaceId, string> = {
   home: "月芽岛",
@@ -6,4 +6,5 @@ export const PLACE_LABEL: Record<PlaceId, string> = {
   tide: "潮汐滩",
   song: "声之夜",
   seek: "影子捉迷藏",
+  draw: "云朵画室",
 };
