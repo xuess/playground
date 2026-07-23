@@ -1,0 +1,11 @@
+{
+  "before": 0,
+  "after": 1,
+  "anim": "PlaceScene-module__z7N6oq__bloomPop, PlaceScene-module__z7N6oq__floaty",
+  "pt": {
+    "x": 200,
+    "y": 500,
+    "tag": "SECTION"
+  },
+  "ok": true
+}

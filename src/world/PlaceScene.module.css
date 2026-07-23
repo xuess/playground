@@ -68,12 +68,12 @@
 
 .memoryBloom {
   position: absolute;
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   translate: -50% -50%;
   border-radius: 50%;
-  box-shadow: 0 0 14px rgba(239, 211, 106, 0.4);
-  animation: floaty 4s ease-in-out infinite;
+  box-shadow: 0 0 18px rgba(239, 211, 106, 0.55);
+  animation: bloomPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both, floaty 4s ease-in-out 0.55s infinite;
 }
 
 .tideMark {
@@ -269,13 +269,28 @@
   color: #1c2a22;
 }
 
+@keyframes bloomPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
 @keyframes floaty {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translate(-50%, -50%) translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translate(-50%, -50%) translateY(-8px);
   }
 }
 
