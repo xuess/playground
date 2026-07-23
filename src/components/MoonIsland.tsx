@@ -470,8 +470,8 @@ export function MoonIsland() {
       /* ignore */
     }
     const tip = window.setTimeout(() => {
-      setSoftTip("玩一会儿啦，要不要抱抱芽芽休息一下？");
-      window.setTimeout(() => setSoftTip(null), 5000);
+      setSoftTip((prev) => prev ?? "玩一会儿啦，要不要抱抱芽芽休息一下？");
+      window.setTimeout(() => setSoftTip((prev) => (prev?.includes("休息") ? null : prev)), 5000);
     }, Math.max(3000, minutes * 60 * 1000));
     return () => window.clearTimeout(tip);
   }, [phase, parentOpen]);
@@ -794,7 +794,7 @@ export function MoonIsland() {
       </header>
 
       <p className={styles.hint} aria-live="polite">
-        {festive ? `岛上升起一颗星：${festive}` : softTip ? softTip : line}
+        {softTip ? softTip : festive ? `岛上升起一颗星：${festive}` : line}
       </p>
 
       {presenceOn && !profile.sparseUi ? (
