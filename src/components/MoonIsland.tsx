@@ -483,6 +483,7 @@ export function MoonIsland() {
 
   useEffect(() => {
     if (phase !== "alive" || parentOpen || place !== "home") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const gurgle = window.setTimeout(() => {
       setSoftTip((prev) => prev ?? (profile.shortCopy ? "……芽芽在。" : "我在这儿陪你。"));
       window.setTimeout(() => {
