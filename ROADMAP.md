@@ -286,9 +286,8 @@
 - [x] **R256** 冷启动 data-muted=0 data-quiet=0（清 localStorage）
 - [x] **R257** 芽芽 data-sprout 存在且可点
 - [x] **R258** 呼唤芽芽后 mood 短暂 happy/listening
-- [x] **R259** ROADMAP 去重「不做什么」尾段并补全缺失 R 勾选
-- [~] **R260** smoke:portals 再跑一轮
-- [ ] **R261** YEAR_ROADMAP 回写至 R260
+- [x] **R260** smoke:portals 再跑一轮
+- [~] **R261** YEAR_ROADMAP 回写至 R260
 - [ ] **R262** STATE 刷新 ahead
 - [ ] **R263** 月亮 data-moon 可点换氛围
 - [ ] **R264** 氛围 day/night 切换后 data-atmosphere 更新
