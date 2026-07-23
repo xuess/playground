@@ -121,6 +121,7 @@ export function MoonIsland() {
   const [parentOpen, setParentOpen] = useState(false);
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
   const [showWays, setShowWays] = useState(false);
+  const [viewingDoodle, setViewingDoodle] = useState<Doodle | null>(null);
   const brandTaps = useRef(0);
   const brandTimer = useRef<number | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
@@ -479,16 +480,21 @@ export function MoonIsland() {
             data-vault-note={w.id}
           />
         ))}
+      </div>
+      <div className={styles.hangings} aria-label="挂在岛上的画">
         {doodles.map((d, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <button
             key={d.id}
-            src={d.dataUrl}
-            alt="挂在岛上的画"
-            className={styles.doodleFrame}
+            type="button"
+            className={styles.doodleBtn}
             style={{ left: `${12 + i * 12}%`, bottom: `${38 + (i % 2) * 6}%` }}
             data-doodle={d.id}
-          />
+            aria-label="看看挂在岛上的画"
+            onClick={() => setViewingDoodle(d)}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={d.dataUrl} alt="" className={styles.doodleFrame} />
+          </button>
         ))}
       </div>
       <div className={styles.aurora} aria-hidden />
@@ -627,6 +633,20 @@ export function MoonIsland() {
       {presenceOn ? (
         <button type="button" className={styles.callBtn} onClick={callYaya} data-call="true">
           叫芽芽
+        </button>
+      ) : null}
+
+      {viewingDoodle ? (
+        <button
+          type="button"
+          className={styles.doodleViewer}
+          data-doodle-viewer="true"
+          aria-label="收起画"
+          onClick={() => setViewingDoodle(null)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={viewingDoodle.dataUrl} alt="放大看的云画" className={styles.doodleViewerImg} />
+          <span className={styles.doodleViewerTip}>摸摸空白处收起</span>
         </button>
       ) : null}
     </section>
