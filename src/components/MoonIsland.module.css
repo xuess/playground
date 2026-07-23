@@ -428,10 +428,15 @@
   font-size: 1.15rem;
 }
 
-.ageSparse .portal {
-  min-width: 72px;
-  min-height: 72px;
-  font-size: 1.05rem;
+.ageSparse .sprout {
+  width: max(88px, calc(var(--touch-min) + 20px));
+  height: max(88px, calc(var(--touch-min) + 20px));
+  bottom: 30%;
+}
+
+.ageSparse .callBtn {
+  font-size: 1.15rem;
+  min-width: 10rem;
 }
 
 .ageRich .hint {
