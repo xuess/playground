@@ -248,9 +248,12 @@
 - [x] **R218** smoke:r37 + smoke:portals 双绿抽检
 - [x] **R219** 主岛 data-muted=0 默认冷启动
 - [x] **R220** YEAR_ROADMAP 回写；冒烟再跑
-- [ ] **R221** 主岛 data-quiet 默认 0 冷启动
-- [ ] **R222** 主岛 data-atmosphere 默认 night 冷启动
-- [ ] **R223** smoke:r37 再跑一轮
+- [x] **R221** 主岛 data-quiet 默认 0 冷启动
+- [x] **R222** 主岛 data-atmosphere 默认 night 冷启动
+- [x] **R223** smoke:r37 再跑一轮
+- [ ] **R224** 芽芽 sprout aria-label 呼唤芽芽（浏览器真点）
+- [ ] **R225** waysToggle data-ways-toggle 存在（浏览器真点）
+- [ ] **R226** smoke:portals 再跑一轮
 
 - 多用户账号体系 / 云端社交
 
