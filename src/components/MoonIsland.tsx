@@ -106,6 +106,7 @@ export function MoonIsland() {
   const [vault, setVault] = useState<MelodyWork[]>([]);
   const [festive, setFestive] = useState<string | null>(null);
   const [parentOpen, setParentOpen] = useState(false);
+  const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
   const brandTaps = useRef(0);
   const brandTimer = useRef<number | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
@@ -152,6 +153,22 @@ export function MoonIsland() {
       return next;
     });
   }, [phase]);
+
+  const spawnRipple = useCallback((clientX: number, clientY: number, el: HTMLElement) => {
+    const rect = el.getBoundingClientRect();
+    const id = Date.now() + Math.random();
+    setRipples((r) => [
+      ...r.slice(-6),
+      {
+        id,
+        x: ((clientX - rect.left) / rect.width) * 100,
+        y: ((clientY - rect.top) / rect.height) * 100,
+      },
+    ]);
+    window.setTimeout(() => {
+      setRipples((r) => r.filter((x) => x.id !== id));
+    }, 700);
+  }, []);
 
   const onBrandTap = useCallback(() => {
     brandTaps.current += 1;
@@ -354,6 +371,13 @@ export function MoonIsland() {
       data-stars={milestones.length}
       data-vault={vault.length}
       data-mood={presenceOn ? mood : undefined}
+      data-ripple={ripples.length}
+      onPointerDown={(e) => {
+        if (!presenceOn) return;
+        const t = e.target as HTMLElement;
+        if (t.closest("button") || t.closest("a")) return;
+        spawnRipple(e.clientX, e.clientY, e.currentTarget);
+      }}
     >
       <div className={styles.veil} aria-hidden />
 
@@ -462,6 +486,15 @@ export function MoonIsland() {
       </button>
 
       <div className={styles.grain} aria-hidden />
+      {ripples.map((r) => (
+        <span
+          key={r.id}
+          className={styles.ripple}
+          style={{ left: `${r.x}%`, top: `${r.y}%` }}
+          data-ripple-el
+        />
+      ))}
+      {festive ? <div className={styles.growBurst} data-grow-burst aria-hidden /> : null}
 
       <header className={styles.brand}>
         <button type="button" className={styles.markBtn} data-parent-trigger onClick={onBrandTap}>

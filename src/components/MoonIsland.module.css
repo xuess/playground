@@ -440,6 +440,50 @@
   animation: drift 8s ease-in-out infinite alternate;
 }
 
+.ripple {
+  position: absolute;
+  z-index: 6;
+  width: 18px;
+  height: 18px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid rgba(239, 211, 106, 0.55);
+  pointer-events: none;
+  animation: rippleOut 0.7s ease-out forwards;
+}
+
+.growBurst {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 28%, rgba(239, 211, 106, 0.35), transparent 45%);
+  animation: growFlash 1.2s ease-out both;
+}
+
+@keyframes rippleOut {
+  from {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(6);
+    opacity: 0;
+  }
+}
+
+@keyframes growFlash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .portal:active {
   transform: scale(0.96);
   background: rgba(239, 211, 106, 0.16);
