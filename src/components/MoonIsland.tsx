@@ -13,6 +13,7 @@ import {
   type WorldMemory,
 } from "@/world/memory";
 import { PlaceScene } from "@/world/PlaceScene";
+import { ShadowSeek } from "@/world/ShadowSeek";
 import { SongNight } from "@/world/SongNight";
 import type { PlaceId } from "@/world/places";
 import styles from "./MoonIsland.module.css";
@@ -47,7 +48,7 @@ function readFrozenPhase(): RitualPhase | null {
 function readStartPlace(): PlaceId {
   if (typeof window === "undefined") return "home";
   const p = new URLSearchParams(window.location.search).get("place");
-  if (p === "garden" || p === "tide" || p === "home" || p === "song") return p;
+  if (p === "garden" || p === "tide" || p === "home" || p === "song" || p === "seek") return p;
   return "home";
 }
 
@@ -250,6 +251,18 @@ export function MoonIsland() {
         .join("")
     : RITUAL_COPY[phase];
 
+  if (presenceOn && place === "seek") {
+    return (
+      <ShadowSeek
+        onHome={() => goPlace("home")}
+        onFound={() => {
+          setMood("happy");
+          playBloomChime();
+        }}
+      />
+    );
+  }
+
   if (presenceOn && place === "song") {
     return (
       <SongNight
@@ -342,6 +355,14 @@ export function MoonIsland() {
             onClick={() => goPlace("song")}
           >
             声之夜
+          </button>
+          <button
+            type="button"
+            className={`${styles.portal} ${styles.portalSeek}`}
+            data-portal="seek"
+            onClick={() => goPlace("seek")}
+          >
+            捉迷藏
           </button>
         </>
       ) : null}
