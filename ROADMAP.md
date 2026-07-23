@@ -291,10 +291,9 @@
 - [x] **R266** age2 无「叫芽芽」按钮（sparse）
 - [x] **R268** smoke:portals 再跑一轮
 - [x] **R269** YEAR_ROADMAP 回写至 R268
-- [~] **R270** STATE 刷新 ahead
-- [ ] **R271** 隐私页 /privacy 可打开且中文
-- [ ] **R272** 家长面板隐私链接可点
-- [ ] **R273** smoke:r37 + smoke:portals 双绿
+- [x] **R271** 隐私页 /privacy 可打开且中文
+- [x] **R272** 家长面板隐私链接可点
+- [~] **R273** smoke:r37 + smoke:portals 双绿
 - [ ] **R274** 季节 tip（?season=）可见一次
 - [ ] **R275** birthday=1 时 data-birthday 可见
 - [ ] **R276** smoke:portals 再跑一轮
