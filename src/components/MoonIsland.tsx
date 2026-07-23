@@ -830,7 +830,11 @@ export function MoonIsland() {
           className={styles.doodleViewer}
           data-doodle-viewer="true"
           aria-label="收起画"
-          onClick={() => setViewingDoodle(null)}
+          onClick={() => {
+            setViewingDoodle(null);
+            setSoftTip(profile.shortCopy ? "画还在岛上。" : "画还挂在岛上，想看再摸摸。");
+            window.setTimeout(() => setSoftTip(null), 2800);
+          }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={viewingDoodle.dataUrl} alt="放大看的云画" className={styles.doodleViewerImg} />
