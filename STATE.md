@@ -4,19 +4,20 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R93 完成；R94 进行中 |
+| 阶段 | R1–R94 完成；R95 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~101，未 push |
-| 最新 | R93：两岁档「跟芽芽走」热区加大 |
+| git | ahead ~102，未 push |
+| 最新 | R94：age2 ways 更大，age5 适中对照 |
 
 ## 证据
 
-- `evidence/20260723-R93-ways-hit.png`
-- `evidence/20260723-R93-report.json` → 184×68
+- `evidence/20260723-R94-ways-age2.png`
+- `evidence/20260723-R94-ways-age5.png`
+- `evidence/20260723-R94-report.json`
 
 ## 下一句
 
 ```text
-自驱继续 R94：五岁档跟芽芽走热区对照。浏览器真测+commit。未说停不要停。
+自驱继续 R95：清空痕迹后空园引导。浏览器真测+commit。未说停不要停。
 ```
