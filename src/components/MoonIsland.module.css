@@ -412,6 +412,16 @@
   font-size: 0.98rem;
 }
 
+.memoryStar {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d0, #efd36a);
+  box-shadow: 0 0 16px rgba(239, 211, 106, 0.85);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
 .portal:active {
   transform: scale(0.96);
   background: rgba(239, 211, 106, 0.16);

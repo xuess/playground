@@ -7,6 +7,12 @@ import { ensureAmbient, playBloomChime, playSoftWhoosh, setAmbientForAtmosphere 
 import type { Atmosphere } from "@/world/atmosphere";
 import { ATMOSPHERE_LABEL, nextAtmosphere } from "@/world/atmosphere";
 import {
+  loadMilestones,
+  unlockMilestone,
+  type Milestone,
+  type MilestoneId,
+} from "@/world/milestones";
+import {
   addGardenBloom,
   addTideMark,
   loadMemory,
@@ -94,6 +100,8 @@ export function MoonIsland() {
   const [transit, setTransit] = useState<string | null>(null);
   const [name, setName] = useState("宝贝");
   const [profile, setProfile] = useState<AgeProfile>(() => getAgeProfile("2"));
+  const [milestones, setMilestones] = useState<Milestone[]>([]);
+  const [festive, setFestive] = useState<string | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
   const idleTimer = useRef<number | null>(null);
   const moodTimer = useRef<number | null>(null);
@@ -139,6 +147,16 @@ export function MoonIsland() {
     });
   }, [phase]);
 
+  const celebrate = useCallback((id: MilestoneId) => {
+    const { list, newly } = unlockMilestone(id);
+    setMilestones(list);
+    if (newly) {
+      playBloomChime();
+      setFestive(list.find((m) => m.id === id)?.title ?? "一颗新星星");
+      window.setTimeout(() => setFestive(null), 2800);
+    }
+  }, []);
+
   const plantBloom = useCallback((x: number, y: number) => {
     playBloomChime();
     setMemory((prev) => {
@@ -147,7 +165,8 @@ export function MoonIsland() {
       return next;
     });
     setMood("happy");
-  }, []);
+    celebrate("first_bloom");
+  }, [celebrate]);
 
   const touchTide = useCallback(() => {
     playBloomChime();
@@ -204,6 +223,7 @@ export function MoonIsland() {
     setName(getChildName());
     setMemory(loadMemory());
     setProfile(getAgeProfile(loadAgeBand()));
+    setMilestones(loadMilestones());
 
     if (frozen) {
       setPhase(frozen);
@@ -265,6 +285,7 @@ export function MoonIsland() {
         onFound={() => {
           setMood("happy");
           playBloomChime();
+          celebrate("first_find");
         }}
       />
     );
@@ -274,6 +295,7 @@ export function MoonIsland() {
     return (
       <SongNight
         onHome={() => goPlace("home")}
+        onNote={() => celebrate("first_song")}
         line={line}
       />
     );
@@ -305,6 +327,7 @@ export function MoonIsland() {
       data-atmosphere={atmosphere}
       data-age={profile.band}
       data-tone={profile.yayaTone}
+      data-stars={milestones.length}
       data-mood={presenceOn ? mood : undefined}
     >
       <div className={styles.veil} aria-hidden />
@@ -323,6 +346,15 @@ export function MoonIsland() {
         <span className={`${styles.star} ${styles.starB}`} />
         <span className={`${styles.star} ${styles.starC}`} />
         <span className={`${styles.star} ${styles.starD}`} />
+        {milestones.map((m, i) => (
+          <span
+            key={m.id}
+            className={styles.memoryStar}
+            style={{ left: `${22 + i * 14}%`, top: `${18 + (i % 2) * 8}%` }}
+            title={m.title}
+            data-memory-star={m.id}
+          />
+        ))}
       </div>
       <div className={styles.aurora} aria-hidden />
       <button
@@ -406,7 +438,7 @@ export function MoonIsland() {
       </header>
 
       <p className={styles.hint} aria-live="polite">
-        {line}
+        {festive ? `岛上升起一颗星：${festive}` : line}
       </p>
 
       {presenceOn ? (

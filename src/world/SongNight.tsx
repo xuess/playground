@@ -5,6 +5,7 @@ import styles from "./SongNight.module.css";
 
 type Props = {
   onHome: () => void;
+  onNote?: () => void;
   line: string;
 };
 
@@ -16,7 +17,7 @@ const ORBS = [
   { i: 4, label: "嗡" },
 ];
 
-export function SongNight({ onHome, line }: Props) {
+export function SongNight({ onHome, onNote, line }: Props) {
   return (
     <section className={styles.scene} aria-label="声之夜" data-place="song">
       <div className={styles.glow} aria-hidden />
@@ -35,7 +36,10 @@ export function SongNight({ onHome, line }: Props) {
             style={{ ["--i" as string]: orb.i }}
             data-note={orb.i}
             aria-label={`音点${orb.label}`}
-            onClick={() => playMelodyNote(orb.i)}
+            onClick={() => {
+              playMelodyNote(orb.i);
+              onNote?.();
+            }}
           />
         ))}
       </div>
