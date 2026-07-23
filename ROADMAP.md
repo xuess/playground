@@ -232,9 +232,13 @@
 - [x] **R184** data-birthday=1 在生日强制参数下可见（浏览器真点）
 - [x] **R185** 非生日时 data-birthday=0（浏览器真点）
 - [~] **R186** smoke:r37 再跑一轮
-- [ ] **R187** 主岛 data-quiet 随安静时段开关（浏览器真点）
-- [ ] **R188** 安静模式 class quietMode 生效（浏览器真点）
-- [ ] **R189** YEAR_ROADMAP 回写；冒烟再跑
+- [x] **R186** smoke:r37 再跑一轮
+- [x] **R187** 主岛 data-quiet 随安静时段开关（浏览器真点）
+- [x] **R188** 安静模式 class quietMode 生效（浏览器真点）
+- [~] **R189** YEAR_ROADMAP 回写；冒烟再跑
+- [ ] **R190** 关闭安静后 data-quiet=0（浏览器真点）
+- [ ] **R191** VERIFY.md 检查项仍可被 smoke 覆盖（文档对齐）
+- [ ] **R192** smoke:r37 再跑一轮
 
 - 多用户账号体系 / 云端社交
 
