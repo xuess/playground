@@ -83,6 +83,8 @@ git commit（本里程碑一次提交）
 - 中英混杂 UI → 违反中文友好决策
 - Chrome DevTools MCP profile 占用导致无法 navigate → 降级用本机 Chrome headless 对 localhost 实拍截图，仍算浏览器真实验收
 - 父目录存在其它 lockfile 时 Next 会误判 workspace root → 在 `next.config.ts` 钉死 `turbopack.root` / `outputFileTracingRoot`
+- Google Fonts / `next/font` 在网络不稳时会阻断 build → 中文优先系统字体栈（见 DECISIONS）
+- 热更新 + 并行 `next build` 可能弄脏 `.next` 导致 500 → 清缓存重启；截图前先 `curl` 确认端口与 200
 - （后续追加…）
 
 ---

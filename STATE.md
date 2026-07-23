@@ -11,26 +11,24 @@
 | 字段 | 值 |
 |------|-----|
 | 产品 | Lunara · 月芽 |
-| 阶段 | `P0-R1-done` → 下一步 R2 |
+| 阶段 | `P0-R2-done` → 下一步 R3 |
 | 上次更新 | 2026-07-23 |
-| 上次会话摘要 | 完成 R1：Next.js 脚手架 + 设计 token + 空岛骨架；Chrome 真机截图验收通过并 commit |
-| 阻塞 | 无（Chrome DevTools MCP profile 占用时，可用本机 Chrome headless 截图验收） |
+| 上次会话摘要 | 完成 R2 品牌落地；系统中文字体；Chrome 实拍验收并准备 commit |
+| 阻塞 | 无 |
 | 语言 | 仅简体中文 |
 | 当前年龄档（产品设定） | 2.0–2.5（触碰与奇迹） |
+| 本地预览 | 若 3000 被占用，dev 可能在 http://localhost:3001 |
 
 ---
 
 ## 现在真实存在的东西
 
-- [x] `PROMPT.md` — 产品宪法与愿景
-- [x] `STATE.md` / `ROADMAP.md` / `DECISIONS.md` / `VERIFY.md` / `LOOP.md` — 持续演进 OS
-- [x] `.cursor/rules/lunara-continuity.mdc` — 防漂移规则
-- [x] 可运行的 Next.js 应用（`npm run dev` → http://localhost:3000）
-- [x] 空岛骨架 + 设计 token（芽芽为光点占位）
-- [ ] 完整品牌打磨 / 入岛仪式（R2/R3）
-- [ ] 任一玩法
-- [ ] 家长模式
-- [x] `evidence/20260723-R1-island-skeleton.png` 浏览器验收截图
+- [x] 持续演进 OS 全套文件
+- [x] Next.js 可运行应用
+- [x] R1 空岛骨架
+- [x] R2 品牌第一屏（月芽英雄级 + 中文气质 + 芽芽光核小叶）
+- [ ] 入岛仪式（R3）
+- [ ] 玩法 / 家长模式
 
 ---
 
@@ -44,31 +42,30 @@
 
 | 项 | 证据 | 日期 |
 |----|------|------|
-| 外置记忆 OS 落地 | 根目录 OS 文件存在 | 2026-07-23 |
-| OS 强化（浏览器/中文/commit/LOOP） | VERIFY/LOOP/DECISIONS/Rule 已更新 | 2026-07-23 |
-| **R1** 脚手架 + token + 空岛 | `npm run build` 成功；Chrome 截图 `evidence/20260723-R1-island-skeleton.png`；手测 `evidence/20260723-R1-notes.md` | 2026-07-23 |
+| **R1** 脚手架 | `evidence/20260723-R1-*`；commit `1f96b73` | 2026-07-23 |
+| **R2** 品牌落地 | `evidence/20260723-R2-brand-island.png` + notes；`npm run build` 通过 | 2026-07-23 |
 
 ---
 
 ## 疗愈日志
 
-- Chrome DevTools MCP `list_pages`/`navigate` 因 profile 占用失败 → 改用本机 Google Chrome `--headless=new --screenshot` 对 localhost:3000 实拍 → 复验通过
-- Next 多 lockfile 警告 → `next.config.ts` 设置 `turbopack.root` + `outputFileTracingRoot` 为本仓库
+- Google Fonts / `next/font` TLS 失败 → 系统中文字体栈 → build 恢复
+- 热更新后 `.next` ENOENT / 500 → 杀旧进程、清 `.next`、改用 3001 复验通过
+- Chrome MCP profile 占用 → 继续用本机 Chrome headless
 
 ---
 
 ## 进化笔记
 
-- 本轮学到：验收工具链要有降级方案（MCP 挂了仍须真浏览器截图）
-- 易碎点 / 下次预防：父目录 `pnpm-lock.yaml` 会干扰 Next 根推断；已钉死 root
-- 流程或文档要改吗：已在 LOOP「已知陷阱」追加 MCP 降级；VERIFY 可承认「本机 Chrome headless 实拍」等同浏览器验收
+- 本轮学到：中文项目优先系统字体，勿绑死外网字体 CDN
+- 易碎点：rename 组件 + 并行 build 易弄脏 `.next`；验收前确认端口与 HTTP 200
+- 流程：已写入 DECISIONS 字体策略；LOOP 已知陷阱补充端口/缓存
 
 ---
 
 ## 用户验证反馈（最新）
 
-> 格式：看到了什么 / 哪里不对 / 优先级  
-> （尚无用户手测反馈）— R1 标记为可演示，建议你本地 `npm run dev` 看一眼
+> （待你本地打开看一眼品牌第一屏）
 
 —
 
@@ -78,16 +75,14 @@
 
 ```text
 你是 Lunara 研发团队。先读 PROMPT.md、STATE.md、ROADMAP.md、DECISIONS.md、VERIFY.md、LOOP.md。
-只做 ROADMAP 当前第 1 项未完成任务：R2 品牌落地——强化第一屏单一世界构图与中文文案气质（仍非仪表盘）；不要做入岛仪式（那是 R3）。
-完成门禁：npm run dev → 浏览器真实打开并截图到 evidence/ → 更新 STATE → 勾选 R2 → 本里程碑一次 git commit。
-失败则按 LOOP 疗愈。禁止扩展范围。禁止用代码审查代替浏览器验收。
+只做 R3：入岛仪式——打开 → 月光聚合 → 芽芽出现 → 岛苏醒（≥1 组有意图动效）；不要做 Presence 全套（R4）。
+完成门禁：浏览器真实打开完整仪式路径并截图 evidence/ → 更新 STATE → 勾选 R3 → 一次 git commit。
+失败按 LOOP 疗愈。禁止扩 scope。禁止用代码审查代替浏览器验收。
 ```
 
 ---
 
 ## 风险与提醒
 
-- 以 DECISIONS 为准：仅中文、浏览器强制验收、R 项一次 commit、遵循 LOOP。
-- 禁止把产品做成游戏合集或功能仪表盘。
 - 未要求前不要 `git push`。
-- 开发服务器可能仍在跑：http://localhost:3000
+- 验收前确认 `curl` 本地页为 200，勿截到旧端口的错误页。

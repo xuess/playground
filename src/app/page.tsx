@@ -1,10 +1,10 @@
-import { IslandSkeleton } from "@/components/IslandSkeleton";
+import { MoonIsland } from "@/components/MoonIsland";
 import styles from "./page.module.css";
 
 export default function HomePage() {
   return (
     <main className={styles.stage}>
-      <IslandSkeleton />
+      <MoonIsland />
     </main>
   );
 }

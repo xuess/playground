@@ -1,18 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700&display=swap");
-
 :root {
   /* Lunara · Magical Soft Realism */
-  --color-moon-milk: #f3efe6;
-  --color-moss: #5f7a5a;
-  --color-apricot: #e8a06a;
-  --color-night-indigo: #1a2744;
-  --color-deep-night: #0f1829;
-  --color-firefly: #f0d56a;
-  --color-mist: rgba(243, 239, 230, 0.12);
-  --color-glow: rgba(240, 213, 106, 0.35);
+  --color-moon-milk: #f4f0e6;
+  --color-moss: #6a8564;
+  --color-moss-deep: #2f422f;
+  --color-apricot: #e59b62;
+  --color-night-indigo: #1b2a4a;
+  --color-deep-night: #0c1424;
+  --color-firefly: #efd36a;
+  --color-sea-glass: #7f9e9a;
+  --color-mist: rgba(244, 240, 230, 0.14);
+  --color-glow: rgba(239, 211, 106, 0.38);
 
-  --font-display: "ZCOOL XiaoWei", "Songti SC", serif;
-  --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  /* 中文友好：优先系统字形，不依赖外网字体 CDN */
+  --font-display: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "STSong", serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    sans-serif;
 
   --space-xs: 0.5rem;
   --space-sm: 1rem;
@@ -40,6 +42,7 @@ body {
   background: var(--color-deep-night);
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 button {
