@@ -106,6 +106,7 @@ export function MoonIsland() {
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [vault, setVault] = useState<MelodyWork[]>([]);
   const [festive, setFestive] = useState<string | null>(null);
+  const [softTip, setSoftTip] = useState<string | null>(null);
   const [parentOpen, setParentOpen] = useState(false);
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
   const [showWays, setShowWays] = useState(false);
@@ -300,8 +301,8 @@ export function MoonIsland() {
       /* ignore */
     }
     const tip = window.setTimeout(() => {
-      setFestive("玩一会儿啦，要不要抱抱芽芽休息一下？");
-      window.setTimeout(() => setFestive(null), 5000);
+      setSoftTip("玩一会儿啦，要不要抱抱芽芽休息一下？");
+      window.setTimeout(() => setSoftTip(null), 5000);
     }, Math.max(3000, minutes * 60 * 1000));
     return () => window.clearTimeout(tip);
   }, [phase]);
@@ -549,7 +550,7 @@ export function MoonIsland() {
       </header>
 
       <p className={styles.hint} aria-live="polite">
-        {festive ? `岛上升起一颗星：${festive}` : line}
+        {festive ? `岛上升起一颗星：${festive}` : softTip ? softTip : line}
       </p>
 
       {presenceOn ? (
