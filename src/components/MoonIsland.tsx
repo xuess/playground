@@ -27,6 +27,7 @@ import {
 import {
   addGardenBloom,
   addTideMark,
+  clearWorldTraces,
   loadMemory,
   saveMemory,
   type WorldMemory,
@@ -820,6 +821,12 @@ export function MoonIsland() {
         setName(getChildName());
         loadQuietHours();
         setQuietOn(isQuietHours());
+      }}
+      onClearTraces={() => {
+        setMemory(clearWorldTraces());
+        setSoftTip("花园和潮汐，又变得空空静静。");
+        window.setTimeout(() => setSoftTip(null), 3200);
+        setParentOpen(false);
       }}
     />
     </>

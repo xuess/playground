@@ -61,3 +61,9 @@ export function addTideMark(memory: WorldMemory): WorldMemory {
     updatedAt: Date.now(),
   };
 }
+
+export function clearWorldTraces(): WorldMemory {
+  const next = emptyMemory();
+  saveMemory(next);
+  return next;
+}

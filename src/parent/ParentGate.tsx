@@ -11,11 +11,12 @@ type Props = {
   open: boolean;
   onClose: () => void;
   onSaved: (band: AgeBand) => void;
+  onClearTraces?: () => void;
 };
 
 const AGES: AgeBand[] = ["2", "3", "4", "5", "6"];
 
-export function ParentGate({ open, onClose, onSaved }: Props) {
+export function ParentGate({ open, onClose, onSaved, onClearTraces }: Props) {
   const [step, setStep] = useState<"gate" | "panel">("gate");
   const [digits, setDigits] = useState("");
   const [band, setBand] = useState<AgeBand>("2");
@@ -209,6 +210,17 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
           <a className={styles.link} href="/privacy" data-privacy-link>
             阅读隐私与安全说明
           </a>
+          <button
+            type="button"
+            className={styles.link}
+            data-parent-clear-traces
+            onClick={() => {
+              if (!window.confirm("清空花园的花与潮汐印记？纪念星和画还在。")) return;
+              onClearTraces?.();
+            }}
+          >
+            温柔清空花园与潮汐痕迹
+          </button>
           <button
             type="button"
             className={styles.link}
