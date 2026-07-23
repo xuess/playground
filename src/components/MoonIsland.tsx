@@ -302,7 +302,7 @@ export function MoonIsland() {
     const tip = window.setTimeout(() => {
       setFestive("玩一会儿啦，要不要抱抱芽芽休息一下？");
       window.setTimeout(() => setFestive(null), 5000);
-    }, Math.max(5, minutes) * 60 * 1000);
+    }, Math.max(3000, minutes * 60 * 1000));
     return () => window.clearTimeout(tip);
   }, [phase]);
 
