@@ -4,19 +4,19 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R170 完成；R171 进行中 |
+| 阶段 | R1–R173 完成；R174 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~153，未 push |
-| 最新 | R169–R170：画室擦掉；家长错误密码提示 |
+| git | ahead ~155，未 push |
+| 最新 | R172–R173：家长门正确开合 |
 
 ## 证据
 
-- `evidence/20260723-R169-clear.png`
-- `evidence/20260723-R170-bad-pin.png`
+- `evidence/20260723-R172-panel.png`
+- `evidence/20260723-R173-cancel.png`
 
 ## 下一句
 
 ```text
-自驱继续 R171：YEAR_ROADMAP + smoke。未说停不要停。
+自驱继续 R174：smoke。未说停不要停。
 ```
