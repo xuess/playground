@@ -133,6 +133,7 @@ export function MoonIsland() {
   const [mutedOn, setMutedOn] = useState(false);
   const waysIntroSaid = useRef(false);
   const seekFoundRef = useRef(false);
+  const songSavedRef = useRef(false);
   const tipHoldUntil = useRef(0);
   const brandTaps = useRef(0);
   const brandTimer = useRef<number | null>(null);
@@ -367,12 +368,19 @@ export function MoonIsland() {
       }
       if (leavingSong) {
         playSoftWhoosh();
+        const justSaved = songSavedRef.current;
+        songSavedRef.current = false;
         setTransit("歌声还在风里。");
         window.setTimeout(() => {
           setPlace("home");
           setTransit(null);
           setMood("idle");
           scheduleIdle();
+          if (justSaved) {
+            tipHoldUntil.current = Date.now() + 5000;
+            setSoftTip(profile.shortCopy ? "歌声挂上啦。" : "小旋律挂回小岛啦，摸摸听听。");
+            window.setTimeout(() => setSoftTip(null), 3600);
+          }
         }, 1000);
         return;
       }
@@ -595,6 +603,7 @@ export function MoonIsland() {
         onSaveMelody={(notes) => {
           const next = saveMelody(notes);
           setVault(next);
+          songSavedRef.current = true;
         }}
         line={line}
         emptyVault={vault.length === 0}
