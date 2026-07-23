@@ -293,10 +293,17 @@
 - [x] **R269** YEAR_ROADMAP 回写至 R268
 - [x] **R271** 隐私页 /privacy 可打开且中文
 - [x] **R272** 家长面板隐私链接可点
-- [x] **R273** smoke:r37 + smoke:portals 双绿
-- [~] **R274** 季节 tip（?season=）可见一次
-- [ ] **R275** birthday=1 时 data-birthday 可见
-- [ ] **R276** smoke:portals 再跑一轮
+- [x] **R274** 季节 tip（?season=）可见一次
+- [x] **R275** birthday=1 时 data-birthday 可见
+- [~] **R276** smoke:portals 再跑一轮
+- [ ] **R277** YEAR_ROADMAP 回写至 R276
+- [ ] **R278** STATE 刷新 ahead
+- [ ] **R279** 挂画 Esc 收起（浏览器真按）
+- [ ] **R280** 挂画空白处点击收起
+- [ ] **R281** smoke:r37 再跑一轮
+- [ ] **R282** data-stars 为数字且 ≥0
+- [ ] **R283** data-vault 为数字且 ≥0
+- [ ] **R284** smoke:portals 再跑一轮
 
 ## 不做什么
 
