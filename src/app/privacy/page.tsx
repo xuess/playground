@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <li>你可随时在浏览器中清除本站数据，即清除本地记忆。</li>
       </ul>
       <p className={styles.note}>若你把本应用装在专用平板上，建议关闭其它浏览器广告与陌生 App 通知。</p>
-      <Link className={styles.back} href="/?at=alive">
+      <Link className={styles.back} href="/?at=alive" data-back="true">
         回小岛
       </Link>
     </main>
