@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ParentGate } from "@/parent/ParentGate";
 import { getAgeProfile, loadAgeBand, welcomeByTone, type AgeProfile } from "@/age/engine";
 import { getChildName } from "@/lib/childName";
 import { ensureAmbient, playBloomChime, playSoftWhoosh, setAmbientForAtmosphere } from "@/world/ambient";
@@ -104,6 +105,9 @@ export function MoonIsland() {
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [vault, setVault] = useState<MelodyWork[]>([]);
   const [festive, setFestive] = useState<string | null>(null);
+  const [parentOpen, setParentOpen] = useState(false);
+  const brandTaps = useRef(0);
+  const brandTimer = useRef<number | null>(null);
   const [mood, setMood] = useState<YaYaMood>("welcome");
   const idleTimer = useRef<number | null>(null);
   const moodTimer = useRef<number | null>(null);
@@ -148,6 +152,18 @@ export function MoonIsland() {
       return next;
     });
   }, [phase]);
+
+  const onBrandTap = useCallback(() => {
+    brandTaps.current += 1;
+    if (brandTimer.current) window.clearTimeout(brandTimer.current);
+    brandTimer.current = window.setTimeout(() => {
+      brandTaps.current = 0;
+    }, 2500);
+    if (brandTaps.current >= 5) {
+      brandTaps.current = 0;
+      setParentOpen(true);
+    }
+  }, []);
 
   const celebrate = useCallback((id: MilestoneId) => {
     const { list, newly } = unlockMilestone(id);
@@ -326,6 +342,7 @@ export function MoonIsland() {
   }
 
   return (
+    <>
     <section
       className={`${styles.island} ${styles[`phase_${phase}`]} ${styles[`sky_${atmosphere}`]} ${presenceOn ? styles[`mood_${mood}`] : ""} ${profile.sparseUi ? styles.ageSparse : styles.ageRich}`}
       aria-label="月芽岛"
@@ -447,7 +464,9 @@ export function MoonIsland() {
       <div className={styles.grain} aria-hidden />
 
       <header className={styles.brand}>
-        <p className={styles.mark}>Lunara</p>
+        <button type="button" className={styles.markBtn} data-parent-trigger onClick={onBrandTap}>
+          <p className={styles.mark}>Lunara</p>
+        </button>
         <h1 className={styles.title}>月芽</h1>
         {profile.shortCopy ? null : (
           <p className={styles.line}>只为你发光的小岛，正在轻轻醒来。</p>
@@ -464,5 +483,14 @@ export function MoonIsland() {
         </button>
       ) : null}
     </section>
+    <ParentGate
+      open={parentOpen}
+      onClose={() => setParentOpen(false)}
+      onSaved={(band) => {
+        setProfile(getAgeProfile(band));
+        setName(getChildName());
+      }}
+    />
+    </>
   );
 }

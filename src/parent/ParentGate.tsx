@@ -1,0 +1,149 @@
+"use client";
+
+import { useState } from "react";
+import { getAgeProfile, saveAgeBand, type AgeBand } from "@/age/engine";
+import { getChildName, setChildName } from "@/lib/childName";
+import styles from "./ParentGate.module.css";
+
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  onSaved: (band: AgeBand) => void;
+};
+
+const AGES: AgeBand[] = ["2", "3", "4", "5", "6"];
+
+export function ParentGate({ open, onClose, onSaved }: Props) {
+  const [step, setStep] = useState<"gate" | "panel">("gate");
+  const [digits, setDigits] = useState("");
+  const [band, setBand] = useState<AgeBand>("2");
+  const [name, setName] = useState(getChildName());
+  const [minutes, setMinutes] = useState(20);
+  const [quiet, setQuiet] = useState(false);
+  const [err, setErr] = useState("");
+
+  if (!open) return null;
+
+  const press = (d: string) => {
+    const next = (digits + d).slice(0, 4);
+    setDigits(next);
+    setErr("");
+    if (next.length === 4) {
+      if (next === "1234") {
+        setStep("panel");
+        setDigits("");
+      } else {
+        setErr("不对哦，再试试（默认 1234）");
+        setDigits("");
+      }
+    }
+  };
+
+  const save = () => {
+    saveAgeBand(band);
+    setChildName(name);
+    window.localStorage.setItem(
+      "lunara.parent.v1",
+      JSON.stringify({ minutes, quiet, updatedAt: Date.now() }),
+    );
+    onSaved(band);
+    onClose();
+    setStep("gate");
+  };
+
+  return (
+    <div className={styles.overlay} data-parent="true" role="dialog" aria-label="家长守护">
+      {step === "gate" ? (
+        <div className={styles.card}>
+          <h2 className={styles.title}>家长入口</h2>
+          <p className={styles.desc}>请输入四位数字（默认 1234）。孩子主路径看不到这里。</p>
+          <div className={styles.dots} aria-hidden>
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className={digits.length > i ? styles.dotOn : styles.dot} />
+            ))}
+          </div>
+          {err ? <p className={styles.err}>{err}</p> : null}
+          <div className={styles.pad}>
+            {["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].map((k) =>
+              k === "" ? (
+                <span key="sp" />
+              ) : (
+                <button
+                  key={k}
+                  type="button"
+                  className={styles.key}
+                  data-key={k}
+                  onClick={() => {
+                    if (k === "⌫") setDigits((d) => d.slice(0, -1));
+                    else press(k);
+                  }}
+                >
+                  {k}
+                </button>
+              ),
+            )}
+          </div>
+          <button type="button" className={styles.link} onClick={onClose}>
+            返回小岛
+          </button>
+        </div>
+      ) : (
+        <div className={styles.card} data-parent-panel="true">
+          <h2 className={styles.title}>守护设置</h2>
+          <label className={styles.label}>
+            孩子昵称
+            <input
+              className={styles.input}
+              value={name}
+              maxLength={8}
+              data-parent-name
+              onChange={(e) => setName(e.target.value)}
+            />
+          </label>
+          <p className={styles.label}>年龄大概是</p>
+          <div className={styles.ages}>
+            {AGES.map((a) => (
+              <button
+                key={a}
+                type="button"
+                data-age-option={a}
+                className={band === a ? styles.ageOn : styles.age}
+                onClick={() => setBand(a)}
+              >
+                {a} 岁
+              </button>
+            ))}
+          </div>
+          <label className={styles.label}>
+            温柔提醒时长（分钟）
+            <input
+              className={styles.input}
+              type="number"
+              min={5}
+              max={60}
+              value={minutes}
+              data-parent-minutes
+              onChange={(e) => setMinutes(Number(e.target.value) || 20)}
+            />
+          </label>
+          <label className={styles.check}>
+            <input
+              type="checkbox"
+              checked={quiet}
+              data-parent-quiet
+              onChange={(e) => setQuiet(e.target.checked)}
+            />
+            安静时段：降低提示音量感（夜间更柔）
+          </label>
+          <p className={styles.hint}>当前档位语气：{getAgeProfile(band).yayaTone}</p>
+          <button type="button" className={styles.save} data-parent-save onClick={save}>
+            保存
+          </button>
+          <button type="button" className={styles.link} onClick={onClose}>
+            取消
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
