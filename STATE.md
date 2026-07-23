@@ -4,19 +4,19 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R104 完成；R105 进行中 |
+| 阶段 | R1–R106 完成；R107 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~112，未 push |
-| 最新 | R104：未找到就回家无庆祝 tip |
+| git | ahead ~114，未 push |
+| 最新 | R106：呼唤芽芽后 mood=happy |
 
 ## 证据
 
-- `evidence/20260723-R104-nofind.png`
-- `evidence/20260723-R104-report.json`
+- `evidence/20260723-R106-call.png`
+- `evidence/20260723-R106-report.json`
 
 ## 下一句
 
 ```text
-自驱继续 R105：smoke + age2 开花抽检。未说停不要停。
+自驱继续 R107：潮印 tip 持有期防咕哝。浏览器真测+commit。未说停不要停。
 ```
