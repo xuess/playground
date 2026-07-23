@@ -22,6 +22,7 @@ const ORBS = [
 export function SongNight({ onHome, onNote, onSaveMelody, line }: Props) {
   const seq = useRef<number[]>([]);
   const [nudge, setNudge] = useState<string | null>(null);
+  const [hit, setHit] = useState<number | null>(null);
 
   return (
     <section className={styles.scene} aria-label="声之夜" data-place="song">
@@ -37,14 +38,17 @@ export function SongNight({ onHome, onNote, onSaveMelody, line }: Props) {
           <button
             key={orb.i}
             type="button"
-            className={styles.orb}
+            className={hit === orb.i ? `${styles.orb} ${styles.orbHit}` : styles.orb}
             style={{ ["--i" as string]: orb.i }}
             data-note={orb.i}
+            data-orb-hit={hit === orb.i ? "1" : "0"}
             aria-label={`音点${orb.label}`}
             onClick={() => {
               playMelodyNote(orb.i);
               seq.current = [...seq.current, orb.i].slice(-12);
               setNudge(null);
+              setHit(orb.i);
+              window.setTimeout(() => setHit((h) => (h === orb.i ? null : h)), 320);
               onNote?.();
             }}
           />
