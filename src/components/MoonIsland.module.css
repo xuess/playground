@@ -863,46 +863,54 @@
 
 /* gather：月光微粒聚合 */
 .phase_gather .veil {
-  opacity: 0.55;
-  background: radial-gradient(circle at 50% 22%, rgba(239, 211, 106, 0.12), #050a14 68%);
+  opacity: 0.48;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(239, 211, 106, 0.32), transparent 38%),
+    radial-gradient(circle at 50% 22%, rgba(244, 240, 230, 0.14), #050a14 72%);
 }
 .phase_gather .motes {
   opacity: 1;
 }
 .phase_gather .mote1 {
-  animation: moteIn 1.4s ease forwards;
-  --tx: 28vw;
-  --ty: 4vh;
+  animation: moteIn 1.35s ease forwards;
+  --tx: 32vw;
+  --ty: 6vh;
 }
 .phase_gather .mote2 {
-  animation: moteIn 1.4s ease 0.05s forwards;
-  --tx: -22vw;
-  --ty: -2vh;
+  animation: moteIn 1.35s ease 0.05s forwards;
+  --tx: -26vw;
+  --ty: 0vh;
 }
 .phase_gather .mote3 {
-  animation: moteIn 1.45s ease 0.08s forwards;
-  --tx: 22vw;
-  --ty: -18vh;
+  animation: moteIn 1.4s ease 0.08s forwards;
+  --tx: 24vw;
+  --ty: -20vh;
 }
 .phase_gather .mote4 {
-  animation: moteIn 1.45s ease 0.1s forwards;
-  --tx: -16vw;
-  --ty: -22vh;
+  animation: moteIn 1.4s ease 0.1s forwards;
+  --tx: -20vw;
+  --ty: -24vh;
 }
 .phase_gather .mote5 {
-  animation: moteIn 1.2s ease 0.12s forwards;
-  --tx: 0vw;
-  --ty: -12vh;
+  animation: moteIn 1.15s ease 0.12s forwards;
+  --tx: 2vw;
+  --ty: -16vh;
 }
 .phase_gather .mote6 {
-  animation: moteIn 1.35s ease 0.06s forwards;
-  --tx: -8vw;
-  --ty: 2vh;
+  animation: moteIn 1.3s ease 0.06s forwards;
+  --tx: -10vw;
+  --ty: 4vh;
 }
 .phase_gather .moon {
-  opacity: 0.55;
-  transform: translate(-50%, 0) scale(0.55);
-  filter: blur(4px);
+  opacity: 0.92;
+  transform: translate(-50%, 0) scale(0.78);
+  filter: blur(1.5px) brightness(1.18);
+  box-shadow:
+    0 0 64px rgba(239, 211, 106, 0.55),
+    0 0 140px rgba(244, 240, 230, 0.28),
+    0 0 220px rgba(239, 211, 106, 0.18),
+    inset -14px -10px 28px rgba(90, 78, 52, 0.12);
+  animation: moonGatherPulse 1.6s ease-in-out infinite;
 }
 .phase_gather .land,
 .phase_gather .sprout,
@@ -1011,6 +1019,16 @@
   to {
     transform: translate(var(--tx), var(--ty)) scale(0.2);
     opacity: 0;
+  }
+}
+
+@keyframes moonGatherPulse {
+  0%,
+  100% {
+    filter: blur(1.5px) brightness(1.12);
+  }
+  50% {
+    filter: blur(0.5px) brightness(1.28);
   }
 }
 
