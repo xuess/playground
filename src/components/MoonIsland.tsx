@@ -664,7 +664,19 @@ export function MoonIsland() {
             type="button"
             className={styles.waysToggle}
             data-ways-toggle
-            onClick={() => setShowWays((v) => !v)}
+            onClick={() => {
+              setShowWays((v) => {
+                const next = !v;
+                if (next) {
+                  clearTimers();
+                  setMood("listening");
+                } else {
+                  setMood("idle");
+                  scheduleIdle();
+                }
+                return next;
+              });
+            }}
           >
             {showWays ? "收起" : "跟芽芽走"}
           </button>
