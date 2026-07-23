@@ -9,6 +9,9 @@ type Props = {
   onNote?: () => void;
   onSaveMelody?: (notes: number[]) => void;
   line: string;
+  /** 岛上尚无旋律挂件时用更短引导 */
+  emptyVault?: boolean;
+  shortCopy?: boolean;
 };
 
 const ORBS = [
@@ -19,10 +22,17 @@ const ORBS = [
   { i: 4, label: "嗡" },
 ];
 
-export function SongNight({ onHome, onNote, onSaveMelody, line }: Props) {
+export function SongNight({ onHome, onNote, onSaveMelody, line, emptyVault = false, shortCopy = false }: Props) {
   const seq = useRef<number[]>([]);
   const [nudge, setNudge] = useState<string | null>(null);
   const [hit, setHit] = useState<number | null>(null);
+  const tip = emptyVault
+    ? shortCopy
+      ? "摸摸光点会响。"
+      : "摸摸发光的小点，听听它会不会响。"
+    : shortCopy
+      ? "再敲几个光点。"
+      : "摸摸会发光的小点，听听短短的旋律。";
 
   return (
     <section className={styles.scene} aria-label="声之夜" data-place="song">
@@ -30,7 +40,9 @@ export function SongNight({ onHome, onNote, onSaveMelody, line }: Props) {
       <header className={styles.brand}>
         <p className={styles.kicker}>Lunara</p>
         <h1 className={styles.title}>声之夜</h1>
-        <p className={styles.tip}>摸摸会发光的小点，听听短短的旋律。</p>
+        <p className={styles.tip} data-place-tip>
+          {tip}
+        </p>
       </header>
 
       <div className={styles.orbs} role="group" aria-label="发光音点">

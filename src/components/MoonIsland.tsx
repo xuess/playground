@@ -572,6 +572,8 @@ export function MoonIsland() {
           setVault(next);
         }}
         line={line}
+        emptyVault={vault.length === 0}
+        shortCopy={profile.shortCopy}
       />
     );
   }
