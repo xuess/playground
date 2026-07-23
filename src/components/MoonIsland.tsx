@@ -261,6 +261,8 @@ export function MoonIsland() {
       const enteringGarden = next === "garden" && place !== "garden";
       const enteringTide = next === "tide" && place !== "tide";
       const enteringDraw = next === "draw" && place !== "draw";
+      const enteringSong = next === "song" && place !== "song";
+      const enteringSeek = next === "seek" && place !== "seek";
       if (enteringGarden) {
         playSoftWhoosh();
         setTransit("走进花香里……");
@@ -288,6 +290,28 @@ export function MoonIsland() {
         setTransit("走进云朵里……");
         window.setTimeout(() => {
           setPlace("draw");
+          setTransit(null);
+          setMood("welcome");
+          scheduleIdle();
+        }, 1000);
+        return;
+      }
+      if (enteringSong) {
+        playSoftWhoosh();
+        setTransit("夜色里，光点亮起来……");
+        window.setTimeout(() => {
+          setPlace("song");
+          setTransit(null);
+          setMood("welcome");
+          scheduleIdle();
+        }, 1000);
+        return;
+      }
+      if (enteringSeek) {
+        playSoftWhoosh();
+        setTransit("芽芽藏好啦……");
+        window.setTimeout(() => {
+          setPlace("seek");
           setTransit(null);
           setMood("welcome");
           scheduleIdle();
