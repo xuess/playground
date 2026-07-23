@@ -257,6 +257,7 @@ export function MoonIsland() {
       if (phase !== "alive" && next !== "home") return;
       ensureAmbient();
       const leavingGarden = place === "garden" && next === "home";
+      const leavingTide = place === "tide" && next === "home";
       const enteringGarden = next === "garden" && place !== "garden";
       if (enteringGarden) {
         playSoftWhoosh();
@@ -272,6 +273,17 @@ export function MoonIsland() {
       if (leavingGarden) {
         playSoftWhoosh();
         setTransit("花还在这儿等你。");
+        window.setTimeout(() => {
+          setPlace("home");
+          setTransit(null);
+          setMood("idle");
+          scheduleIdle();
+        }, 1000);
+        return;
+      }
+      if (leavingTide) {
+        playSoftWhoosh();
+        setTransit("潮印还在，轻轻发光。");
         window.setTimeout(() => {
           setPlace("home");
           setTransit(null);
