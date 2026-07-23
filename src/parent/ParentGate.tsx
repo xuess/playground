@@ -23,6 +23,8 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
   const [minutes, setMinutes] = useState(20);
   const [quiet, setQuiet] = useState(false);
   const [muteAll, setMuteAll] = useState(false);
+  const [bMonth, setBMonth] = useState(0);
+  const [bDay, setBDay] = useState(0);
   const [err, setErr] = useState("");
 
   if (!open) return null;
@@ -40,9 +42,15 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
         try {
           const raw = window.localStorage.getItem("lunara.parent.v1");
           if (raw) {
-            const parsed = JSON.parse(raw) as { minutes?: number; quiet?: boolean };
+            const parsed = JSON.parse(raw) as {
+              minutes?: number;
+              quiet?: boolean;
+              birthday?: { month?: number; day?: number };
+            };
             if (typeof parsed.minutes === "number") setMinutes(parsed.minutes);
             if (typeof parsed.quiet === "boolean") setQuiet(parsed.quiet);
+            if (parsed.birthday?.month) setBMonth(parsed.birthday.month);
+            if (parsed.birthday?.day) setBDay(parsed.birthday.day);
           }
         } catch {
           /* ignore */
@@ -57,9 +65,13 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
   const save = () => {
     saveAgeBand(band);
     setChildName(name);
+    const birthday =
+      bMonth >= 1 && bMonth <= 12 && bDay >= 1 && bDay <= 31
+        ? { month: bMonth, day: bDay }
+        : undefined;
     window.localStorage.setItem(
       "lunara.parent.v1",
-      JSON.stringify({ minutes, quiet, updatedAt: Date.now() }),
+      JSON.stringify({ minutes, quiet, birthday, updatedAt: Date.now() }),
     );
     setMuted(muteAll);
     setQuietHours(quiet);
@@ -138,6 +150,31 @@ export function ParentGate({ open, onClose, onSaved }: Props) {
               </button>
             ))}
           </div>
+          <label className={styles.label}>
+            生日（月 / 日，可选）
+            <span className={styles.birthdayRow}>
+              <input
+                className={styles.input}
+                type="number"
+                min={0}
+                max={12}
+                value={bMonth || ""}
+                placeholder="月"
+                data-parent-bmonth
+                onChange={(e) => setBMonth(Number(e.target.value) || 0)}
+              />
+              <input
+                className={styles.input}
+                type="number"
+                min={0}
+                max={31}
+                value={bDay || ""}
+                placeholder="日"
+                data-parent-bday
+                onChange={(e) => setBDay(Number(e.target.value) || 0)}
+              />
+            </span>
+          </label>
           <label className={styles.label}>
             温柔提醒时长（分钟）
             <input

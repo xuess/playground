@@ -109,6 +109,13 @@
   font: inherit;
 }
 
+.birthdayRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
 .ages {
   display: flex;
   flex-wrap: wrap;

@@ -36,6 +36,7 @@ import { PlaceScene } from "@/world/PlaceScene";
 import { ShadowSeek } from "@/world/ShadowSeek";
 import { SongNight } from "@/world/SongNight";
 import type { PlaceId } from "@/world/places";
+import { birthdayLine, isBirthdayToday, loadBirthday } from "@/world/birthday";
 import { readSeason, seasonLine, type SeasonId } from "@/world/season";
 import styles from "./MoonIsland.module.css";
 
@@ -329,10 +330,13 @@ export function MoonIsland() {
   useEffect(() => {
     if (phase !== "alive" || seasonSaid.current) return;
     seasonSaid.current = true;
-    setSoftTip(seasonLine(season));
-    const t = window.setTimeout(() => setSoftTip(null), 4200);
+    const tip = isBirthdayToday(loadBirthday())
+      ? birthdayLine(name)
+      : seasonLine(season);
+    setSoftTip(tip);
+    const t = window.setTimeout(() => setSoftTip(null), 4800);
     return () => window.clearTimeout(t);
-  }, [phase, season]);
+  }, [phase, season, name]);
 
   useEffect(() => {
     if (phase !== "alive") return;
@@ -455,6 +459,7 @@ export function MoonIsland() {
       data-atmosphere={atmosphere}
       data-age={profile.band}
       data-season={season}
+      data-birthday={isBirthdayToday(loadBirthday()) ? "1" : "0"}
       data-tone={profile.yayaTone}
       data-stars={milestones.length}
       data-vault={vault.length}
