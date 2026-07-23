@@ -259,6 +259,8 @@ export function MoonIsland() {
       const leavingGarden = place === "garden" && next === "home";
       const leavingTide = place === "tide" && next === "home";
       const leavingDraw = place === "draw" && next === "home";
+      const leavingSong = place === "song" && next === "home";
+      const leavingSeek = place === "seek" && next === "home";
       const enteringGarden = next === "garden" && place !== "garden";
       const enteringTide = next === "tide" && place !== "tide";
       const enteringDraw = next === "draw" && place !== "draw";
@@ -344,6 +346,28 @@ export function MoonIsland() {
       if (leavingDraw) {
         playSoftWhoosh();
         setTransit("云还在天上等你。");
+        window.setTimeout(() => {
+          setPlace("home");
+          setTransit(null);
+          setMood("idle");
+          scheduleIdle();
+        }, 1000);
+        return;
+      }
+      if (leavingSong) {
+        playSoftWhoosh();
+        setTransit("歌声还在风里。");
+        window.setTimeout(() => {
+          setPlace("home");
+          setTransit(null);
+          setMood("idle");
+          scheduleIdle();
+        }, 1000);
+        return;
+      }
+      if (leavingSeek) {
+        playSoftWhoosh();
+        setTransit("芽芽又笑嘻嘻回来了。");
         window.setTimeout(() => {
           setPlace("home");
           setTransit(null);
@@ -574,17 +598,24 @@ export function MoonIsland() {
         <span className={`${styles.star} ${styles.starB}`} />
         <span className={`${styles.star} ${styles.starC}`} />
         <span className={`${styles.star} ${styles.starD}`} />
+      </div>
+      <div className={styles.hangings} aria-label="挂在岛上的创作">
         {milestones.map((m, i) => (
-          <span
+          <button
             key={m.id}
+            type="button"
             className={styles.memoryStar}
             style={{ left: `${22 + i * 14}%`, top: `${18 + (i % 2) * 8}%` }}
             title={m.title}
+            aria-label={`纪念星：${m.title}`}
             data-memory-star={m.id}
+            onClick={() => {
+              playBloomChime();
+              setSoftTip(`这颗星记得：${m.title}`);
+              window.setTimeout(() => setSoftTip(null), 3200);
+            }}
           />
         ))}
-      </div>
-      <div className={styles.hangings} aria-label="挂在岛上的创作">
         {vault.map((w, i) => (
           <button
             key={w.id}

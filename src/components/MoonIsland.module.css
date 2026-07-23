@@ -466,12 +466,23 @@
 
 .memoryStar {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  z-index: 11;
+  width: max(22px, calc(var(--touch-min) * 0.45));
+  height: max(22px, calc(var(--touch-min) * 0.45));
+  border: none;
+  padding: 0;
   border-radius: 50%;
   background: radial-gradient(circle, #fff8d0, #efd36a);
   box-shadow: 0 0 16px rgba(239, 211, 106, 0.85);
   animation: twinkle 2.4s ease-in-out infinite;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.memoryStar:focus-visible {
+  outline: 3px solid rgba(239, 211, 106, 0.7);
+  outline-offset: 4px;
 }
 
 .vaultNote {
