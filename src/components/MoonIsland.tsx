@@ -633,7 +633,7 @@ export function MoonIsland() {
             data-memory-star={m.id}
             onClick={() => {
               playBloomChime();
-              setSoftTip(`这颗星记得：${m.title}`);
+              setSoftTip(profile.shortCopy ? m.title : `这颗星记得：${m.title}`);
               window.setTimeout(() => setSoftTip(null), 3200);
             }}
           />
