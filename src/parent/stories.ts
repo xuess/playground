@@ -19,6 +19,14 @@ export function buildParentStories(): string[] {
     stories.push(`此刻岛上的季节气息：${seasonLine(season)}`);
   }
 
+  for (const m of milestones) {
+    if (m.id === "first_find") {
+      stories.push("她在影子捉迷藏里，找到了躲起来的芽芽。");
+    } else {
+      stories.push(`升起过一颗星：${m.title}。`);
+    }
+  }
+
   if (memory.gardenBlooms.length > 0) {
     stories.push(`她在月光花园留下了 ${memory.gardenBlooms.length} 朵会发光的花。`);
   }
@@ -31,11 +39,8 @@ export function buildParentStories(): string[] {
   if (doodles.length > 0) {
     stories.push(`云朵画室里，有 ${doodles.length} 幅她挂回小岛的画。`);
   }
-  for (const m of milestones) {
-    stories.push(`升起过一颗星：${m.title}。`);
-  }
   if (stories.length === 0) {
     stories.push("她还在轻轻认识这座岛。今天也许会摸一摸芽芽。");
   }
-  return stories.slice(0, 4);
+  return stories.slice(0, 5);
 }
