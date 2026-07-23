@@ -4,19 +4,19 @@
 
 | 字段 | 值 |
 |------|-----|
-| 阶段 | R1–R92 完成；R93 进行中 |
+| 阶段 | R1–R93 完成；R94 进行中 |
 | 上次更新 | 2026-07-23 |
 | 预览 | http://localhost:3000 |
-| git | ahead ~100，未 push |
-| 最新 | R92：保存静音后 softTip + data-muted |
+| git | ahead ~101，未 push |
+| 最新 | R93：两岁档「跟芽芽走」热区加大 |
 
 ## 证据
 
-- `evidence/20260723-R92-mute-tip.png`
-- `evidence/20260723-R92-report.json`
+- `evidence/20260723-R93-ways-hit.png`
+- `evidence/20260723-R93-report.json` → 184×68
 
 ## 下一句
 
 ```text
-自驱继续 R93：两岁档跟芽芽走热区加大。浏览器真测+commit。未说停不要停。
+自驱继续 R94：五岁档跟芽芽走热区对照。浏览器真测+commit。未说停不要停。
 ```

@@ -451,6 +451,10 @@
 
 .ageSparse .waysToggle {
   bottom: max(1.4rem, env(safe-area-inset-bottom));
+  min-height: calc(var(--touch-min) + 12px);
+  min-width: 11.5rem;
+  padding: 0.75rem 1.55rem;
+  font-size: 1.12rem;
 }
 
 .ageSparse .sprout {
