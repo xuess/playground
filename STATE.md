@@ -4,15 +4,15 @@
 
 ## Now
 
-- **阶段**：R1–R256 完成；**R257 进行中**（芽芽 data-sprout）
+- **阶段**：R1–R257 完成；**R258 进行中**（呼唤芽芽 mood）
 - **产品**：Lunara · 月芽 — 外置记忆 OS + 主岛世界（芽芽）
 - **预览**：`http://localhost:3000`（`/?at=alive` 可跳过仪式）
 - **自驱**：授权写在 `DECISIONS.md`；用户不说「停」就继续打磨与真测；每项里程碑验收后 commit（勿 push）
-- **证据**：`evidence/20260723-R256-cold-start.png`
+- **证据**：`evidence/20260723-R257-sprout.png`（补 `data-sprout`）
 
 ## Open
 
-1. R257：芽芽 data-sprout
+1. R258：呼唤后 mood listening→happy
 2. 勿 push，除非用户明确要求
 
 ## Blockers

@@ -837,6 +837,7 @@ export function MoonIsland() {
         title="呼唤芽芽"
         aria-label="呼唤芽芽"
         data-yaya="true"
+        data-sprout="true"
         disabled={!presenceOn}
         onClick={callYaya}
       >
