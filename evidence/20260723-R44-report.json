@@ -1,0 +1,10 @@
+{
+  "moon": {
+    "opacity": "0.92",
+    "transform": "matrix(0.78, 0, 0, 0.78, -74, 0)",
+    "filter": "blur(0.507582px) brightness(1.27879)",
+    "anim": "MoonIsland-module__hexdNW__moonGatherPulse",
+    "boxShadow": "rgba(239, 211, 106, 0.55) 0px 0px 64px 0px, rgba(244, 240, 230, 0.28) 0px 0px 14"
+  },
+  "ok": true
+}

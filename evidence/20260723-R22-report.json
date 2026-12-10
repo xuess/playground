@@ -1,0 +1,12 @@
+{
+  "icons": [
+    "http://localhost:3000/icon.svg?icon.40ad040f.svg"
+  ],
+  "icon_http://localhost:3000/icon.svg?icon.40ad040f.svg": 200,
+  "path_/icon": 404,
+  "path_/icon.svg": 200,
+  "path_/favicon.ico": 404,
+  "returnPhase": "alive",
+  "returnWelcome": true,
+  "quietSaved": true
+}

@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "log": [
+    "age:5",
+    "song",
+    "notes",
+    "home-from-song",
+    "seek",
+    "found:right",
+    "seek-ok"
+  ]
+}

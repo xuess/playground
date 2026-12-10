@@ -1,0 +1,17 @@
+{
+  "selected": [
+    {
+      "b": "12",
+      "on": false
+    },
+    {
+      "b": "22",
+      "on": true
+    },
+    {
+      "b": "34",
+      "on": false
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,170 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 13, 24, 0.72);
+  backdrop-filter: blur(8px);
+  padding: 1rem;
+}
+
+.card {
+  width: min(92vw, 380px);
+  border-radius: 1.25rem;
+  padding: 1.25rem 1.35rem 1.1rem;
+  background: linear-gradient(180deg, #1b2a4a, #121c30);
+  border: 1px solid rgba(244, 240, 230, 0.16);
+  color: var(--color-moon-milk);
+}
+
+.title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.desc,
+.hint,
+.err {
+  margin: 0 0 0.8rem;
+  line-height: 1.5;
+  color: rgba(244, 240, 230, 0.75);
+  font-size: 0.92rem;
+}
+
+.hint {
+  color: #e8a06a;
+}
+
+.stories {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.4rem 0 0.9rem;
+}
+
+.story {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.7rem;
+  background: rgba(239, 211, 106, 0.08);
+  border: 1px solid rgba(239, 211, 106, 0.18);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(244, 240, 230, 0.88);
+}
+
+.dots {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+
+.dot,
+.dotOn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 240, 230, 0.35);
+}
+
+.dotOn {
+  background: var(--color-firefly);
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.key {
+  min-height: 52px;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(244, 240, 230, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.label {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.6rem 0;
+  font-size: 0.92rem;
+}
+
+.input {
+  min-height: 44px;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(244, 240, 230, 0.2);
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  padding: 0 0.75rem;
+  font: inherit;
+}
+
+.birthdayRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.ages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.age,
+.ageOn {
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 230, 0.18);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ageOn {
+  background: rgba(239, 211, 106, 0.22);
+  border-color: rgba(239, 211, 106, 0.45);
+}
+
+.check {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0.8rem;
+}
+
+.save {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(239, 211, 106, 0.9);
+  color: #1c2a22;
+  font: inherit;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  margin-bottom: 0.4rem;
+}
+
+.link {
+  width: 100%;
+  min-height: 40px;
+  border: none;
+  background: transparent;
+  color: rgba(244, 240, 230, 0.7);
+  cursor: pointer;
+}

@@ -1,0 +1,15 @@
+{
+  "box": {
+    "x": 292,
+    "y": 933.609375,
+    "height": 68,
+    "width": 184
+  },
+  "top": {
+    "tag": "BUTTON",
+    "text": "跟芽芽走",
+    "ways": true
+  },
+  "portals": 3,
+  "ok": true
+}

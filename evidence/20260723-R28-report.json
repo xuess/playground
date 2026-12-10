@@ -1,0 +1,11 @@
+{
+  "log": [
+    "gate",
+    "panel",
+    "privacy",
+    "back-alive"
+  ],
+  "storiesText": true,
+  "privacyTitle": "隐私与安全说明",
+  "ok": true
+}

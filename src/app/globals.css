@@ -1,0 +1,58 @@
+:root {
+  /* Lunara · Magical Soft Realism */
+  --color-moon-milk: #f4f0e6;
+  --color-moss: #6a8564;
+  --color-moss-deep: #2f422f;
+  --color-apricot: #e59b62;
+  --color-night-indigo: #1b2a4a;
+  --color-deep-night: #0c1424;
+  --color-firefly: #efd36a;
+  --color-sea-glass: #7f9e9a;
+  --color-mist: rgba(244, 240, 230, 0.14);
+  --color-glow: rgba(239, 211, 106, 0.38);
+
+  /* 中文友好：优先系统字形，不依赖外网字体 CDN */
+  --font-display: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "STSong", serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  --touch-min: 56px;
+  --radius-soft: 1.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-body);
+  color: var(--color-moon-milk);
+  background: var(--color-deep-night);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
