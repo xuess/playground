@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>倒流乐园 · FALLING UP</title>
+<meta name="description" content="一座建在沙漏里的游乐园：沙子向天上落，秋千荡进月亮，滑梯的尽头是起点。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0718'/%3E%3Cpath d='M8 6h16M8 26h16' stroke='%23ffd489' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M10 6c0 6 6 8 6 10s-6 4-6 10M22 6c0 6-6 8-6 10s6 4 6 10' stroke='%23ffd489' stroke-width='1.6' fill='none'/%3E%3Cpath d='M12 8h8l-4 5z' fill='%23ffb066'/%3E%3Cpath d='M12 24h8l-4-5z' fill='%23ffb066'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Noto+Serif+SC:wght@300;400;600;900&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<header class="hero" id="top">
+  <div class="hero-sky" aria-hidden="true">
+    <span class="nebula nebula--a"></span>
+    <span class="nebula nebula--b"></span>
+    <span class="nebula nebula--c"></span>
+  </div>
+  <div class="hero-stars stars" data-stars="46" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="eyebrow"><span class="eyebrow-line"></span>BEYOND GRAVITY · 一座时间向上流的游乐园<span class="eyebrow-line"></span></p>
+
+    <h1 class="hero-title">
+      <span class="hero-title-cn">倒流乐园</span>
+      <span class="hero-title-en"><i></i>FALLING&nbsp;UP<i></i></span>
+    </h1>
+
+    <div class="hero-stage-wrap">
+      <div class="hero-stage" id="heroStage">
+        <svg class="hourglass-svg" viewBox="0 0 1000 1180" role="img" aria-label="漂浮在星海中的沙漏，里面是一座会翻转的游乐园">
+        <defs>
+          <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffe8b8"/><stop offset=".38" stop-color="#f0a96b"/>
+            <stop offset=".7" stop-color="#c1614c"/><stop offset="1" stop-color="#7e3b45"/>
+          </linearGradient>
+          <linearGradient id="brassLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffeecb"/><stop offset="1" stop-color="#e39a63"/>
+          </linearGradient>
+          <linearGradient id="brassDeep" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a3564a"/><stop offset="1" stop-color="#5f2d3c"/>
+          </linearGradient>
+          <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cdeeff" stop-opacity=".22"/>
+            <stop offset=".5" stop-color="#c9b5ff" stop-opacity=".07"/>
+            <stop offset="1" stop-color="#ffd9a0" stop-opacity=".17"/>
+          </linearGradient>
+          <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset=".45" stop-color="#ffffff" stop-opacity=".1"/>
+            <stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/>
+            <stop offset="1" stop-color="#ffd9a0" stop-opacity=".08"/>
+          </linearGradient>
+          <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe6ad"/><stop offset=".55" stop-color="#ffb46a"/>
+            <stop offset="1" stop-color="#d96a4b"/>
+          </linearGradient>
+          <linearGradient id="sandDeep" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#6e2f47"/>
+          </linearGradient>
+          <linearGradient id="stream" gradientUnits="userSpaceOnUse" x1="500" y1="880" x2="500" y2="340">
+            <stop offset="0" stop-color="#ffe2a3" stop-opacity=".95"/>
+            <stop offset=".55" stop-color="#ffcf87" stop-opacity=".4"/>
+            <stop offset="1" stop-color="#ffeecb" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="glowWarm">
+            <stop offset="0" stop-color="#ffb56b" stop-opacity=".55"/>
+            <stop offset=".5" stop-color="#ff9a62" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#ff9a62" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glowCool">
+            <stop offset="0" stop-color="#9fe8ff" stop-opacity=".4"/>
+            <stop offset=".55" stop-color="#b5a6ff" stop-opacity=".12"/>
+            <stop offset="1" stop-color="#b5a6ff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="planetGrad">
+            <stop offset="0" stop-color="#f0e3ff"/><stop offset=".6" stop-color="#b78dff"/>
+            <stop offset="1" stop-color="#6f4bb8"/>
+          </radialGradient>
+          <linearGradient id="doorLight" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#ffd489" stop-opacity=".15"/>
+            <stop offset="1" stop-color="#ffd489" stop-opacity=".95"/>
+          </linearGradient>
+          <linearGradient id="carouselCanopy" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff9d8a"/><stop offset=".5" stop-color="#ffe3b0"/>
+            <stop offset="1" stop-color="#ff9d8a"/>
+          </linearGradient>
+          <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="glowBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+          <filter id="tinyBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+          <path id="bulb" d="M 500 600 C 460 596 380 576 330 540 C 280 504 258 454 262 406 C 266 340 312 282 372 252 C 402 238 430 216 500 214 C 570 216 598 238 628 252 C 688 282 734 340 738 406 C 742 454 720 504 670 540 C 620 576 540 596 500 600 Z"/>
+          <clipPath id="glassClip">
+            <use href="#bulb"/>
+            <use href="#bulb" transform="translate(0,1200) scale(1,-1)"/>
+          </clipPath>
+          <g id="cap">
+            <ellipse cx="500" cy="196" rx="236" ry="22" fill="#160a20" opacity=".55" filter="url(#softBlur)"/>
+            <ellipse cx="500" cy="184" rx="232" ry="25" fill="url(#brass)"/>
+            <ellipse cx="500" cy="176" rx="232" ry="24" fill="url(#brassLight)"/>
+            <ellipse cx="500" cy="169" rx="146" ry="15" fill="url(#brassDeep)"/>
+            <path d="M 354 169 C 354 141 646 141 646 169 Z" fill="url(#brass)"/>
+            <g fill="#fff0cf" opacity=".9">
+              <circle cx="732" cy="184" r="2.6"/><circle cx="701" cy="196" r="2.6"/>
+              <circle cx="616" cy="205" r="2.6"/><circle cx="500" cy="209" r="2.6"/>
+              <circle cx="384" cy="205" r="2.6"/><circle cx="299" cy="196" r="2.6"/>
+              <circle cx="268" cy="184" r="2.6"/><circle cx="299" cy="172" r="2.6"/>
+              <circle cx="384" cy="163" r="2.6"/><circle cx="500" cy="159" r="2.6"/>
+              <circle cx="616" cy="163" r="2.6"/><circle cx="701" cy="172" r="2.6"/>
+            </g>
+            <g class="finial">
+              <path d="M 500 141 L 500 118" stroke="#ffe9bd" stroke-width="1.6" opacity=".8"/>
+              <path class="sparkle" d="M 500 96 L 505 111 L 520 116 L 505 121 L 500 136 L 495 121 L 480 116 L 495 111 Z" fill="#ffe9bd"/>
+            </g>
+          </g>
+        </defs>
+
+        <!-- ambient light -->
+        <ellipse cx="500" cy="770" rx="430" ry="300" fill="url(#glowWarm)" opacity=".8"/>
+        <ellipse cx="500" cy="360" rx="380" ry="280" fill="url(#glowCool)" opacity=".7"/>
+
+        <!-- orbit ring -->
+        <g class="orbit-ring" transform="rotate(-8 500 590)">
+          <ellipse cx="500" cy="590" rx="438" ry="176" fill="none" stroke="#fff4d9" stroke-opacity=".16" stroke-dasharray="2 12"/>
+        </g>
+        <g class="orbit-isle orbit-isle--a" transform="translate(140,600)">
+          <ellipse cx="0" cy="6" rx="20" ry="7" fill="#3b2448"/>
+          <path d="M -20 6 C -12 -6 12 -6 20 6 C 10 12 -10 12 -20 6 Z" fill="#54325c"/>
+          <path d="M 0 -1 L 0 -18" stroke="#8ff0d0" stroke-width="1.6"/>
+          <circle cx="0" cy="-22" r="7" fill="#8ff0d0" opacity=".9"/>
+          <circle cx="6" cy="-14" r="4" fill="#c3a8ff" opacity=".8"/>
+        </g>
+        <g class="orbit-isle orbit-isle--b" transform="translate(862,560)">
+          <ellipse cx="0" cy="6" rx="16" ry="6" fill="#3b2448"/>
+          <path d="M -16 6 C -9 -4 9 -4 16 6 C 8 11 -8 11 -16 6 Z" fill="#54325c"/>
+          <path d="M 0 0 L 0 -14" stroke="#ffd489" stroke-width="1.4"/>
+          <circle cx="0" cy="-17" r="5.5" fill="#ffd489" opacity=".9"/>
+        </g>
+
+        <!-- crescent moon -->
+        <g class="celestial moon-left" transform="translate(112,400)">
+          <circle cx="0" cy="0" r="72" fill="#fff0c8" opacity=".16" filter="url(#glowBlur)"/>
+          <path d="M 0 -58 A 58 58 0 1 0 0 58 A 45 45 0 1 1 0 -58 Z" fill="#fff0c8" opacity="1"/>
+          <circle cx="-24" cy="-14" r="7" fill="#e8d3a0" opacity=".5"/>
+          <circle cx="-30" cy="18" r="4" fill="#e8d3a0" opacity=".4"/>
+          <circle cx="-12" cy="34" r="5" fill="#e8d3a0" opacity=".35"/>
+        </g>
+
+        <!-- ringed planet -->
+        <g class="celestial planet-right" transform="translate(884,440)">
+          <circle cx="0" cy="0" r="52" fill="#b78dff" opacity=".2" filter="url(#glowBlur)"/>
+          <ellipse cx="0" cy="6" rx="62" ry="15" fill="none" stroke="#c3a8ff" stroke-opacity=".75" stroke-width="2.5" transform="rotate(-16)"/>
+          <circle cx="0" cy="0" r="32" fill="url(#planetGrad)"/>
+          <ellipse cx="0" cy="2" rx="62" ry="15" fill="none" stroke="#e3d4ff" stroke-opacity=".7" stroke-width="2" transform="rotate(-16)" stroke-dasharray="40 130" stroke-dashoffset="-18"/>
+          <circle cx="-20" cy="-8" r="6" fill="#ffffff" opacity=".18"/>
+        </g>
+
+        <!-- kite fish -->
+        <g class="celestial kite-fish" transform="translate(846,236) rotate(-10)">
+          <path d="M -24 0 C -10 -15 14 -15 26 0 C 14 15 -10 15 -24 0 Z" fill="#8ff0d0" opacity=".9"/>
+          <path d="M -24 0 L -38 -11 L -34 0 L -38 11 Z" fill="#8ff0d0" opacity=".8"/>
+          <circle cx="14" cy="-4" r="2.4" fill="#1a1030"/>
+          <path d="M -34 -2 C -54 6 -66 -8 -86 0" stroke="#8ff0d0" stroke-opacity=".35" fill="none" stroke-width="1.2"/>
+        </g>
+
+        <!-- paper plane -->
+        <g class="celestial plane" transform="translate(180,742) rotate(-8)">
+          <path d="M 0 0 L 44 -14 L 14 2 L 18 16 Z" fill="#fff4d9" opacity=".85"/>
+          <path d="M 0 0 L 14 2 L 18 16 Z" fill="#ffe0a8" opacity=".8"/>
+          <path d="M -8 18 C -40 26 -62 12 -92 22" stroke="#fff4d9" stroke-opacity=".25" fill="none" stroke-dasharray="2 7"/>
+        </g>
+
+        <!-- frame caps -->
+        <use href="#cap" class="hg-cap hg-cap--top"/>
+        <use href="#cap" class="hg-cap hg-cap--bottom" transform="translate(0,1200) scale(1,-1)"/>
+
+        <!-- pillars -->
+        <g class="hg-pillars" fill="none" stroke-linecap="round">
+          <path d="M 300 186 C 186 320 186 480 224 600 C 186 720 186 880 300 1014" stroke="url(#brass)" stroke-width="5"/>
+          <path d="M 700 186 C 814 320 814 480 776 600 C 814 720 814 880 700 1014" stroke="url(#brass)" stroke-width="5"/>
+          <path d="M 332 192 C 244 332 244 470 268 600 C 244 730 244 868 332 1008" stroke="#ffe9bd" stroke-opacity=".22" stroke-width="1.5"/>
+          <path d="M 668 192 C 756 332 756 470 732 600 C 756 730 756 868 668 1008" stroke="#ffe9bd" stroke-opacity=".22" stroke-width="1.5"/>
+          <g fill="#ffe9bd" stroke="none" opacity=".85">
+            <circle cx="211" cy="400" r="3.4"/><circle cx="199" cy="500" r="2.4"/><circle cx="196" cy="600" r="3.8"/>
+            <circle cx="199" cy="700" r="2.4"/><circle cx="211" cy="800" r="3.4"/>
+            <circle cx="789" cy="400" r="3.4"/><circle cx="801" cy="500" r="2.4"/><circle cx="804" cy="600" r="3.8"/>
+            <circle cx="801" cy="700" r="2.4"/><circle cx="789" cy="800" r="3.4"/>
+          </g>
+        </g>
+
+        <!-- ✦ the flippable world ✦ -->
+        <g id="hgWorld">
+          <g clip-path="url(#glassClip)">
+            <!-- glass fill -->
+            <use href="#bulb" fill="url(#glassGrad)"/>
+            <use href="#bulb" transform="translate(0,1200) scale(1,-1)" fill="url(#glassGrad)"/>
+            <rect x="200" y="180" width="600" height="840" fill="url(#sheenGrad)" transform="rotate(-16 500 600)" opacity=".8"/>
+
+            <!-- ── upper bulb: hanging garden ── -->
+            <g class="top-world">
+              <!-- hanging sand dune -->
+              <g class="dune">
+                <path d="M 352 292 C 376 252 428 234 486 232 C 512 231 538 233 560 238 C 596 247 628 266 648 294 C 632 318 600 332 570 326 C 556 348 540 336 530 358 C 520 340 508 352 500 368 C 492 352 480 340 470 358 C 458 336 444 348 430 326 C 398 332 366 318 352 292 Z" fill="url(#sand)"/>
+                <path d="M 382 286 C 420 254 462 242 500 241 C 540 243 582 256 618 288" stroke="#ffe9bd" stroke-opacity=".75" stroke-width="2" fill="none"/>
+                <path d="M 484 362 q 4 26 0 46" stroke="#ffcf87" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>
+                <path d="M 524 352 q 5 20 1 34" stroke="#ffcf87" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/>
+                <circle cx="484" cy="414" r="2.6" fill="#ffe6ad"/>
+                <circle cx="525" cy="390" r="1.8" fill="#ffe6ad"/>
+              </g>
+
+              <!-- bunting -->
+              <path d="M 398 352 C 440 378 500 382 556 360" stroke="#ffe9bd" stroke-opacity=".4" fill="none" stroke-width="1"/>
+              <g>
+                <path d="M 428 366 l 5 9 5 -11 z" fill="#ff9d8a"/>
+                <path d="M 466 374 l 5 9 5 -11 z" fill="#8ff0d0"/>
+                <path d="M 506 374 l 5 9 5 -11 z" fill="#c3a8ff"/>
+                <path d="M 544 364 l 5 9 5 -11 z" fill="#ffe0a8"/>
+              </g>
+
+              <!-- rope ladder -->
+              <g stroke="#ffe0a8" stroke-opacity=".5" stroke-width="1.2" fill="none">
+                <path d="M 466 374 C 464 402 460 426 458 448"/>
+                <path d="M 486 374 C 484 402 480 426 478 448"/>
+                <path d="M 465 390 L 485 390 M 463 408 L 483 408 M 461 426 L 481 426 M 459 444 L 479 444"/>
+              </g>
+
+              <!-- hanging trees -->
+              <g class="tree tree--a" transform="translate(414,334)">
+                <path d="M 0 0 C 2 12 -2 22 0 34" stroke="#6b4a3a" stroke-width="3" fill="none"/>
+                <circle cx="-2" cy="42" r="28" fill="url(#glowWarm)" opacity=".22"/>
+                <ellipse cx="-2" cy="42" rx="21" ry="15" fill="#5ec9a8" opacity=".95"/>
+                <ellipse cx="8" cy="33" rx="13" ry="10" fill="#8ff0d0" opacity=".9"/>
+                <circle class="lantern" cx="-11" cy="53" r="3.6" fill="#ffcf87"/>
+                <circle class="lantern" cx="8" cy="50" r="3" fill="#ffcf87"/>
+              </g>
+              <g class="tree tree--b" transform="translate(568,348)">
+                <path d="M 0 0 C -2 10 2 20 0 30" stroke="#6b4a3a" stroke-width="2.6" fill="none"/>
+                <circle cx="2" cy="38" r="22" fill="url(#glowCool)" opacity=".3"/>
+                <ellipse cx="2" cy="38" rx="17" ry="12" fill="#8a7ff0" opacity=".9"/>
+                <ellipse cx="-7" cy="30" rx="10" ry="8" fill="#c3a8ff" opacity=".85"/>
+                <circle class="lantern" cx="10" cy="45" r="3" fill="#ffd489"/>
+              </g>
+
+              <!-- kite fish inside -->
+              <g class="fish-mini" transform="translate(354,442) scale(.9)">
+                <path d="M -16 0 C -6 -10 10 -10 18 0 C 10 10 -6 10 -16 0 Z" fill="#8ff0d0" opacity=".9"/>
+                <path d="M -16 0 L -26 -8 L -23 0 L -26 8 Z" fill="#8ff0d0" opacity=".75"/>
+                <circle cx="10" cy="-3" r="1.8" fill="#1a1030"/>
+                <path d="M -24 0 C -38 5 -46 -5 -62 0" stroke="#8ff0d0" stroke-opacity=".35" fill="none" stroke-width="1"/>
+              </g>
+
+              <!-- moon swing -->
+              <g class="moon-swing">
+                <path d="M 614 332 L 600 452" stroke="#fff4d9" stroke-opacity=".6" stroke-width="1.3"/>
+                <path d="M 638 336 L 628 452" stroke="#fff4d9" stroke-opacity=".6" stroke-width="1.3"/>
+                <path d="M 594 452 L 634 452" stroke="#ffe0a8" stroke-width="4" stroke-linecap="round"/>
+                <g transform="translate(614,442)">
+                  <circle cx="0" cy="-9" r="6.4" fill="#ffe9bd"/>
+                  <path d="M -5.5 -2 L 5.5 -2 L 3.4 9 L -3.4 9 Z" fill="#ff9d8a"/>
+                  <circle cx="-2.2" cy="-10" r="1.1" fill="#4a2a3a"/>
+                  <circle cx="2.2" cy="-10" r="1.1" fill="#4a2a3a"/>
+                  <path d="M -1.5 -7 Q 0 -5.6 1.5 -7" stroke="#4a2a3a" stroke-width=".8" fill="none" stroke-linecap="round"/>
+                </g>
+                <path d="M 608 340 A 12 12 0 0 0 642 344" fill="none" stroke="#ffd489" stroke-opacity=".55" stroke-width="1.2"/>
+              </g>
+
+              <!-- carousel island -->
+              <g class="isle" transform="translate(500,486)">
+                <path d="M -70 8 C -78 34 -82 48 -96 64" stroke="#6b4a3a" stroke-width="2" fill="none" opacity=".7"/>
+                <path d="M 58 10 C 66 30 62 46 74 60" stroke="#6b4a3a" stroke-width="2" fill="none" opacity=".7"/>
+                <path d="M -14 12 C -10 34 -20 44 -16 60" stroke="#6b4a3a" stroke-width="1.6" fill="none" opacity=".5"/>
+                <path d="M -90 6 C -62 -13 62 -13 90 6 C 68 28 -68 28 -90 6 Z" fill="#5d3a52"/>
+                <path d="M -90 6 C -62 -9 62 -9 90 6 C 62 15 -62 15 -90 6 Z" fill="#7d4d62"/>
+                <ellipse cx="0" cy="2" rx="66" ry="8" fill="#8ff0d0" opacity=".4"/>
+                <g class="carousel">
+                  <path d="M -46 0 L -46 -40 M 46 0 L 46 -40 M 0 2 L 0 -52" stroke="#ffe0a8" stroke-width="1.5" opacity=".85"/>
+                  <path d="M -56 -40 L 56 -40 L 0 -86 Z" fill="url(#carouselCanopy)"/>
+                  <path d="M -56 -40 L -14 -40 L 0 -86 Z" fill="#fff0cf" opacity=".4"/>
+                  <path d="M -56 -40 Q 0 -30 56 -40" fill="#ffe0a8"/>
+                  <circle cx="0" cy="-92" r="4" fill="#ffe9bd"/>
+                  <path d="M 0 -92 L 0 -106" stroke="#ffe9bd" stroke-width="1.2"/>
+                  <path d="M 0 -106 l 10 4 -10 4 z" fill="#ff9d8a"/>
+                  <g fill="#ffd489">
+                    <path d="M -34 -6 a 6 8 0 0 1 12 0 l -2 6 h -8 Z"/>
+                    <path d="M 10 -6 a 6 8 0 0 1 12 0 l -2 6 h -8 Z" fill="#8ff0d0"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- fireflies -->
+              <g class="fireflies" fill="#ffe9bd">
+                <circle cx="380" cy="392" r="2.2"/><circle cx="452" cy="420" r="1.7"/>
+                <circle cx="540" cy="404" r="2.3"/><circle cx="600" cy="382" r="1.7"/>
+                <circle cx="480" cy="448" r="1.5"/><circle cx="660" cy="430" r="2.1"/>
+                <circle cx="420" cy="460" r="1.4"/><circle cx="560" cy="470" r="1.6"/>
+              </g>
+            </g>
+
+            <!-- ── lower bulb: mirror sea ── -->
+            <g class="bottom-world">
+              <ellipse cx="500" cy="838" rx="200" ry="34" fill="url(#glowWarm)" opacity=".9"/>
+              <path d="M 312 852 C 380 830 620 830 688 852 L 688 980 L 312 980 Z" fill="url(#sandDeep)"/>
+              <path d="M 312 852 C 380 830 620 830 688 852" fill="none" stroke="#ffd98f" stroke-width="2.6" opacity="1"/>
+              <ellipse cx="500" cy="868" rx="150" ry="9" fill="none" stroke="#ffe6ad" stroke-opacity=".5" stroke-width="1.2"/>
+              <ellipse cx="500" cy="888" rx="110" ry="6" fill="none" stroke="#ffe6ad" stroke-opacity=".3" stroke-width="1"/>
+              <g opacity=".5" filter="url(#tinyBlur)">
+                <rect x="420" y="858" width="5" height="56" fill="#ffd489"/>
+                <rect x="500" y="858" width="4" height="72" fill="#ffe6ad"/>
+                <rect x="566" y="858" width="5" height="48" fill="#ff9d8a"/>
+              </g>
+              <!-- mirror reflection of the carousel island -->
+              <g transform="translate(500,942) scale(1,-1) translate(-500,-486)" opacity=".14" filter="url(#tinyBlur)">
+                <path d="M -90 6 C -62 -13 62 -13 90 6 C 68 28 -68 28 -90 6 Z" fill="#ffb066"/>
+                <path d="M -56 -40 L 56 -40 L 0 -86 Z" fill="#ffd489"/>
+                <path d="M -46 0 L -46 -40 M 46 0 L 46 -40" stroke="#ffd489" stroke-width="2"/>
+              </g>
+              <!-- moon reflection -->
+              <g opacity=".5">
+                <path d="M 376 864 A 16 16 0 1 0 376 896 A 12 12 0 1 1 376 864 Z" fill="#fff0c8"/>
+              </g>
+
+              <!-- paper boat -->
+              <g class="boat" transform="translate(434,832)">
+                <path d="M -22 0 L 22 0 L 11 12 L -11 12 Z" fill="#fff1d2"/>
+                <path d="M 0 -1 L 0 -26 L 17 -5 Z" fill="#ffe0a8"/>
+                <path d="M 0 -1 L 0 -26 L -17 -5 Z" fill="#fff1d2"/>
+                <path d="M -22 0 L 22 0" stroke="#ffe0a8" stroke-width="1.4"/>
+              </g>
+
+              <!-- little door -->
+              <g class="door" transform="translate(604,802)">
+                <ellipse cx="0" cy="32" rx="30" ry="7" fill="#ffd489" opacity=".22" filter="url(#tinyBlur)"/>
+                <path d="M -17 32 L -17 -4 A 17 17 0 0 1 17 -4 L 17 32 Z" fill="#241329" stroke="#ffd489" stroke-opacity=".85" stroke-width="1.5"/>
+                <path d="M -9 32 L -9 -2 A 9 9 0 0 1 9 -2 L 9 32 Z" fill="url(#doorLight)"/>
+                <circle cx="13" cy="13" r="1.7" fill="#ffe9bd"/>
+              </g>
+
+              <!-- bubbles -->
+              <g class="bubbles" fill="none" stroke="#ffe6ad">
+                <circle class="bubble b1" cx="540" cy="790" r="7" stroke-opacity=".7"/>
+                <circle class="bubble b2" cx="566" cy="738" r="4.5" stroke-opacity=".6"/>
+                <circle class="bubble b3" cx="524" cy="690" r="9" stroke-opacity=".5"/>
+                <circle class="bubble b4" cx="556" cy="645" r="3.5" stroke-opacity=".6"/>
+              </g>
+
+              <!-- tiny key in the sand -->
+              <g transform="translate(470,864) rotate(-14)" stroke="#ffe0a8" stroke-width="2" fill="none" opacity=".85">
+                <circle cx="0" cy="0" r="5"/>
+                <path d="M 4 0 L 22 0 M 16 0 L 16 5 M 21 0 L 21 4"/>
+              </g>
+            </g>
+
+            <!-- rising sand stream -->
+            <g class="sand-stream" fill="none">
+              <path d="M 500 864 C 486 800 514 760 500 700 C 486 640 514 610 500 560 C 486 510 514 470 500 420 C 494 396 502 384 500 366" stroke="#ffcf87" stroke-opacity=".28" stroke-width="18" stroke-linecap="round" filter="url(#softBlur)"/>
+              <path d="M 500 864 C 486 800 514 760 500 700 C 486 640 514 610 500 560 C 486 510 514 470 500 420 C 494 396 502 384 500 366" stroke="url(#stream)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 500 864 C 486 800 514 760 500 700 C 486 640 514 610 500 560 C 486 510 514 470 500 420 C 494 396 502 384 500 366" stroke="#fff4d9" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="1 11" class="stream-dashes"/>
+              <path d="M 500 420 C 494 400 476 392 462 380" stroke="url(#stream)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+              <path d="M 500 420 C 506 400 522 392 536 382" stroke="url(#stream)" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+              <g fill="#ffe6ad">
+                <circle cx="498" cy="820" r="2.2"/><circle cx="503" cy="780" r="1.6"/>
+                <circle cx="495" cy="740" r="2.6"/><circle cx="506" cy="690" r="1.8"/>
+                <circle cx="497" cy="640" r="2.2"/><circle cx="504" cy="590" r="1.5"/>
+                <circle cx="496" cy="540" r="2"/><circle cx="505" cy="490" r="1.6"/>
+                <circle cx="498" cy="440" r="2.4"/><circle cx="490" cy="404" r="1.6"/>
+                <circle cx="512" cy="400" r="1.4"/>
+              </g>
+            </g>
+
+            <!-- neck ring -->
+            <g class="neck-ring">
+              <ellipse cx="500" cy="600" rx="54" ry="15" fill="none" stroke="url(#brass)" stroke-width="6"/>
+              <ellipse cx="500" cy="598" rx="54" ry="15" fill="none" stroke="#ffe9bd" stroke-opacity=".45" stroke-width="1.4"/>
+              <circle cx="500" cy="600" r="4.5" fill="#fff3d6"/>
+              <circle cx="500" cy="600" r="10" fill="#ffe9bd" opacity=".25" filter="url(#tinyBlur)"/>
+            </g>
+
+            <!-- glass edge & highlights -->
+            <g class="glass-lines" fill="none" stroke-linecap="round">
+              <use href="#bulb" stroke="#dff4ff" stroke-opacity=".45" stroke-width="1.6"/>
+              <use href="#bulb" transform="translate(0,1200) scale(1,-1)" stroke="#dff4ff" stroke-opacity=".45" stroke-width="1.6"/>
+              <path d="M 320 430 C 300 380 315 322 355 286" stroke="#eaf8ff" stroke-opacity=".55" stroke-width="2.4"/>
+              <path d="M 682 462 C 702 420 702 368 682 334" stroke="#eaf8ff" stroke-opacity=".25" stroke-width="1.4"/>
+              <path d="M 342 762 C 318 802 318 852 344 892" stroke="#eaf8ff" stroke-opacity=".3" stroke-width="2"/>
+              <path d="M 666 722 C 688 768 688 828 664 872" stroke="#eaf8ff" stroke-opacity=".46" stroke-width="1.6"/>
+              <path d="M 492 596 C 494 586 494 574 492 566" stroke="#ffffff" stroke-opacity=".6" stroke-width="2"/>
+              <path d="M 384 258 C 412 244 452 238 482 236" stroke="#eaf8ff" stroke-opacity=".28" stroke-width="1.6"/>
+              <path d="M 616 942 C 588 956 548 962 518 964" stroke="#eaf8ff" stroke-opacity=".28" stroke-width="1.6"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- sparkles -->
+        <g class="sparkles" fill="#fff4d9">
+          <path class="sparkle s1" d="M 92 250 l 4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 Z"/>
+          <path class="sparkle s2" d="M 910 320 l 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z"/>
+          <path class="sparkle s3" d="M 180 940 l 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+          <path class="sparkle s4" d="M 856 900 l 4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 Z"/>
+        </g>
+        </svg>
+      </div>
+      <button class="flip-chip" id="heroFlip" type="button"><span class="flip-chip-icon">↻</span> 点击沙漏 · 把时间倒过来</button>
+    </div>
+
+    <p class="hero-lede">沙子往天上落，秋千荡进月亮里。<br/>滑梯的尽头是起点，童年越玩越多。</p>
+    <a class="scroll-cue" href="#manifesto"><span>↓</span> 往下走 ＝ 往上掉</a>
+  </div>
+</header>
+
+<!-- ══════════════ MANIFESTO ══════════════ -->
+<section class="manifesto" id="manifesto">
+  <div class="manifesto-glow" aria-hidden="true"></div>
+  <p class="label">MANIFESTO · 乐园宣言</p>
+  <div class="manifesto-lines">
+    <p class="m-line m-line--1">小时候，我们以为时间是一根滑梯，</p>
+    <p class="m-line m-line--2">从春天滑到冬天，从今天滑到明天。</p>
+    <p class="m-line m-line--3">后来才发现，它更像一座沙漏——</p>
+    <p class="m-line m-line--4"><em>可以倒过来，再玩一次。</em></p>
+  </div>
+  <p class="manifesto-note">倒流乐园建在一座永不流尽的沙漏里。<br/>这里的沙子往天上落，秋千荡进月亮，滑梯的尽头是起点。<br/>我们不为孩子设计乐园，我们为孩子把「不可能」三个字拆开，<br/>重新搭成一座可以爬上去的城堡。</p>
+  <button class="wish-star wish-star--manifesto" type="button" aria-label="收集一颗被遗忘的星星">✦</button>
+  <p class="manifesto-sign">UPSTREAM PARK EST. 在你的某个下午</p>
+</section>
+
+<!-- ══════════════ MARQUEE ══════════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <span>FALLING UP</span><span class="m-star">✦</span><span class="m-zh">倒流乐园</span><span class="m-star">✦</span><span>TIME RUNS UPWARD</span><span class="m-star">✦</span><span class="m-zh">沙漏永不流尽</span><span class="m-star">✦</span>
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      <span>FALLING UP</span><span class="m-star">✦</span><span class="m-zh">倒流乐园</span><span class="m-star">✦</span><span>TIME RUNS UPWARD</span><span class="m-star">✦</span><span class="m-zh">沙漏永不流尽</span><span class="m-star">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DESCENT · THE FIVE WONDERS ══════════════ -->
+<section class="descent" id="descent">
+  <header class="descent-head">
+    <p class="label">THE FIVE WONDERS</p>
+    <h2 class="descent-title">五处奇境</h2>
+    <p class="descent-sub">沿着上升的沙，走进沙漏深处。<br/>每一处都可以伸手碰一碰。</p>
+  </header>
+
+  <div class="zones-wrap">
+  <div class="stream" aria-hidden="true">
+    <span class="stream-line"></span>
+    <span class="stream-sand"></span>
+  </div>
+
+  <ol class="zones">
+
+    <!-- 01 -->
+    <li class="zone zone--left" id="zone-1">
+      <div class="zone-node" aria-hidden="true"><span></span></div>
+      <div class="zone-copy">
+        <p class="zone-kicker"><span class="zone-num">01</span><span class="zone-en">THE HANGING FOREST</span></p>
+        <h3 class="zone-name">倒挂森林</h3>
+        <p class="zone-desc">树从天上长下来，根须握着云。灯笼是结在枝头的果子，熟一颗，就亮一颗。走在树下要小声说话，不然影子会先跑掉。</p>
+        <p class="zone-hint">↳ 点亮枝头的灯笼</p>
+      </div>
+      <figure class="zone-art">
+        <svg class="vignette" viewBox="0 0 640 480" role="img" aria-label="倒挂森林：树从天空垂下，枝头结着发光的灯笼">
+          <defs>
+            <linearGradient id="v1bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0c1c1d"/><stop offset=".6" stop-color="#101426"/><stop offset="1" stop-color="#191028"/>
+            </linearGradient>
+            <radialGradient id="v1moon"><stop offset="0" stop-color="#8ff0d0" stop-opacity=".22"/><stop offset="1" stop-color="#8ff0d0" stop-opacity="0"/></radialGradient>
+            <radialGradient id="v1lantern"><stop offset="0" stop-color="#ffd489" stop-opacity=".9"/><stop offset="1" stop-color="#ffd489" stop-opacity="0"/></radialGradient>
+            <filter id="v1blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+          </defs>
+          <rect width="640" height="480" rx="26" fill="url(#v1bg)"/>
+          <circle cx="500" cy="120" r="150" fill="url(#v1moon)"/>
+          <circle cx="500" cy="120" r="46" fill="#8ff0d0" opacity=".12"/>
+          <circle cx="500" cy="120" r="46" fill="none" stroke="#8ff0d0" stroke-opacity=".3"/>
+
+          <!-- big inverted tree -->
+          <g class="v1-tree">
+            <path d="M 322 -10 C 318 60 330 110 320 168 M 320 120 C 300 140 286 150 270 172 M 322 100 C 348 118 366 128 384 150 M 321 150 C 336 170 344 186 348 208" stroke="#4d3a56" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <g fill="#5ec9a8">
+              <ellipse cx="272" cy="196" rx="34" ry="22" opacity=".7"/>
+              <ellipse cx="388" cy="172" rx="30" ry="20" opacity=".6"/>
+              <ellipse cx="348" cy="228" rx="26" ry="17" opacity=".55"/>
+              <ellipse cx="318" cy="176" rx="24" ry="16" opacity=".5"/>
+            </g>
+            <g fill="#8ff0d0">
+              <ellipse cx="280" cy="188" rx="18" ry="11" opacity=".8"/>
+              <ellipse cx="380" cy="168" rx="14" ry="9" opacity=".75"/>
+              <ellipse cx="342" cy="218" rx="12" ry="8" opacity=".7"/>
+            </g>
+            <!-- lanterns -->
+            <g class="lanterns">
+              <g class="lantern" data-lantern="1"><circle cx="270" cy="176" r="14" fill="url(#v1lantern)"/><circle cx="270" cy="176" r="6" fill="#ffd489"/><path d="M 270 182 l 0 5" stroke="#ffd489" stroke-width="1.4"/></g>
+              <g class="lantern" data-lantern="2"><circle cx="388" cy="152" r="12" fill="url(#v1lantern)"/><circle cx="388" cy="152" r="5" fill="#ffd489"/><path d="M 388 157 l 0 4" stroke="#ffd489" stroke-width="1.2"/></g>
+              <g class="lantern" data-lantern="3"><circle cx="348" cy="206" r="11" fill="url(#v1lantern)"/><circle cx="348" cy="206" r="4.5" fill="#ffd489"/><path d="M 348 211 l 0 4" stroke="#ffd489" stroke-width="1.2"/></g>
+              <g class="lantern" data-lantern="4"><circle cx="318" cy="152" r="10" fill="url(#v1lantern)"/><circle cx="318" cy="152" r="4" fill="#ffd489"/></g>
+            </g>
+          </g>
+
+          <!-- small inverted tree -->
+          <g>
+            <path d="M 120 -10 C 124 40 116 70 122 100" stroke="#4d3a56" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="128" cy="116" rx="20" ry="14" fill="#5ec9a8" opacity=".45"/>
+            <ellipse cx="112" cy="104" rx="12" ry="8" fill="#8ff0d0" opacity=".4"/>
+            <circle cx="132" cy="128" r="3.4" fill="#ffd489" opacity=".8"/>
+          </g>
+
+          <!-- ground -->
+          <path d="M 0 402 C 120 380 260 396 380 388 C 480 382 560 392 640 380 L 640 480 L 0 480 Z" fill="#0a0f1a" opacity=".9"/>
+          <path d="M 0 402 C 120 380 260 396 380 388 C 480 382 560 392 640 380" fill="none" stroke="#8ff0d0" stroke-opacity=".2"/>
+          <!-- bridge -->
+          <path d="M 420 402 C 460 372 520 372 560 400" fill="none" stroke="#4d3a56" stroke-width="5"/>
+          <path d="M 428 396 L 428 408 M 500 380 L 500 394 M 552 396 L 552 408" stroke="#4d3a56" stroke-width="3"/>
+          <!-- tiny kid silhouette -->
+          <g transform="translate(480,392)">
+            <circle cx="0" cy="-26" r="7" fill="#1a1030"/>
+            <path d="M -6 -18 C -8 -4 -8 4 -6 10 L 6 10 C 8 2 8 -6 6 -18 Z" fill="#1a1030"/>
+            <path d="M -6 -14 L -14 -2 M 6 -14 L 14 -6" stroke="#1a1030" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M -4 10 L -6 20 M 4 10 L 6 20" stroke="#1a1030" stroke-width="3.4" stroke-linecap="round"/>
+          </g>
+          <!-- fireflies -->
+          <g fill="#8ff0d0">
+            <circle cx="200" cy="260" r="2" opacity=".8"/><circle cx="430" cy="300" r="1.6" opacity=".6"/>
+            <circle cx="560" cy="240" r="2.2" opacity=".7"/><circle cx="150" cy="340" r="1.4" opacity=".5"/>
+          </g>
+        </svg>
+        <figcaption class="vignette-caption" data-default="灯笼亮着三盏，第四盏在等一个愿望。">灯笼亮着三盏，第四盏在等一个愿望。</figcaption>
+      </figure>
+    </li>
+
+    <!-- 02 -->
+    <li class="zone zone--right" id="zone-2">
+      <div class="zone-node" aria-hidden="true"><span></span></div>
+      <div class="zone-copy">
+        <p class="zone-kicker"><span class="zone-num">02</span><span class="zone-en">THE MOON SWING</span></p>
+        <h3 class="zone-name">月亮秋千</h3>
+        <p class="zone-desc">扶手是一弯新月，绳子是两道月光。荡到最高处，能摘到一颗星星；荡到最低处，能听见昨天的自己在笑。</p>
+        <p class="zone-hint">↳ 推一下秋千</p>
+      </div>
+      <figure class="zone-art">
+        <svg class="vignette" viewBox="0 0 640 480" role="img" aria-label="月亮秋千：新月做扶手，星星坐在秋千上">
+          <defs>
+            <linearGradient id="v2bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#141033"/><stop offset=".65" stop-color="#1e1240"/><stop offset="1" stop-color="#2a1442"/>
+            </linearGradient>
+            <radialGradient id="v2glow"><stop offset="0" stop-color="#c3a8ff" stop-opacity=".3"/><stop offset="1" stop-color="#c3a8ff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="v2moon" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff4d9"/><stop offset="1" stop-color="#ffcf87"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="480" rx="26" fill="url(#v2bg)"/>
+          <circle cx="180" cy="160" r="220" fill="url(#v2glow)"/>
+          <g fill="#fff4d9">
+            <circle cx="90" cy="90" r="1.8" opacity=".8"/><circle cx="560" cy="70" r="1.4" opacity=".6"/>
+            <circle cx="500" cy="180" r="2" opacity=".7"/><circle cx="120" cy="260" r="1.4" opacity=".5"/>
+            <circle cx="600" cy="300" r="1.8" opacity=".6"/><circle cx="300" cy="70" r="1.2" opacity=".6"/>
+            <path d="M 420 100 l 2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5 Z" opacity=".9"/>
+            <path d="M 70 380 l 2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2 Z" opacity=".8"/>
+          </g>
+
+          <!-- big crescent moon -->
+          <g transform="translate(430,400)">
+            <circle cx="0" cy="0" r="150" fill="#ffe9bd" opacity=".07" filter="url(#v1blur)"/>
+            <path d="M 0 -120 A 120 120 0 1 0 0 120 A 94 94 0 1 1 0 -120 Z" fill="url(#v2moon)"/>
+            <circle cx="-52" cy="-30" r="12" fill="#e8c890" opacity=".55"/>
+            <circle cx="-64" cy="28" r="7" fill="#e8c890" opacity=".45"/>
+            <circle cx="-28" cy="70" r="9" fill="#e8c890" opacity=".4"/>
+          </g>
+
+          <!-- swing -->
+          <g class="swing" style="transform-origin: 210px 88px;">
+            <path d="M 210 88 L 210 88" stroke="none"/>
+            <path d="M 196 96 L 176 312 M 226 96 L 238 312" stroke="#fff4d9" stroke-opacity=".65" stroke-width="1.6"/>
+            <path d="M 168 312 L 246 312" stroke="#ffe0a8" stroke-width="7" stroke-linecap="round"/>
+            <path d="M 168 312 L 246 312" stroke="#fff4d9" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            <!-- star kid -->
+            <g transform="translate(207,296)">
+              <path d="M 0 -20 L 6 -7 L 20 -5 L 10 4 L 12 18 L 0 11 L -12 18 L -10 4 L -20 -5 L -6 -7 Z" fill="#ffe9bd"/>
+              <circle cx="-4" cy="-2" r="1.6" fill="#4a2a3a"/>
+              <circle cx="4" cy="-2" r="1.6" fill="#4a2a3a"/>
+              <path d="M -4 3 Q 0 7 4 3" stroke="#4a2a3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- pivot star -->
+            <path d="M 210 76 l 4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 Z" fill="#ffe9bd"/>
+          </g>
+          <!-- motion arc -->
+          <path d="M 150 300 A 80 80 0 0 1 270 300" fill="none" stroke="#c3a8ff" stroke-opacity=".4" stroke-dasharray="3 8"/>
+          <path d="M 120 320 A 120 120 0 0 1 290 320" fill="none" stroke="#c3a8ff" stroke-opacity=".2" stroke-dasharray="3 10"/>
+
+          <!-- tally marks -->
+          <g stroke="#fff4d9" stroke-opacity=".35" stroke-width="2" stroke-linecap="round">
+            <path d="M 540 330 l 0 22 M 550 330 l 0 22 M 560 330 l 0 22 M 570 330 l 0 22 M 536 344 l 38 -12"/>
+            <path d="M 540 366 l 0 22 M 550 366 l 0 22 M 560 366 l 0 22"/>
+          </g>
+          <text x="540" y="410" fill="#fff4d9" fill-opacity=".35" font-size="11" font-family="Space Grotesk, sans-serif" letter-spacing="3">96 … 97 … 98</text>
+        </svg>
+        <figcaption class="vignette-caption" data-default="秋千在等一阵风。">秋千在等一阵风。</figcaption>
+      </figure>
+    </li>
+
+    <!-- 03 -->
+    <li class="zone zone--left" id="zone-3">
+      <div class="zone-node" aria-hidden="true"><span></span></div>
+      <div class="zone-copy">
+        <p class="zone-kicker"><span class="zone-num">03</span><span class="zone-en">THE MOMENT SLIDE</span></p>
+        <h3 class="zone-name">时光滑梯</h3>
+        <p class="zone-desc">一条从下往上滑的螺旋滑梯。入口是出口，出口是彩虹。滑下去要一分钟，滑上来只要一秒。</p>
+        <p class="zone-hint">↳ 让光球滑一圈</p>
+      </div>
+      <figure class="zone-art">
+        <svg class="vignette" viewBox="0 0 640 480" role="img" aria-label="时光滑梯：一条向上盘旋的滑梯和一座没有指针的钟">
+          <defs>
+            <linearGradient id="v3bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a1024"/><stop offset=".6" stop-color="#331226"/><stop offset="1" stop-color="#1c0e26"/>
+            </linearGradient>
+            <linearGradient id="v3slide" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#ff9d8a"/><stop offset=".5" stop-color="#ffd489"/><stop offset="1" stop-color="#ff9db4"/>
+            </linearGradient>
+            <radialGradient id="v3glow"><stop offset="0" stop-color="#ffb066" stop-opacity=".35"/><stop offset="1" stop-color="#ffb066" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="640" height="480" rx="26" fill="url(#v3bg)"/>
+          <circle cx="360" cy="250" r="230" fill="url(#v3glow)"/>
+
+          <!-- clock face -->
+          <g transform="translate(348,238)" opacity=".5">
+            <circle r="150" fill="none" stroke="#ffd489" stroke-opacity=".3"/>
+            <circle r="126" fill="none" stroke="#ffd489" stroke-opacity=".16" stroke-dasharray="2 12"/>
+            <g fill="#ffd489" fill-opacity=".55" font-family="Fraunces, serif" font-size="17" text-anchor="middle">
+              <text y="-136">12</text><text x="140" y="6">3</text><text y="146">6</text><text x="-140" y="6">9</text>
+            </g>
+            <path d="M 0 0 L 0 -92" stroke="#ffd489" stroke-opacity=".4" stroke-width="2"/>
+            <path d="M 0 0 L 56 -34" stroke="#ffd489" stroke-opacity=".3" stroke-width="2"/>
+            <circle r="5" fill="#ffd489" fill-opacity=".5"/>
+          </g>
+
+          <!-- spiral slide -->
+          <g fill="none" stroke-linecap="round">
+            <path id="slidePath" class="slide-ribbon" d="M 236 430 C 380 452 472 402 440 344 C 410 292 316 312 306 366 C 298 410 368 430 418 398 C 462 370 452 310 408 284 C 372 262 328 276 318 308 C 310 336 336 356 366 348" stroke="url(#v3slide)" stroke-width="24" opacity=".32"/>
+            <path d="M 236 430 C 380 452 472 402 440 344 C 410 292 316 312 306 366 C 298 410 368 430 418 398 C 462 370 452 310 408 284 C 372 262 328 276 318 308 C 310 336 336 356 366 348" stroke="url(#v3slide)" stroke-width="14"/>
+            <path d="M 236 430 C 380 452 472 402 440 344 C 410 292 316 312 306 366 C 298 410 368 430 418 398 C 462 370 452 310 408 284 C 372 262 328 276 318 308 C 310 336 336 356 366 348" stroke="#fff4d9" stroke-opacity=".5" stroke-width="2" stroke-dasharray="1 10"/>
+            <!-- struts -->
+            <g stroke="#ffd489" stroke-opacity=".35" stroke-width="2">
+              <path d="M 330 440 L 330 400"/><path d="M 452 386 L 452 356"/>
+              <path d="M 330 350 L 330 320"/><path d="M 438 330 L 438 306"/>
+              <path d="M 366 290 L 366 268"/>
+            </g>
+          </g>
+
+          <!-- light bead -->
+          <g class="slide-bead" id="slideBead">
+            <animateMotion id="beadMotion" dur="3s" begin="indefinite" fill="remove" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .55 1">
+              <mpath href="#slidePath"/>
+            </animateMotion>
+            <circle r="12" fill="#ffe9bd" opacity=".25"/>
+            <circle r="6" fill="#fff4d9"/>
+            <path d="M 0 -14 l 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z" fill="#ffe9bd" opacity=".9"/>
+          </g>
+
+          <!-- floating numerals -->
+          <g fill="#ffd489" font-family="Fraunces, serif" font-style="italic" opacity=".5">
+            <text x="120" y="130" font-size="52">7</text>
+            <text x="520" y="110" font-size="34" opacity=".7">11</text>
+            <text x="540" y="420" font-size="44">3</text>
+            <text x="90" y="390" font-size="28" opacity=".7">5</text>
+          </g>
+          <path d="M 120 200 q 40 -30 90 -10" stroke="#ffd489" stroke-opacity=".25" fill="none" stroke-dasharray="2 6"/>
+        </svg>
+        <figcaption class="vignette-caption" data-default="滑梯准备就绪：出口正在入口处等你。">滑梯准备就绪：出口正在入口处等你。</figcaption>
+      </figure>
+      <button class="wish-star wish-star--zone" type="button" aria-label="收集一颗被遗忘的星星">✦</button>
+    </li>
+
+    <!-- 04 -->
+    <li class="zone zone--right" id="zone-4">
+      <div class="zone-node" aria-hidden="true"><span></span></div>
+      <div class="zone-copy">
+        <p class="zone-kicker"><span class="zone-num">04</span><span class="zone-en">THE BUBBLE LIFT</span></p>
+        <h3 class="zone-name">泡泡电梯</h3>
+        <p class="zone-desc">上行请乘坐泡泡，下行请使用降落伞。中途可以在云里换乘，也可以什么都不做，就停在半空中。</p>
+        <p class="zone-hint">↳ 戳破一个泡泡</p>
+      </div>
+      <figure class="zone-art">
+        <svg class="vignette" viewBox="0 0 640 480" role="img" aria-label="泡泡电梯：一串泡泡载着乘客向云上飘">
+          <defs>
+            <linearGradient id="v4bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#081a2a"/><stop offset=".6" stop-color="#0b1730"/><stop offset="1" stop-color="#131238"/>
+            </linearGradient>
+            <radialGradient id="v4glow"><stop offset="0" stop-color="#8fd8ff" stop-opacity=".28"/><stop offset="1" stop-color="#8fd8ff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="v4bubble" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#eaffff" stop-opacity=".9"/>
+              <stop offset=".5" stop-color="#8fd8ff" stop-opacity=".15"/>
+              <stop offset="1" stop-color="#c3a8ff" stop-opacity=".5"/>
+            </linearGradient>
+            <radialGradient id="v4cloud"><stop offset="0" stop-color="#c3a8ff" stop-opacity=".5"/><stop offset="1" stop-color="#c3a8ff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="640" height="480" rx="26" fill="url(#v4bg)"/>
+          <circle cx="320" cy="200" r="240" fill="url(#v4glow)"/>
+
+          <!-- distant stars -->
+          <g fill="#fff4d9">
+            <circle cx="80" cy="80" r="1.6" opacity=".7"/><circle cx="560" cy="120" r="1.4" opacity=".5"/>
+            <circle cx="480" cy="60" r="1.8" opacity=".6"/><circle cx="120" cy="200" r="1.2" opacity=".5"/>
+          </g>
+
+          <!-- cloud platform below -->
+          <g class="cloud-floor">
+            <ellipse cx="320" cy="440" rx="240" ry="60" fill="url(#v4cloud)"/>
+            <path d="M 130 424 C 150 396 210 392 240 408 C 260 380 330 378 356 404 C 390 388 450 396 462 420 C 500 414 530 430 536 448 L 130 448 Z" fill="#2a2350" opacity=".9"/>
+            <path d="M 130 424 C 150 396 210 392 240 408 C 260 380 330 378 356 404 C 390 388 450 396 462 420 C 500 414 530 430 536 448" fill="none" stroke="#c3a8ff" stroke-opacity=".4"/>
+            <!-- ladder into cloud -->
+            <g stroke="#8fd8ff" stroke-opacity=".5" stroke-width="2">
+              <path d="M 288 402 L 288 462 M 312 402 L 312 462"/>
+              <path d="M 288 414 L 312 414 M 288 428 L 312 428 M 288 442 L 312 442 M 288 456 L 312 456"/>
+            </g>
+          </g>
+
+          <!-- bubbles -->
+          <g class="bubbles-lift">
+            <g class="lift-bubble" data-bubble="1" transform="translate(300,330)">
+              <circle r="34" fill="url(#v4bubble)" stroke="#eaffff" stroke-opacity=".55" stroke-width="1.2"/>
+              <path d="M -20 -18 A 26 26 0 0 1 -4 -29" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+              <g transform="translate(0,2)">
+                <path d="M 0 -12 L 3.5 -4 L 12 -2.5 L 5.5 3.5 L 7 12 L 0 7.5 L -7 12 L -5.5 3.5 L -12 -2.5 L -3.5 -4 Z" fill="#ffe9bd"/>
+                <circle cx="-2.5" cy="-0.5" r="1" fill="#4a2a3a"/><circle cx="2.5" cy="-0.5" r="1" fill="#4a2a3a"/>
+              </g>
+            </g>
+            <g class="lift-bubble" data-bubble="2" transform="translate(404,246)">
+              <circle r="24" fill="url(#v4bubble)" stroke="#eaffff" stroke-opacity=".5" stroke-width="1.1"/>
+              <path d="M -14 -13 A 18 18 0 0 1 -3 -20" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- cat -->
+              <g transform="translate(0,4)">
+                <path d="M -10 4 C -10 -4 -4 -8 0 -8 C 4 -8 10 -4 10 4 C 10 9 6 11 0 11 C -6 11 -10 9 -10 4 Z" fill="#ffcf87"/>
+                <path d="M -10 -2 L -12 -12 L -4 -7 M 10 -2 L 12 -12 L 4 -7" fill="#ffcf87"/>
+                <circle cx="-3" cy="2" r="1" fill="#4a2a3a"/><circle cx="3" cy="2" r="1" fill="#4a2a3a"/>
+                <path d="M -1 5 q 1 1 2 0" stroke="#4a2a3a" stroke-width=".8" fill="none"/>
+              </g>
+            </g>
+            <g class="lift-bubble" data-bubble="3" transform="translate(246,190)">
+              <circle r="42" fill="url(#v4bubble)" stroke="#eaffff" stroke-opacity=".45" stroke-width="1.2"/>
+              <path d="M -26 -22 A 32 32 0 0 1 -5 -36" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="3.4" stroke-linecap="round"/>
+              <!-- teapot -->
+              <g transform="translate(0,6)" fill="#c3a8ff">
+                <ellipse cx="0" cy="4" rx="14" ry="11"/>
+                <path d="M 12 2 q 8 -2 10 4" stroke="#c3a8ff" stroke-width="3" fill="none"/>
+                <path d="M -14 0 q -8 0 -8 6" stroke="#c3a8ff" stroke-width="3" fill="none"/>
+                <ellipse cx="0" cy="-8" rx="7" ry="2.4"/>
+                <circle cx="0" cy="-12" r="2.4"/>
+              </g>
+            </g>
+            <g class="lift-bubble" data-bubble="4" transform="translate(480,130)">
+              <circle r="18" fill="url(#v4bubble)" stroke="#eaffff" stroke-opacity=".5" stroke-width="1"/>
+              <path d="M -10 -10 A 13 13 0 0 1 -2 -15" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+              <!-- tiny moon -->
+              <path d="M 2 -7 A 7 7 0 1 0 2 7 A 5.4 5.4 0 1 1 2 -7 Z" fill="#ffe9bd"/>
+            </g>
+            <g class="lift-bubble" data-bubble="5" transform="translate(356,92)">
+              <circle r="12" fill="url(#v4bubble)" stroke="#eaffff" stroke-opacity=".45" stroke-width="1"/>
+              <path d="M -7 -7 A 9 9 0 0 1 -1 -10" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+        <figcaption class="vignette-caption" data-default="泡泡电梯上行中，请系好想象力。">泡泡电梯上行中，请系好想象力。</figcaption>
+      </figure>
+    </li>
+
+    <!-- 05 -->
+    <li class="zone zone--left" id="zone-5">
+      <div class="zone-node" aria-hidden="true"><span></span></div>
+      <div class="zone-copy">
+        <p class="zone-kicker"><span class="zone-num">05</span><span class="zone-en">THE MEMORY SHORE</span></p>
+        <h3 class="zone-name">记忆海滩</h3>
+        <p class="zone-desc">退潮的时候，沙滩上会留下别人忘记的梦：一枚钥匙、一个下午、半句没说完的话。捡起来，可以换一颗糖。</p>
+        <p class="zone-hint">↳ 捡起埋在沙里的东西</p>
+      </div>
+      <figure class="zone-art">
+        <svg class="vignette" viewBox="0 0 640 480" role="img" aria-label="记忆海滩：退潮的沙滩上埋着钥匙、怀表和纸船">
+          <defs>
+            <linearGradient id="v5bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a1226"/><stop offset=".45" stop-color="#3a1a2c"/><stop offset="1" stop-color="#1c0f22"/>
+            </linearGradient>
+            <linearGradient id="v5sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffb066" stop-opacity=".5"/><stop offset="1" stop-color="#ff9d8a" stop-opacity=".15"/>
+            </linearGradient>
+            <linearGradient id="v5sand" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4a2434"/><stop offset="1" stop-color="#241226"/>
+            </linearGradient>
+            <radialGradient id="v5sun"><stop offset="0" stop-color="#ffd489" stop-opacity=".9"/><stop offset=".5" stop-color="#ff9d8a" stop-opacity=".35"/><stop offset="1" stop-color="#ff9d8a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="640" height="480" rx="26" fill="url(#v5bg)"/>
+          <circle cx="470" cy="150" r="180" fill="url(#v5sun)"/>
+          <circle cx="470" cy="150" r="54" fill="#ffd489" opacity=".85"/>
+          <circle cx="470" cy="150" r="54" fill="none" stroke="#fff4d9" stroke-opacity=".4"/>
+
+          <!-- sea -->
+          <path d="M 0 300 L 640 300 L 640 360 L 0 360 Z" fill="url(#v5sea)"/>
+          <path d="M 0 300 L 640 300" stroke="#ffd489" stroke-opacity=".5"/>
+          <g stroke="#ffd489" stroke-opacity=".3" fill="none">
+            <path d="M 40 316 q 20 -6 40 0 t 40 0"/><path d="M 300 328 q 20 -6 40 0 t 40 0"/><path d="M 520 314 q 20 -6 40 0"/>
+          </g>
+          <!-- sun reflection -->
+          <g stroke="#ffd489" stroke-opacity=".35" stroke-linecap="round">
+            <path d="M 452 310 l 36 0" stroke-width="3"/><path d="M 462 322 l 22 0" stroke-width="2"/>
+            <path d="M 446 334 l 42 0" stroke-width="1.6" opacity=".6"/>
+          </g>
+
+          <!-- wet sand -->
+          <path d="M 0 356 C 120 344 260 366 380 356 C 480 348 560 362 640 352 L 640 480 L 0 480 Z" fill="url(#v5sand)"/>
+          <path d="M 0 356 C 120 344 260 366 380 356 C 480 348 560 362 640 352" fill="none" stroke="#ffd489" stroke-opacity=".35"/>
+          <path d="M 0 404 C 140 392 300 412 460 400 C 540 394 600 402 640 398" fill="none" stroke="#ffb066" stroke-opacity=".12"/>
+          <path d="M 0 440 C 160 428 320 448 500 436 C 560 432 610 438 640 434" fill="none" stroke="#ffb066" stroke-opacity=".1"/>
+
+          <!-- buried objects -->
+          <g class="memories">
+            <g class="memory" data-word="一把钥匙，打开的是一扇没有门的墙。" transform="translate(150,398)">
+              <circle cx="0" cy="0" r="11" fill="none" stroke="#ffe0a8" stroke-width="3.4"/>
+              <path d="M 10 2 L 38 6 M 30 5 L 31 13 M 37 6 L 38 13" stroke="#ffe0a8" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+              <path d="M -18 14 C -6 8 8 20 20 16" stroke="#4a2434" stroke-width="6" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="memory" data-word="一个下午，阳光很好，什么也没发生。" transform="translate(330,412)">
+              <circle cx="0" cy="0" r="20" fill="#3a1a2c" stroke="#ffe0a8" stroke-width="3"/>
+              <circle cx="0" cy="0" r="14" fill="none" stroke="#ffe0a8" stroke-opacity=".4" stroke-width="1"/>
+              <path d="M 0 -10 L 0 0 L 7 5" stroke="#ffe0a8" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M -4 -24 L 4 -24 M 0 -24 L 0 -20" stroke="#ffe0a8" stroke-width="2.4"/>
+              <path d="M -26 12 C -12 18 8 18 24 10" stroke="#4a2434" stroke-width="6" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="memory" data-word="半句话，后来一直没有说完。" transform="translate(500,392)">
+              <path d="M -26 0 L 26 0 L 16 12 L -16 12 Z" fill="#fff1d2" opacity=".9"/>
+              <path d="M 0 -2 L 0 -26 L 18 -8 Z" fill="#ffe0a8" opacity=".9"/>
+              <path d="M 0 -2 L 0 -26 L -18 -8 Z" fill="#fff1d2" opacity=".9"/>
+              <path d="M -30 16 C -14 10 6 20 26 14" stroke="#4a2434" stroke-width="6" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="memory" data-word="一扇小门，通向昨天。" transform="translate(90,452)">
+              <path d="M -14 10 L -14 -4 A 14 14 0 0 1 14 -4 L 14 10 Z" fill="#241226" stroke="#ffe0a8" stroke-width="2"/>
+              <path d="M -6 10 L -6 -2 A 6 6 0 0 1 6 -2 L 6 10 Z" fill="#ffd489" opacity=".7"/>
+              <circle cx="10" cy="2" r="1.4" fill="#ffe0a8"/>
+            </g>
+            <g class="memory" data-word="一枚贝壳，里面存着海的声音。" transform="translate(560,448)">
+              <path d="M 0 0 C -14 -10 -18 6 -6 10 C 2 12 12 6 0 0 Z" fill="#ff9db4" opacity=".8"/>
+              <path d="M 0 0 L -8 8 M 0 0 L -2 9 M 0 0 L 4 9" stroke="#4a2434" stroke-width="1.2"/>
+            </g>
+          </g>
+
+          <!-- foreground pebbles -->
+          <g fill="#4a2434">
+            <ellipse cx="440" cy="462" rx="20" ry="7"/><ellipse cx="220" cy="470" rx="14" ry="5"/>
+          </g>
+        </svg>
+        <figcaption class="vignette-caption" data-default="潮水刚退，梦还热着。">潮水刚退，梦还热着。</figcaption>
+      </figure>
+    </li>
+
+    <!-- 06 · hidden -->
+    <li class="zone zone--right zone--hidden" id="zone-6" hidden>
+      <div class="zone-node" aria-hidden="true"><span></span></div>
+      <div class="zone-copy">
+        <p class="zone-kicker"><span class="zone-num">06</span><span class="zone-en">THE YESTERDAY GARDEN</span></p>
+        <h3 class="zone-name">昨日花园</h3>
+        <p class="zone-desc">每个乐园都藏着一座昨天的花园。它没有门，只有一把钥匙；钥匙在你还记得的地方。</p>
+        <p class="zone-hint">✦ 隐藏奇境 · 已解锁</p>
+      </div>
+      <figure class="zone-art">
+        <svg class="vignette" viewBox="0 0 640 480" role="img" aria-label="昨日花园：一座没有门的拱门，树上结着钥匙">
+          <defs>
+            <linearGradient id="v6bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#101c24"/><stop offset=".6" stop-color="#14182e"/><stop offset="1" stop-color="#1c1430"/>
+            </linearGradient>
+            <radialGradient id="v6glow"><stop offset="0" stop-color="#8ff0d0" stop-opacity=".2"/><stop offset="1" stop-color="#8ff0d0" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="640" height="480" rx="26" fill="url(#v6bg)"/>
+          <circle cx="320" cy="260" r="230" fill="url(#v6glow)"/>
+          <!-- arch with no door -->
+          <g transform="translate(320,330)">
+            <path d="M -110 90 L -110 -20 A 110 110 0 0 1 110 -20 L 110 90" fill="none" stroke="#8ff0d0" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M -96 90 L -96 -16 A 96 96 0 0 1 96 -16 L 96 90" fill="none" stroke="#8ff0d0" stroke-opacity=".2" stroke-width="1"/>
+            <path d="M -110 90 L 110 90" stroke="#8ff0d0" stroke-opacity=".4"/>
+            <!-- bench -->
+            <path d="M -60 60 L 60 60 M -60 72 L 60 72 M -50 60 L -50 88 M 50 60 L 50 88" stroke="#4d3a56" stroke-width="4"/>
+            <!-- sleeping cat -->
+            <g transform="translate(30,50)">
+              <ellipse cx="0" cy="0" rx="20" ry="11" fill="#c3a8ff" opacity=".7"/>
+              <circle cx="-18" cy="-6" r="8" fill="#c3a8ff" opacity=".8"/>
+              <path d="M -24 -12 l -2 -8 6 3 M -14 -13 l 1 -8 5 4" fill="#c3a8ff" opacity=".8"/>
+              <path d="M 14 -2 q 8 -6 2 -10" stroke="#c3a8ff" stroke-width="3" fill="none" opacity=".7"/>
+            </g>
+            <!-- clock without hands -->
+            <g transform="translate(-40,-10)">
+              <circle r="16" fill="none" stroke="#ffe0a8" stroke-opacity=".6" stroke-width="2"/>
+              <circle r="1.6" fill="#ffe0a8"/>
+            </g>
+          </g>
+          <!-- key tree -->
+          <g transform="translate(500,330)">
+            <path d="M 0 60 C -4 20 6 -10 0 -50" stroke="#4d3a56" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M 0 10 C -16 -4 -26 -8 -38 -22 M 0 -14 C 14 -26 22 -30 30 -44" stroke="#4d3a56" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <g fill="#8ff0d0" opacity=".6">
+              <ellipse cx="-34" cy="-30" rx="20" ry="13"/><ellipse cx="26" cy="-50" rx="18" ry="12"/><ellipse cx="4" cy="-58" rx="14" ry="9"/>
+            </g>
+            <g stroke="#ffe0a8" stroke-width="2" fill="none">
+              <g transform="translate(-38,-16) rotate(-20)"><circle r="4"/><path d="M 4 0 L 16 0 M 11 0 L 11 4"/></g>
+              <g transform="translate(28,-38) rotate(30)"><circle r="3.4"/><path d="M 3 0 L 13 0 M 9 0 L 9 3"/></g>
+              <g transform="translate(0,-40) rotate(-6)"><circle r="3"/><path d="M 3 0 L 11 0"/></g>
+            </g>
+          </g>
+          <!-- grass -->
+          <g stroke="#8ff0d0" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round">
+            <path d="M 120 452 q 2 -18 -4 -28 M 126 452 q 6 -14 12 -22 M 240 458 q -2 -16 4 -26 M 380 456 q 4 -18 -2 -26 M 460 460 q -2 -14 6 -22 M 540 454 q 2 -16 -6 -24"/>
+          </g>
+          <path d="M 0 462 C 140 448 300 468 460 456 C 540 450 600 458 640 452 L 640 480 L 0 480 Z" fill="#0a0f1a" opacity=".85"/>
+        </svg>
+        <figcaption class="vignette-caption" data-default="欢迎回来。这里一切都还是原来的样子。">欢迎回来。这里一切都还是原来的样子。</figcaption>
+      </figure>
+    </li>
+
+  </ol>
+  </div>
+</section>
+
+<!-- ══════════════ FINALE ══════════════ -->
+<section class="finale" id="finale">
+  <div class="finale-ring" aria-hidden="true"></div>
+  <p class="label">THE LAST WISH</p>
+  <h2 class="finale-title">把它倒过来。</h2>
+  <p class="finale-text">沙漏翻转的时候，快乐的沙子会重新开始计时。<br/>所以别急着长大，先再玩一会儿。</p>
+  <button class="flip-btn" id="finaleFlip" type="button"><span>↻</span> 再玩一次</button>
+  <p class="finale-secret" id="finaleSecret" hidden>✦ 你翻转了三次沙漏。<br/>奖励：一个没有作业的下午。</p>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="footer">
+  <div class="footer-top">
+    <p class="footer-logo">倒流乐园<span>UPSTREAM PARK</span></p>
+    <div class="footer-meta">
+      <p>Designed in a dream · Built with light</p>
+      <p>为所有还没长大、和已经长大的人</p>
+      <p class="footer-konami">把这句话念给键盘听：↑ ↑ ↓ ↓ ← → ← → B A</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 UPSTREAM PARK · 沙漏永不流尽</span>
+    <button class="wish-star wish-star--footer" type="button" aria-label="收集一颗被遗忘的星星">✦</button>
+    <span>时间向上流 · 快乐向下扎根</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="main.js"></script>
+</body>
+</html>
