@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>倒悬星海 · The Inverted Sea — 概念儿童乐园 N°01</title>
+<meta name="description" content="一个假设：某天引力忘记了海。一整片海洋悬停在头顶，大地成了海底，孩子成了潮汐之间的光。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='12' r='8' fill='%237df9e0'/><path d='M5 27q5.5-5 11 0t11 0' stroke='%23ffd98e' fill='none' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300;1,600&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04161b; --bg2:#020d11;
+  --ink:#ecfbf4; --mut:#9dbfb6; --dim:#5d847e;
+  --mint:#8dfce6; --mint2:#7df9e0;
+  --gold:#ffd98e; --coral:#ff8f6b; --lilac:#c4a1ff;
+  --hair:rgba(236,251,244,.13);
+  --serif:'Noto Serif SC','Songti SC','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC',sans-serif;
+  --disp:'Fraunces',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-weight:300;
+  overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--mint); color:#04252a}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:#020a0d}
+::-webkit-scrollbar-thumb{background:#123a3a; border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:#1d5a52}
+
+/* film grain */
+body::after{
+  content:""; position:fixed; inset:0; z-index:96; pointer-events:none;
+  opacity:.06; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.cc, html.cc *{cursor:none}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:70;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 6vw; transition:.5s;
+}
+body.scrolled nav{background:rgba(3,17,21,.6); backdrop-filter:blur(14px); border-bottom:1px solid var(--hair); padding:14px 6vw}
+.wordmark{font-family:var(--serif); font-weight:600; font-size:15px; letter-spacing:.34em; color:var(--ink); display:flex; align-items:center; gap:10px; text-decoration:none}
+.wordmark i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);display:inline-block}
+#snd{
+  font-family:var(--sans); font-size:11px; letter-spacing:.3em; color:var(--mut);
+  background:none; border:1px solid var(--hair); border-radius:999px; padding:8px 18px 8px 14px;
+  display:flex; align-items:center; gap:8px; transition:.3s;
+}
+#snd:hover{border-color:var(--mint); color:var(--ink)}
+#snd .bars{display:flex; align-items:flex-end; gap:2px; height:10px}
+#snd .bars i{width:2px; background:var(--mint); border-radius:2px; animation:eq 1s ease-in-out infinite; box-shadow:0 0 8px var(--mint)}
+#snd .bars i:nth-child(1){height:4px}
+#snd .bars i:nth-child(2){height:9px; animation-delay:.18s}
+#snd .bars i:nth-child(3){height:6px; animation-delay:.36s}
+#snd.off .bars i{animation:none; height:3px; background:var(--dim); box-shadow:none}
+#snd.off{color:var(--dim)}
+@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
+/* ---------- depth meter ---------- */
+#meter{position:fixed; right:26px; top:50%; transform:translateY(-50%); z-index:60; text-align:center; mix-blend-mode:screen}
+#meter .m-cap{display:block; font-size:8px; letter-spacing:.4em; color:var(--dim); margin-bottom:10px; writing-mode:vertical-rl}
+#meter .m-track{width:1px; height:130px; background:var(--hair); margin:0 auto; position:relative}
+#meter .m-bub{position:absolute; left:-2.5px; top:0; width:6px; height:6px; border-radius:50%; background:var(--mint); box-shadow:0 0 10px var(--mint); transition:top .3s ease-out}
+#meter .m-val{display:block; font-family:var(--disp); font-style:italic; font-size:11px; color:var(--mut); margin-top:10px; letter-spacing:.1em; min-height:14px}
+@media (max-width:1100px){#meter{display:none}}
+
+/* ---------- hero ---------- */
+header{position:relative; height:100vh; height:100svh; min-height:620px; overflow:hidden}
+#cv-hero{position:absolute; inset:0; width:100%; height:100%; display:block}
+.hero-inner{position:relative; z-index:3; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; text-align:center; padding:0 6vw 15vh; pointer-events:none}
+.eyebrow{font-size:11px; letter-spacing:.62em; color:var(--mint); text-indent:.62em; margin-bottom:3vh; opacity:0; animation:fadeup 1.2s .95s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-title{font-family:var(--serif); font-weight:900; font-size:clamp(58px,11vw,150px); line-height:1.05; letter-spacing:.06em; color:var(--ink); text-shadow:0 0 70px rgba(141,252,230,.4), 0 4px 40px rgba(0,0,0,.5)}
+.hero-title span{display:inline-block; opacity:0; transform:translateY(46px); filter:blur(10px); animation:charup 1.15s cubic-bezier(.16,.8,.24,1) forwards}
+.hero-title span:nth-child(1){animation-delay:.30s}
+.hero-title span:nth-child(2){animation-delay:.44s}
+.hero-title span:nth-child(3){animation-delay:.58s}
+.hero-title span:nth-child(4){animation-delay:.72s}
+@keyframes charup{to{opacity:1; transform:translateY(0); filter:blur(0)}}
+@keyframes fadeup{from{opacity:0; transform:translateY(24px)}to{opacity:1; transform:translateY(0)}}
+.hero-en{font-family:var(--disp); font-weight:300; font-style:italic; letter-spacing:.58em; text-indent:.58em; font-size:clamp(11px,1.4vw,16px); color:var(--gold); margin-top:2.4vh; opacity:0; animation:fadeup 1.2s 1.15s forwards}
+.hero-tag{font-size:clamp(12px,1.5vw,16px); color:var(--mut); line-height:2.1; margin-top:2.2vh; opacity:0; animation:fadeup 1.2s 1.35s forwards}
+.hero-foot{position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:flex-end; padding:30px 6vw; pointer-events:none}
+.scroll-hint{display:flex; align-items:center; gap:14px; font-size:10px; letter-spacing:.5em; color:var(--mut)}
+.scroll-hint .line{width:1px; height:44px; background:linear-gradient(var(--mint),transparent); position:relative; overflow:hidden}
+.scroll-hint .line::after{content:""; position:absolute; left:0; top:-100%; width:100%; height:100%; background:linear-gradient(transparent,var(--mint)); animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{to{top:100%}}
+.hero-meta{font-size:10px; letter-spacing:.34em; color:var(--dim)}
+
+/* ---------- shared section chrome ---------- */
+.zone{position:relative; padding:15vh 6vw 13vh; overflow:hidden}
+.zone::before{content:""; position:absolute; top:0; left:0; right:0; height:90px; background:linear-gradient(180deg,rgba(141,252,230,.05),transparent); pointer-events:none}
+.zone-head{position:relative; margin-bottom:7vh}
+.ch-no{position:absolute; top:-9vh; left:-1.5vw; font-family:var(--disp); font-style:italic; font-weight:300; font-size:clamp(110px,15vw,210px); line-height:1; color:transparent; -webkit-text-stroke:1px rgba(236,251,244,.09); user-select:none}
+.kicker{font-size:10px; letter-spacing:.55em; color:var(--mint); margin-bottom:2.6vh}
+.zh{font-family:var(--serif); font-weight:900; font-size:clamp(40px,5.6vw,72px); letter-spacing:.08em; line-height:1.15}
+.en-sub{font-family:var(--disp); font-style:italic; font-weight:300; letter-spacing:.4em; font-size:clamp(11px,1.3vw,15px); color:var(--gold); margin-top:1.8vh}
+.zone-body{display:grid; grid-template-columns:minmax(320px,470px) 1fr; gap:5vw; align-items:center}
+.zone.rev .zone-text{order:2}
+.lead{font-family:var(--serif); font-weight:400; font-size:clamp(18px,2vw,24px); line-height:2; margin-bottom:3.4vh}
+.lead b{color:var(--mint); font-weight:600}
+.para{font-size:14px; line-height:2.25; color:var(--mut); font-weight:300; margin-bottom:3.6vh}
+.chips{list-style:none; display:flex; flex-wrap:wrap; gap:10px; margin-bottom:3.4vh}
+.chips li{font-size:11px; letter-spacing:.14em; color:var(--mut); border:1px solid var(--hair); border-radius:999px; padding:7px 15px}
+.hint{font-size:12px; letter-spacing:.12em; color:var(--mint)}
+.hint::before{content:"⟡  "}
+
+.scene{position:relative; height:clamp(420px,68vh,720px); border:1px solid var(--hair); border-radius:22px; overflow:hidden; background:#03161c; box-shadow:inset 0 0 90px rgba(0,0,0,.55), 0 40px 90px -40px rgba(0,0,0,.85), 0 0 130px -50px var(--glow,rgba(141,252,230,.28)); flex:1; min-width:0}
+.scene::before{content:""; position:absolute; inset:11px; z-index:5; pointer-events:none; opacity:.55; background:
+  linear-gradient(var(--mint),var(--mint)) left 0 top 0/14px 1px,
+  linear-gradient(var(--mint),var(--mint)) left 0 top 0/1px 14px,
+  linear-gradient(var(--mint),var(--mint)) right 0 top 0/14px 1px,
+  linear-gradient(var(--mint),var(--mint)) right 0 top 0/1px 14px,
+  linear-gradient(var(--mint),var(--mint)) left 0 bottom 0/14px 1px,
+  linear-gradient(var(--mint),var(--mint)) left 0 bottom 0/1px 14px,
+  linear-gradient(var(--mint),var(--mint)) right 0 bottom 0/14px 1px,
+  linear-gradient(var(--mint),var(--mint)) right 0 bottom 0/1px 14px;
+  background-repeat:no-repeat}
+.scene canvas{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:pan-y}
+.scene-tag{position:absolute; z-index:5; left:20px; bottom:15px; font-size:9px; letter-spacing:.3em; color:var(--dim); pointer-events:none}
+
+/* reveal */
+.rv{opacity:0; transform:translateY(30px); filter:blur(7px); transition:opacity 1.1s cubic-bezier(.2,.65,.2,1), transform 1.1s cubic-bezier(.2,.65,.2,1), filter 1.1s; transition-delay:var(--d,0s)}
+.rv.in{opacity:1; transform:none; filter:blur(0)}
+
+/* ---------- concept ---------- */
+#concept{padding:20vh 6vw 16vh; position:relative; overflow:hidden}
+#concept .hai{position:absolute; right:-4vw; top:2vh; font-family:var(--serif); font-weight:900; font-size:clamp(280px,34vw,560px); line-height:1; color:transparent; -webkit-text-stroke:1px rgba(141,252,230,.1); user-select:none; pointer-events:none}
+#concept .kicker{text-align:center}
+.concept-lines{max-width:900px; margin:0 auto; text-align:center; position:relative; z-index:2}
+.cl{font-family:var(--serif); font-weight:600; font-size:clamp(23px,3.8vw,46px); line-height:1.9; letter-spacing:.06em; margin-bottom:1.2vh}
+.cl.thin{font-weight:400; color:var(--mut)}
+.cl.glow{color:var(--mint); font-weight:900; text-shadow:0 0 50px rgba(141,252,230,.45)}
+.concept-para{max-width:640px; margin:7vh auto 0; text-align:center; font-size:14px; line-height:2.3; color:var(--mut); position:relative; z-index:2}
+.stats{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:6vh; position:relative; z-index:2}
+.stats li{list-style:none; border:1px solid var(--hair); border-radius:999px; padding:10px 22px; font-size:11px; letter-spacing:.2em; color:var(--mut)}
+.stats li em{color:var(--gold); font-style:normal; font-family:var(--disp)}
+
+/* ---------- organ ---------- */
+.organ-scene{height:clamp(480px,72vh,780px); --glow:rgba(255,143,107,.3)}
+#organ{position:absolute; inset:0; width:100%; height:100%; display:block}
+#cv-coral{pointer-events:none}
+.pipe{cursor:pointer; transition:transform .3s cubic-bezier(.2,.8,.2,1), filter .3s; transform-box:fill-box; transform-origin:50% 100%}
+.pipe:hover{transform:translateY(-7px); filter:brightness(1.3) drop-shadow(0 0 16px rgba(255,190,140,.5))}
+.pipe.hit{animation:pipeHit .55s cubic-bezier(.3,1.6,.4,1)}
+@keyframes pipeHit{0%{transform:scale(.965,1.02)}55%{transform:scale(1.02,.97)}100%{transform:scale(1)}}
+
+/* ---------- edge / footer ---------- */
+#edge .scene{--glow:rgba(196,161,255,.3)}
+footer{border-top:1px solid var(--hair); padding:14vh 6vw 10vh; text-align:center; position:relative}
+footer .f-mark{font-family:var(--serif); font-weight:900; font-size:clamp(30px,4vw,48px); letter-spacing:.2em; text-indent:.2em}
+footer .f-en{font-family:var(--disp); font-style:italic; letter-spacing:.4em; font-size:11px; color:var(--gold); margin-top:14px}
+footer .f-tag{font-size:13px; color:var(--mut); line-height:2.2; margin-top:4vh}
+footer .f-cred{font-size:10px; letter-spacing:.3em; color:var(--dim); margin-top:5vh}
+footer a.up{display:inline-block; margin-top:5vh; color:var(--mint); text-decoration:none; font-size:11px; letter-spacing:.4em; border:1px solid var(--hair); padding:12px 26px; border-radius:999px; transition:.3s}
+footer a.up:hover{border-color:var(--mint); box-shadow:0 0 30px rgba(141,252,230,.25)}
+
+/* ---------- cursor ---------- */
+#cv-cursor{position:fixed; inset:0; z-index:98; pointer-events:none; display:none}
+html.cc #cv-cursor{display:block}
+
+@media (max-width:900px){
+  .zone-body{grid-template-columns:1fr; gap:5vh}
+  .zone.rev .zone-text{order:0}
+  .scene{height:56vh; min-height:420px}
+  .hero-inner{padding-bottom:18vh}
+  .hero-foot{flex-direction:column; align-items:center; gap:18px}
+  .ch-no{top:-6vh}
+}
+</style>
+</head>
+<body>
+
+<canvas id="cv-cursor" aria-hidden="true"></canvas>
+
+<nav>
+  <a class="wordmark" href="#top" data-hov><i></i>倒悬星海</a>
+  <button id="snd" class="on" data-hov aria-pressed="false" aria-label="切换音效"><span class="bars"><i></i><i></i><i></i></span>音效</button>
+</nav>
+
+<div id="meter" aria-hidden="true">
+  <span class="m-cap">SEA LEVEL</span>
+  <div class="m-track"><i class="m-bub"></i></div>
+  <span class="m-val">−0 M</span>
+</div>
+
+<!-- ================= HERO ================= -->
+<header id="top">
+  <canvas id="cv-hero" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow">儿童乐园概念设计 · CONCEPT N°01</p>
+    <h1 class="hero-title"><span>倒</span><span>悬</span><span>星</span><span>海</span></h1>
+    <p class="hero-en">THE INVERTED SEA</p>
+    <p class="hero-tag">当一整片海洋悬停在头顶，大地成了海底，<br>孩子成了潮汐之间的光。</p>
+  </div>
+  <div class="hero-foot">
+    <div class="scroll-hint"><span class="line"></span>潜入海渊</div>
+    <div class="hero-meta">头顶水深 47 M · 全年悬浮 · 永不关闭</div>
+  </div>
+</header>
+
+<!-- ================= 世界观 ================= -->
+<section id="concept">
+  <div class="hai" aria-hidden="true">海</div>
+  <p class="kicker rv">世界观 · THE PREMISE</p>
+  <div class="concept-lines">
+    <p class="cl thin rv" style="--d:.05s">某个清晨，引力忘记了海。</p>
+    <p class="cl rv" style="--d:.15s">一整片海缓缓升起，停在五十米的空中——</p>
+    <p class="cl rv" style="--d:.25s">像被谁轻轻托住。</p>
+    <p class="cl thin rv" style="--d:.1s">潮汐依旧，鱼群依旧。只是从此，海面朝下，浪花开在天上。</p>
+    <p class="cl thin rv" style="--d:.2s">大人们研究了很多年：它为什么不落下来。</p>
+    <p class="cl glow rv" style="--d:.3s">而孩子们只花了一个下午，就搬来了秋千。</p>
+  </div>
+  <p class="concept-para rv" style="--d:.15s">倒悬星海，不是把乐园建在海边——而是把乐园建在海底：一片没有水的、洒满光的干涸海底。在这里，抬头就是海。鲸的影子从头顶游过，光穿过四十米的碧色水层，在沙地上织出晃动的金网。我们不建造游乐设施；我们只是在海的注视下，放了一些让孩子发光的东西。</p>
+  <ul class="stats rv" style="--d:.25s">
+    <li>头顶水深 <em>−47 M</em></li>
+    <li>浪高 <em>0 M</em></li>
+    <li>入园凭证 <em>一颗好奇心</em></li>
+  </ul>
+</section>
+
+<!-- ================= 01 潮汐之门 ================= -->
+<section class="zone" id="gate">
+  <div class="zone-head rv">
+    <div class="ch-no">01</div>
+    <p class="kicker">第一章 · CHAPTER 01</p>
+    <h2 class="zh">潮汐之门</h2>
+    <p class="en-sub">TIDEGATE</p>
+  </div>
+  <div class="zone-body">
+    <div class="zone-text rv" style="--d:.1s">
+      <h3 class="lead">三千条逆流而上的光瀑，织成一座<b>会呼吸的门</b>。</h3>
+      <p class="para">入口没有闸机，只有一道从潮池升回天空的水幕。三千条细瀑从地面涌向海面，走过时它们会温柔地让开，为你——以及你口袋里的贝壳——留出一条干爽的路。潮水记得每一个进来的人：离开时，光瀑会替你把这一天轻轻卷起来，带走。</p>
+      <ul class="chips"><li>逆流光瀑 × 3000</li><li>穿行即分流</li><li>夜间呈萤蓝</li></ul>
+      <p class="hint">移动光标，光瀑会为你让路</p>
+    </div>
+    <figure class="scene">
+      <canvas id="cv-gate"></canvas>
+      <figcaption class="scene-tag">SCN·01 / 倒悬层 −3 M</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 02 鲸影广场 ================= -->
+<section class="zone rev" id="whale">
+  <div class="zone-head rv">
+    <div class="ch-no">02</div>
+    <p class="kicker">第二章 · CHAPTER 02</p>
+    <h2 class="zh">鲸影广场</h2>
+    <p class="en-sub">WHALESHADOW PLAZA</p>
+  </div>
+  <div class="zone-body">
+    <div class="zone-text rv" style="--d:.1s">
+      <h3 class="lead">最大的那头鲸，今年一百二十岁，<b>喜欢孩子</b>。</h3>
+      <p class="para">广场本身没有任何设施——设施是鲸。每隔几分钟，鲸的微光从海中掠过，沙地上便淌开一片会移动的光。孩子追着光跑，鲸便慢下来。据说它心情好的时候，会贴着海面翻个身，把肚皮上的星光抖落一地。</p>
+      <ul class="chips"><li>会追随奔跑的孩子</li><li>翻身时掉落光斑</li><li>点击海面可点歌</li></ul>
+      <p class="hint">在光里移动 · 轻点，鲸会唱歌回应你</p>
+    </div>
+    <figure class="scene">
+      <canvas id="cv-whale"></canvas>
+      <figcaption class="scene-tag">SCN·02 / 倒悬层 −9 M</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 03 珊瑚琴塔 ================= -->
+<section class="zone" id="coral">
+  <div class="zone-head rv">
+    <div class="ch-no">03</div>
+    <p class="kicker">第三章 · CHAPTER 03</p>
+    <h2 class="zh">珊瑚琴塔</h2>
+    <p class="en-sub">THE CORAL ORGAN</p>
+  </div>
+  <div class="zone-body">
+    <div class="zone-text rv" style="--d:.1s">
+      <h3 class="lead">一座要<b>爬着弹</b>的管风琴。</h3>
+      <p class="para">八株珊瑚从礁石上长出来，每一株都是一根琴管，也是一座攀爬塔。手抓到哪里，音就响到哪里——所以整座塔没有攀法对错，只有旋律好听与否。傍晚涨潮时，海会替孩子们把白天弹过的音符轻轻收走，一句不落。</p>
+      <ul class="chips"><li>宫商角徵羽 · 五音</li><li>爬法即弹法</li><li>塔高 6 – 12 M</li></ul>
+      <p class="hint">点击琴管，弹出你的浪</p>
+    </div>
+    <figure class="scene organ-scene">
+      <svg id="organ" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMax meet" aria-label="珊瑚管风琴"></svg>
+      <canvas id="cv-coral"></canvas>
+      <figcaption class="scene-tag">SCN·03 / 倒悬层 −14 M</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 04 水母灯塔 ================= -->
+<section class="zone rev" id="jelly">
+  <div class="zone-head rv">
+    <div class="ch-no">04</div>
+    <p class="kicker">第四章 · CHAPTER 04</p>
+    <h2 class="zh">水母灯塔</h2>
+    <p class="en-sub">JELLY BELLS</p>
+  </div>
+  <div class="zone-body">
+    <div class="zone-text rv" style="--d:.1s">
+      <h3 class="lead">跳上去，整座灯塔会<b>为你亮</b>。</h3>
+      <p class="para">五座水母悬浮在步道尽头，伞盖就是蹦床。越用力跳，铃声越亮，光就顺着触手流回海面——那是它们在替海充电。孩子总爱比赛：谁先把水母，跳成一颗小太阳。</p>
+      <ul class="chips"><li>蹦床伞盖 × 5</li><li>铃声随弹跳变调</li><li>触手是光的滑梯</li></ul>
+      <p class="hint">点亮一盏水母，听一声铃</p>
+    </div>
+    <figure class="scene" style="--glow:rgba(196,161,255,.32)">
+      <canvas id="cv-jelly"></canvas>
+      <figcaption class="scene-tag">SCN·04 / 倒悬层 −21 M</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 05 玻璃鳗滑道 ================= -->
+<section class="zone" id="eel">
+  <div class="zone-head rv">
+    <div class="ch-no">05</div>
+    <p class="kicker">第五章 · CHAPTER 05</p>
+    <h2 class="zh">玻璃鳗滑道</h2>
+    <p class="en-sub">GLASS EELS</p>
+  </div>
+  <div class="zone-body">
+    <div class="zone-text rv" style="--d:.1s">
+      <h3 class="lead">从鳗鱼的脊背，滑进<b>发光的深处</b>。</h3>
+      <p class="para">巨鳗成年后会盘在礁石间晒光，身体变得像玻璃一样透明。孩子们沿着它的脊背滑下去——穿过海藻林，穿过鲛人的灯，穿过一整个下午——最后落进一片不会疼的沙海。</p>
+      <ul class="chips"><li>透明螺旋 × 3</li><li>穿海藻林而过</li><li>终点缓冲沙海</li></ul>
+      <p class="hint">看孩子们一次次滑过玻璃鳗的背脊</p>
+    </div>
+    <figure class="scene" style="--glow:rgba(125,249,224,.3)">
+      <canvas id="cv-eel"></canvas>
+      <figcaption class="scene-tag">SCN·05 / 倒悬层 −27 M</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 06 重力泉 ================= -->
+<section class="zone rev" id="gravity">
+  <div class="zone-head rv">
+    <div class="ch-no">06</div>
+    <p class="kicker">第六章 · CHAPTER 06</p>
+    <h2 class="zh">重力泉</h2>
+    <p class="en-sub">GRAVITY SPRING</p>
+  </div>
+  <div class="zone-body">
+    <div class="zone-text rv" style="--d:.1s">
+      <h3 class="lead">在这里，跳起来是一件<b>需要慢慢完成</b>的事。</h3>
+      <p class="para">海悬得太久，把一部分引力也带走了。这块圆池里的引力只有三分之一：助跑、起跳，然后上升、上升……在最高处有一整分钟的悬停，够你看清头顶游过的每一尾鱼。下来的时候别担心——重力会在离地半米处接住你，像接住一片羽毛。</p>
+      <ul class="chips"><li>局部引力 ⅓ G</li><li>滞空约 60 S</li><li>落点软着陆</li></ul>
+      <p class="hint">按住蓄力，松手起飞</p>
+    </div>
+    <figure class="scene" style="--glow:rgba(255,217,142,.32)">
+      <canvas id="cv-gravity"></canvas>
+      <figcaption class="scene-tag">SCN·06 / 倒悬层 −33 M</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 07 夜光滩 ================= -->
+<section class="zone" id="shore">
+  <div class="zone-head rv">
+    <div class="ch-no">07</div>
+    <p class="kicker">第七章 · CHAPTER 07</p>
+    <h2 class="zh">夜光滩</h2>
+    <p class="en-sub">GLOW SHORE</p>
+  </div>
+  <div class="zone-body">
+    <div class="zone-text rv" style="--d:.1s">
+      <h3 class="lead">踩过的每一步，<b>都会亮</b>。</h3>
+      <p class="para">滩上的沙子里，睡着一整片被浪打散的星。脚步落下，它们就醒，亮成一小片脚印形状的海。孩子放学后最爱来这里跑圈子，把整片沙滩踩成一块会呼吸的星空——等潮水漫上来，再一颗一颗，收回去。</p>
+      <ul class="chips"><li>足迹发光 30 S</li><li>潮水回收星屑</li><li>适合躺平数鲸</li></ul>
+      <p class="hint">走过，沙滩会替你亮起来</p>
+    </div>
+    <figure class="scene" style="--glow:rgba(141,252,230,.3)">
+      <canvas id="cv-shore"></canvas>
+      <figcaption class="scene-tag">SCN·07 / 倒悬层 −41 M</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 08 海之尽 ================= -->
+<section class="zone rev" id="edge">
+  <div class="zone-head rv">
+    <div class="ch-no">08</div>
+    <p class="kicker">终章 · FINALE</p>
+    <h2 class="zh">海之尽</h2>
+    <p class="en-sub">THE EDGE OF SEA</p>
+  </div>
+  <div class="zone-body">
+    <div class="zone-text rv" style="--d:.1s">
+      <h3 class="lead">把秋千，挂在<b>海的尽头</b>。</h3>
+      <p class="para">走到沙滩尽头，海在这里结束：没有围栏，只有一道镶着金边的海沿，和海沿之外无边的星。那架秋千挂了很多年，没有人知道是谁挂的。坐上去，往前荡——脚尖会碰到第一颗星。</p>
+      <ul class="chips"><li>地平线外即星海</li><li>秋千 × 1</li><li>建议黄昏前往</li></ul>
+      <p class="hint">坐上秋千之前，先等一颗流星</p>
+    </div>
+    <figure class="scene">
+      <canvas id="cv-edge"></canvas>
+      <figcaption class="scene-tag">SCN·08 / 海沿 · 尽头</figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer>
+  <p class="f-mark rv">倒悬星海</p>
+  <p class="f-en rv" style="--d:.1s">THE INVERTED SEA — N°01</p>
+  <p class="f-tag rv" style="--d:.15s">一个假设：如果孩子抬起头，就能看见海。<br>这个世界里没有一块塑料滑梯——因为最好的游乐设施，本来就不该是被造出来的，而是被想象出来的。</p>
+  <p class="f-cred rv" style="--d:.2s">视觉 · 交互 · 音景 — 全部由代码即席生成 · 音符在你点击的那一刻才诞生 · MMXXVI</p>
+  <a class="up rv" style="--d:.25s" href="#top" data-hov>回到海面 ↑</a>
+</footer>
+
+<script>
+'use strict';
+/* ============================================================
+   倒悬星海 · THE INVERTED SEA
+   每一个场景都由代码实时绘制，没有一张贴图。
+   ============================================================ */
+const TAU = Math.PI * 2;
+const R = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MINT = '141,252,230', GOLD = '255,217,142', FOAM = '236,251,244', LILAC = '196,161,255';
+
+function grad(c, x0, y0, x1, y1, stops) {
+  const g = c.createLinearGradient(x0, y0, x1, y1);
+  for (const s of stops) g.addColorStop(s[0], s[1]);
+  return g;
+}
+function glowDot(c, x, y, r, rgb, a) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${rgb},${a})`);
+  g.addColorStop(.45, `rgba(${rgb},${a * .35})`);
+  g.addColorStop(1, `rgba(${rgb},0)`);
+  c.fillStyle = g;
+  c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+}
+function whalePath(c, s, tail) {
+  const f = tail * s * .10;
+  c.beginPath();
+  c.moveTo(s * .50, 0);
+  c.bezierCurveTo(s * .46, -s * .10, s * .18, -s * .155, -s * .10, -s * .135);
+  c.bezierCurveTo(-s * .24, -s * .12, -s * .34, -s * .06, -s * .385, -s * .045);
+  c.bezierCurveTo(-s * .43, -s * .03 - f * .3, -s * .46, -s * .02 - f * .6, -s * .485, -s * .005 - f);
+  c.bezierCurveTo(-s * .54, -s * .02 - f, -s * .585, -s * .06 - f * 1.2, -s * .60, -s * .115 - f * 1.4);
+  c.bezierCurveTo(-s * .565, -s * .075 - f * .8, -s * .53, -s * .03 - f * .3, -s * .505, -s * .008 - f * .2);
+  c.bezierCurveTo(-s * .50, 0, -s * .495, 0, -s * .505, s * .008 + f * .2);
+  c.bezierCurveTo(-s * .53, s * .03 + f * .3, -s * .565, s * .075 + f * .8, -s * .60, s * .115 + f * 1.4);
+  c.bezierCurveTo(-s * .585, s * .06 + f * 1.2, -s * .54, s * .02 + f, -s * .485, s * .005 + f);
+  c.bezierCurveTo(-s * .46, s * .02 + f * .6, -s * .43, s * .03 + f * .3, -s * .385, s * .045);
+  c.bezierCurveTo(-s * .30, s * .075, -s * .05, s * .145, s * .16, s * .135);
+  c.bezierCurveTo(s * .34, s * .125, s * .46, s * .07, s * .50, 0);
+  c.closePath();
+}
+function drawGlowWhale(c, x, y, L, dir, tail, alpha, sing) {
+  c.save();
+  c.translate(x, y);
+  c.scale(dir, 1);
+  glowDot(c, 0, 0, L * .62, MINT, .10 + alpha * .06 + sing * .18);
+  const g = c.createRadialGradient(-L * .05, -L * .02, L * .04, 0, 0, L * .6);
+  g.addColorStop(0, `rgba(210,255,244,${.20 + sing * .3})`);
+  g.addColorStop(.6, `rgba(160,240,225,${.10 + sing * .15})`);
+  g.addColorStop(1, 'rgba(140,220,210,0)');
+  whalePath(c, L, tail);
+  c.fillStyle = g; c.fill();
+  c.lineWidth = 1.6;
+  c.strokeStyle = `rgba(215,255,245,${.45 + sing * .5})`;
+  c.stroke();
+  // belly grooves
+  c.strokeStyle = `rgba(215,255,245,${.16 + sing * .2})`;
+  c.lineWidth = 1;
+  for (let i = 0; i < 3; i++) {
+    c.beginPath();
+    c.moveTo(L * .28, L * .045 + i * L * .022);
+    c.quadraticCurveTo(L * .08, L * .095 + i * L * .024, -L * .12, L * .07 + i * L * .022);
+    c.stroke();
+  }
+  // pectoral fin
+  c.beginPath();
+  c.moveTo(L * .18, L * .075);
+  c.quadraticCurveTo(L * .12, L * .17 + tail * L * .02, L * .05, L * .19);
+  c.quadraticCurveTo(L * .10, L * .11, L * .16, L * .07);
+  c.fillStyle = `rgba(215,255,245,${.18 + sing * .2})`; c.fill();
+  // eye
+  c.beginPath(); c.arc(L * .395, -L * .012, L * .008, 0, TAU);
+  c.fillStyle = `rgba(255,255,255,${.75 + sing * .25})`; c.fill();
+  c.restore();
+}
+function fishPath(c, s) {
+  c.beginPath();
+  c.moveTo(s, 0);
+  c.quadraticCurveTo(s * .15, -s * .55, -s * .6, -s * .12);
+  c.lineTo(-s * 1.05, -s * .36);
+  c.quadraticCurveTo(-s * .72, 0, -s * 1.05, s * .36);
+  c.lineTo(-s * .6, s * .12);
+  c.quadraticCurveTo(s * .15, s * .55, s, 0);
+  c.closePath();
+}
+function drawFish(c, x, y, sz, dir, col, a) {
+  c.save(); c.translate(x, y); c.scale(dir, 1);
+  fishPath(c, sz);
+  c.fillStyle = col; c.globalAlpha = a; c.fill();
+  c.restore();
+}
+function causticField(c, w, h, t, alpha, rgb, oy = 0) {
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  c.strokeStyle = `rgba(${rgb},1)`;
+  const cell = 62;
+  const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
+  for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++) {
+    const x = i * cell, y = oy + j * cell;
+    const v = Math.sin(x * .021 + t * 1.05 + j) * Math.sin(y * .017 - t * .85 + i * .7) * Math.sin((x + y) * .011 + t * .55);
+    if (v > .5) {
+      c.globalAlpha = alpha * (v - .5) / .5;
+      c.lineWidth = 1;
+      c.beginPath();
+      c.ellipse(x + Math.sin(t + i * 3) * 7, y + Math.cos(t * .8 + j * 2) * 7, 26, 13, .45, 0, TAU);
+      c.stroke();
+    }
+  }
+  c.restore();
+}
+function kelpBlade(c, x, y, len, w, sway, lean) {
+  c.beginPath();
+  c.moveTo(x - w, y);
+  c.quadraticCurveTo(x + lean * .3 + sway * .4, y - len * .5, x + lean + sway, y - len);
+  c.quadraticCurveTo(x + lean * .3 + sway * .4 + w * .5, y - len * .5, x + w, y);
+  c.closePath();
+}
+
+/* ================= AUDIO ================= */
+const A = { ctx: null, master: null, delay: null, muted: false };
+function ensureAudio() {
+  if (A.ctx) { if (A.ctx.state === 'suspended') A.ctx.resume(); return; }
+  try {
+    A.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    A.master = A.ctx.createGain(); A.master.gain.value = .7;
+    A.master.connect(A.ctx.destination);
+    A.delay = A.ctx.createDelay(1); A.delay.delayTime.value = .27;
+    const damp = A.ctx.createBiquadFilter(); damp.type = 'lowpass'; damp.frequency.value = 1500;
+    const fb = A.ctx.createGain(); fb.gain.value = .34;
+    A.delay.connect(damp); damp.connect(fb); fb.connect(A.delay);
+    A.delay.connect(A.master);
+  } catch (e) { A.ctx = null; }
+}
+function playNote(freq, o = {}) {
+  ensureAudio(); if (!A.ctx || A.muted) return;
+  const { dur = 1.9, vol = .38, type = 'sine' } = o;
+  const t0 = A.ctx.currentTime;
+  const osc = A.ctx.createOscillator(); osc.type = type; osc.frequency.value = freq;
+  const osc2 = A.ctx.createOscillator(); osc2.type = 'sine'; osc2.frequency.value = freq * 2.001;
+  const g = A.ctx.createGain(), g2 = A.ctx.createGain();
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + .012);
+  g.gain.exponentialRampToValueAtTime(1e-4, t0 + dur);
+  g2.gain.setValueAtTime(0, t0);
+  g2.gain.linearRampToValueAtTime(vol * .15, t0 + .012);
+  g2.gain.exponentialRampToValueAtTime(1e-4, t0 + dur * .6);
+  osc.connect(g); osc2.connect(g2);
+  g.connect(A.master); g.connect(A.delay); g2.connect(A.master);
+  osc.start(t0); osc2.start(t0);
+  osc.stop(t0 + dur + .1); osc2.stop(t0 + dur * .6 + .1);
+}
+function bellTone(freq, vol = .45) {
+  ensureAudio(); if (!A.ctx || A.muted) return;
+  const t0 = A.ctx.currentTime;
+  const car = A.ctx.createOscillator(); car.type = 'sine'; car.frequency.value = freq;
+  const mod = A.ctx.createOscillator(); mod.type = 'sine'; mod.frequency.value = freq * 2.76;
+  const mg = A.ctx.createGain(); mg.gain.value = freq * 1.3;
+  mod.connect(mg); mg.connect(car.frequency);
+  const g = A.ctx.createGain();
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + .008);
+  g.gain.exponentialRampToValueAtTime(1e-4, t0 + 1.3);
+  car.connect(g); g.connect(A.master); g.connect(A.delay);
+  car.start(t0); mod.start(t0); car.stop(t0 + 1.35); mod.stop(t0 + 1.35);
+}
+function whaleCall() {
+  ensureAudio(); if (!A.ctx || A.muted) return;
+  const t0 = A.ctx.currentTime;
+  const o = A.ctx.createOscillator(); o.type = 'sine';
+  o.frequency.setValueAtTime(72, t0);
+  o.frequency.linearRampToValueAtTime(142, t0 + .5);
+  o.frequency.linearRampToValueAtTime(92, t0 + 1.6);
+  o.frequency.linearRampToValueAtTime(56, t0 + 2.6);
+  const vib = A.ctx.createOscillator(); vib.frequency.value = 5.2;
+  const vg = A.ctx.createGain(); vg.gain.value = 3.4;
+  vib.connect(vg); vg.connect(o.frequency);
+  const g = A.ctx.createGain();
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(.5, t0 + .4);
+  g.gain.setValueAtTime(.5, t0 + 1.6);
+  g.gain.linearRampToValueAtTime(0, t0 + 2.8);
+  o.connect(g); g.connect(A.master); g.connect(A.delay);
+  const len = Math.floor(A.ctx.sampleRate * 1.2);
+  const nb = A.ctx.createBuffer(1, len, A.ctx.sampleRate);
+  const d = nb.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) * .6;
+  const ns = A.ctx.createBufferSource(); ns.buffer = nb;
+  const nf = A.ctx.createBiquadFilter(); nf.type = 'lowpass'; nf.frequency.value = 260;
+  const ng = A.ctx.createGain(); ng.gain.value = .05;
+  ns.connect(nf); nf.connect(ng); ng.connect(A.master);
+  o.start(t0); vib.start(t0); ns.start(t0 + .2);
+  o.stop(t0 + 2.9); vib.stop(t0 + 2.9);
+}
+
+/* ================= SCENE MANAGER ================= */
+const SCENES = [];
+const P = { x: innerWidth / 2, y: innerHeight / 2, px: 0, py: 0, hot: false, moved: false };
+window.addEventListener('pointermove', e => {
+  P.px = P.x; P.py = P.y; P.x = e.clientX; P.y = e.clientY; P.moved = true;
+}, { passive: true });
+window.addEventListener('pointerdown', ensureAudio, { once: false });
+
+const sceneIO = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    const s = e.target.__scene;
+    if (s) s.active = e.isIntersecting;
+  }
+}, { rootMargin: '140px 0px' });
+
+function makeScene(id, def) {
+  const cv = document.getElementById(id);
+  if (!cv) return null;
+  const s = {
+    cv, ctx: null, w: 0, h: 0, t: R(0, 100), active: false,
+    local: { x: 0, y: 0, in: false, px: 0, py: 0 },
+    ...def
+  };
+  s.fit = () => {
+    const dpr = Math.min(devicePixelRatio || 1, cv.getBoundingClientRect().width < 800 ? 1.6 : 2);
+    const r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    cv.width = Math.round(r.width * dpr);
+    cv.height = Math.round(r.height * dpr);
+    s.ctx = cv.getContext('2d');
+    s.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    s.w = r.width; s.h = r.height;
+    if (s.init) s.init(s);
+  };
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect();
+    if (!s._seen) { s.local.px = e.clientX - r.left; s.local.py = e.clientY - r.top; s._seen = true; }
+    s.local.px = s.local.x; s.local.py = s.local.y;
+    s.local.x = e.clientX - r.left; s.local.y = e.clientY - r.top; s.local.in = true;
+  }, { passive: true });
+  cv.addEventListener('pointerleave', () => { s.local.in = false; });
+  cv.addEventListener('pointerdown', e => {
+    ensureAudio();
+    const r = cv.getBoundingClientRect();
+    s.local.x = e.clientX - r.left; s.local.y = e.clientY - r.top; s.local.in = true;
+    if (s.tap) s.tap(s, e);
+    if (s.hold) s.holding = true;
+  });
+  window.addEventListener('pointerup', e => {
+    if (s.holding && s.up) s.up(s, e);
+    s.holding = false;
+  });
+  cv.__scene = s;
+  sceneIO.observe(cv);
+  s.fit();
+  SCENES.push(s);
+  return s;
+}
+
+/* ================= HERO — 倒悬星海 ================= */
+makeScene('cv-hero', {
+  init(s) {
+    s.mem = s.h * .52;
+    const nScale = clamp(s.w / 1100, .5, 1.2) * (RM ? .5 : 1);
+    s.schools = [];
+    for (let i = 0; i < 3; i++) {
+      const n = Math.round((9 + i * 5) * nScale);
+      const school = { x: R(0, s.w), y: s.mem * R(.22, .58), dir: R() > .5 ? 1 : -1, sp: R(24, 46), f: [] };
+      for (let j = 0; j < n; j++) school.f.push({ ox: R(-90, 90), oy: R(-40, 40), ph: R(0, 9), sz: R(7, 13) });
+      s.schools.push(school);
+    }
+    s.bubbles = []; s.ripples = []; s.spawnT = 0;
+    s.dust = [];
+    for (let i = 0; i < Math.round(70 * nScale); i++)
+      s.dust.push({ x: R(0, s.w), y: R(s.mem, s.h), v: R(4, 15), a: R(.08, .3), sz: R(.6, 1.9) });
+    s.pools = [];
+    for (let i = 0; i < 6; i++) s.pools.push({ x: s.w * (0.06 + .176 * i) + R(-20, 20), y: s.h - R(18, 60), r: R(16, 40), ph: R(0, 9) });
+    s.whale = { x: s.w * .5, y: s.mem - s.h * .13, dir: 1, glow: 0, wander: R(0, 9) };
+    // 远处礁镇的剪影
+    const sky = document.createElement('canvas');
+    const sh = Math.max(120, s.h * .30);
+    sky.width = s.w; sky.height = sh;
+    const c2 = sky.getContext('2d');
+    c2.fillStyle = 'rgba(2,13,16,.94)';
+    for (let k = 0; k < 16; k++) {
+      const x = R(0, s.w), w = R(18, 76), hgt = R(30, sh * .8), top = sh - hgt;
+      if (R() > .5) {
+        c2.beginPath(); c2.roundRect(x, top, w, hgt, [w / 2, w / 2, 4, 4]); c2.fill();
+      } else {
+        c2.beginPath();
+        c2.moveTo(x, sh); c2.quadraticCurveTo(x + w * .1, top, x + w * .5, top);
+        c2.quadraticCurveTo(x + w * .9, top, x + w, sh); c2.fill();
+      }
+      if (R() > .4) {
+        c2.fillStyle = 'rgba(141,252,230,.5)';
+        for (let d = 0; d < 4; d++) { c2.beginPath(); c2.arc(x + R(4, w - 4), top + R(6, hgt - 8), 1.1, 0, TAU); c2.fill(); }
+        c2.fillStyle = 'rgba(2,13,16,.94)';
+      }
+    }
+    // 小小的人影
+    for (let k = 0; k < 4; k++) {
+      const x = R(30, s.w - 30), y = sh - 6;
+      c2.fillStyle = 'rgba(2,13,16,1)';
+      c2.beginPath(); c2.arc(x, y - 16, 3.2, 0, TAU); c2.fill();
+      c2.beginPath(); c2.roundRect(x - 2.6, y - 13, 5.2, 13, 2.6); c2.fill();
+    }
+    s.sky = sky;
+  },
+  tap(s) {
+    s.ripples.push({ x: s.local.x, r: 8, a: .7 });
+    s.whale.glow = Math.max(s.whale.glow, .8);
+    if (s.t - (s._lastSing || -99) < 2.8) return;
+    s._lastSing = s.t;
+    whaleCall();
+    s.whale.glow = 1;
+  },
+  draw(s, dt) {
+    const c = s.ctx, w = s.w, h = s.h, t = s.t;
+    const mem = s.mem + Math.sin(t * .4) * 6;
+    // 海（天顶）
+    c.fillStyle = grad(c, 0, 0, 0, mem, [[0, '#042228'], [.6, '#0a4544'], [1, '#1c8f80']]);
+    c.fillRect(0, 0, w, mem);
+    // 大地（海底的干涸地面）
+    c.fillStyle = grad(c, 0, mem, 0, h, [[0, '#0a3437'], [.4, '#062227'], [1, '#020e12']]);
+    c.fillRect(0, mem, w, h - mem);
+
+    // 天光束
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 6; i++) {
+      const bx = w * (i / 5) + Math.sin(t * .07 + i * 1.7) * 60;
+      const g = c.createLinearGradient(bx, 0, bx + 90, h * .95);
+      g.addColorStop(0, `rgba(${MINT},.07)`);
+      g.addColorStop(.7, `rgba(${MINT},.015)`);
+      g.addColorStop(1, 'rgba(141,252,230,0)');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(bx - 14, 0); c.lineTo(bx + 14, 0);
+      c.lineTo(bx + 100, h * .95); c.lineTo(bx + 30, h * .95);
+      c.closePath(); c.fill();
+    }
+    c.restore();
+
+    // 海中的光网
+    causticField(c, w, mem * .8, t, .05, MINT);
+
+    // 海面之下的微光环
+    s.ripples = s.ripples.filter(r => r.a > 0);
+    for (const r of s.ripples) {
+      r.r += 70 * dt; r.a -= .55 * dt;
+      c.strokeStyle = `rgba(${MINT},${Math.max(0, r.a)})`;
+      c.lineWidth = 1.4;
+      c.beginPath(); c.ellipse(r.x, mem, r.r, r.r * .18, 0, 0, TAU); c.stroke();
+    }
+    if (s.local.in && s.local.y < mem && P.moved) {
+      if (!s._lastR || Math.abs(s.local.x - s._lastR) > 40) {
+        s.ripples.push({ x: s.local.x, r: 4, a: .5 });
+        s._lastR = s.local.x;
+      }
+    }
+
+    // 海膜（倒悬的海面）
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.fillStyle = grad(c, 0, mem - 46, 0, mem + 46, [[0, 'rgba(141,252,230,0)'], [.5, 'rgba(170,255,235,.20)'], [1, 'rgba(141,252,230,0)']]);
+    c.fillRect(0, mem - 46, w, 92);
+    for (let L = 0; L < 3; L++) {
+      c.beginPath();
+      for (let x = 0; x <= w; x += 14) {
+        const y = mem + Math.sin(x * .02 + t * (1 + L * .35) + L * 2) * (3 + L * 2.4);
+        x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+      }
+      c.strokeStyle = `rgba(236,251,244,${.5 - L * .16})`;
+      c.lineWidth = 1.3 - L * .3;
+      c.stroke();
+    }
+    c.restore();
+
+    // 鱼群
+    for (const sc of s.schools) {
+      sc.x += sc.dir * sc.sp * dt;
+      if (sc.x > w + 120) sc.x = -120; if (sc.x < -120) sc.x = w + 120;
+      if (s.local.in && s.local.y < mem) {
+        const dy = sc.y - s.local.y;
+        if (Math.abs(dy) < 60) sc.y = clamp(sc.y + Math.sign(dy) * 26 * dt, mem * .12, mem * .8);
+      }
+      for (const f of sc.f) {
+        const fx = sc.x + f.ox * sc.dir, fy = sc.y + f.oy + Math.sin(t * 3 + f.ph) * 4;
+        if (fy < mem - 4) drawFish(c, fx, fy, f.sz, sc.dir, '#032a2e', .55);
+      }
+    }
+
+    // 鲸
+    const wh = s.whale;
+    const pointerInSea = s.local.in && s.local.y < mem - 20;
+    const tx = pointerInSea ? s.local.x : w * .5 + Math.sin(t * .1 + s.wander) * w * .32;
+    wh.x += (tx - wh.x) * clamp(dt * .35, 0, 1);
+    wh.y += ((mem - h * .14 + Math.sin(t * .5) * 8) - wh.y) * clamp(dt * .5, 0, 1);
+    if (Math.abs(tx - wh.x) > 6) wh.dir += ((tx > wh.x ? 1 : -1) - wh.dir) * clamp(dt * 1.5, 0, 1);
+    wh.glow = Math.max(0, wh.glow - dt * .5);
+    drawGlowWhale(c, wh.x, wh.y, Math.max(220, w * .34), wh.dir >= 0 ? 1 : -1, Math.sin(t * 1.7) * .5, .5, wh.glow);
+
+    // 上升的气泡（落回海里的雨）
+    s.spawnT -= dt;
+    if (s.spawnT <= 0) {
+      s.spawnT = RM ? 1.1 : .45;
+      s.bubbles.push({ x: R(20, w - 20), y: h - 10, vy: R(34, 70), r: R(2, 5.5), wob: R(0, 9) });
+    }
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    s.bubbles = s.bubbles.filter(b => b.y > mem + 4);
+    for (const b of s.bubbles) {
+      b.y -= b.vy * dt;
+      b.x += Math.sin(t * 2 + b.wob) * 12 * dt;
+      if (b.y <= mem + 6) { s.ripples.push({ x: b.x, r: 2, a: .6 }); continue; }
+      c.strokeStyle = `rgba(${MINT},.55)`;
+      c.lineWidth = 1;
+      c.beginPath(); c.arc(b.x, b.y, b.r, 0, TAU); c.stroke();
+      c.fillStyle = `rgba(${MINT},.25)`;
+      c.beginPath(); c.arc(b.x - b.r * .3, b.y - b.r * .3, b.r * .35, 0, TAU); c.fill();
+    }
+    // 上升的星尘
+    for (const d of s.dust) {
+      d.y -= d.v * dt;
+      if (d.y < mem + 10) { d.y = h - 4; d.x = R(0, w); }
+      c.fillStyle = `rgba(${MINT},${d.a})`;
+      c.beginPath(); c.arc(d.x, d.y, d.sz, 0, TAU); c.fill();
+    }
+    c.restore();
+
+    // 沙地上的光网（海透下来的光）
+    causticField(c, w, h - mem, t * .8, .035, MINT, mem + 8);
+
+    // 潮池
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    for (const p of s.pools) {
+      const pu = .5 + .5 * Math.sin(t * .9 + p.ph);
+      c.fillStyle = grad(c, p.x - p.r, p.y - p.r * .4, p.x + p.r, p.y + p.r * .4,
+        [[0, `rgba(${MINT},0)`], [.5, `rgba(${GOLD},${.10 + pu * .16})`], [1, `rgba(${MINT},0)`]]);
+      c.beginPath(); c.ellipse(p.x, p.y, p.r, p.r * .38, 0, 0, TAU); c.fill();
+    }
+    c.restore();
+
+    // 礁镇剪影
+    if (s.sky) c.drawImage(s.sky, 0, h - s.sky.height);
+
+    // 暗角
+    c.fillStyle = grad(c, w / 2, h * .3, w / 2, h, [[0, 'rgba(2,8,10,0)'], [1, 'rgba(2,8,10,.55)']]);
+    c.fillRect(0, h * .3, w, h * .7);
+  }
+});
+
+/* ================= 01 潮汐之门 ================= */
+makeScene('cv-gate', {
+  init(s) {
+    s.mem = s.h * .17;
+    s.ground = s.h * .88;
+    const n = clamp(Math.round(s.w / 42), 14, 34);
+    s.strands = [];
+    for (let i = 0; i < n; i++) {
+      const x = 70 + (s.w - 140) * (i + .5) / n + R(-9, 9);
+      s.strands.push({ x0: x, seed: R(0, 9), ph: R(0, 9), bead: R(0, 1), bsp: R(.2, .45), done: false });
+    }
+    s.ripples = [];
+  },
+  draw(s, dt) {
+    const c = s.ctx, w = s.w, h = s.h, t = s.t;
+    const mem = s.mem + Math.sin(t * .5) * 4, gy = s.ground;
+    c.fillStyle = grad(c, 0, 0, 0, h, [[0, '#0a4a46'], [mem / h, '#0e3c3d'], [(mem / h) * 2, '#07282a'], [1, '#03161a']]);
+    c.fillRect(0, 0, w, h);
+    causticField(c, w, h - gy + 40, t, .04, MINT, gy - 40);
+
+    // 海膜
+    c.save(); c.globalCompositeOperation = 'lighter';
+    c.fillStyle = grad(c, 0, 0, 0, mem + 30, [[0, `rgba(${MINT},.16)`], [1, 'rgba(141,252,230,0)']]);
+    c.fillRect(0, 0, w, mem + 30);
+    c.beginPath();
+    for (let x = 0; x <= w; x += 12) {
+      const y = mem + Math.sin(x * .03 + t * 1.4) * 2.4;
+      x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+    }
+    c.strokeStyle = `rgba(236,251,244,.55)`; c.lineWidth = 1.4; c.stroke();
+
+    // 光瀑
+    const L = s.local;
+    for (const st of s.strands) {
+      c.beginPath();
+      let first = true;
+      for (let y = gy; y >= mem; y -= 22) {
+        let px = st.x0 + Math.sin(y * .014 + t * 1.6 + st.seed) * 5;
+        if (L.in) {
+          const ddx = st.x0 - L.x, ddy = (y - L.y);
+          const inf = Math.max(0, 1 - Math.abs(ddx) / 110) * Math.max(0, 1 - Math.abs(ddy) / 140);
+          px += Math.sign(ddx || 1) * inf * 34 * Math.sin(clamp(inf, 0, 1) * Math.PI * .5);
+        }
+        first ? (c.moveTo(px, y), first = false) : c.lineTo(px, y);
+      }
+      c.strokeStyle = grad(c, 0, mem, 0, gy, [[0, `rgba(${MINT},.5)`], [.25, `rgba(${MINT},.22)`], [1, `rgba(${MINT},.02)`]]);
+      c.lineWidth = 2.2;
+      c.stroke();
+      // 逆流的水珠
+      st.bead += st.bsp * dt;
+      if (st.bead >= 1) { st.bead = -R(0, 1.5); if (!st.done) { s.ripples.push({ x: st.x0, r: 2, a: .5 }); } }
+      if (st.bead > 0) {
+        const by = lerp(gy, mem, st.bead);
+        const bx = st.x0 + Math.sin(by * .014 + t * 1.6 + st.seed) * 5;
+        glowDot(c, bx, by, 7, MINT, .8);
+      }
+      // 潮池
+      c.fillStyle = `rgba(${GOLD},${.10 + .06 * Math.sin(t + st.seed)})`;
+      c.beginPath(); c.ellipse(st.x0, gy + 6, 16, 4, 0, 0, TAU); c.fill();
+    }
+    // 到达海面的涟漪
+    s.ripples = s.ripples.filter(r => r.a > 0);
+    for (const r of s.ripples) {
+      r.r += 46 * dt; r.a -= .6 * dt;
+      c.strokeStyle = `rgba(${MINT},${Math.max(0, r.a)})`; c.lineWidth = 1;
+      c.beginPath(); c.ellipse(r.x, mem, r.r, r.r * .16, 0, 0, TAU); c.stroke();
+    }
+    c.restore();
+
+    // 门柱（珊瑚柱）
+    c.fillStyle = 'rgba(3,20,24,.96)';
+    for (const px of [34, w - 34]) {
+      c.beginPath(); c.roundRect(px - 16, mem - 24, 32, gy - mem + 34, 15); c.fill();
+      c.fillStyle = `rgba(${MINT},.65)`;
+      for (let k = 0; k < 5; k++) { c.beginPath(); c.arc(px + R(-7, 7), mem + 30 + k * (gy - mem - 40) / 5, 1.4, 0, TAU); c.fill(); }
+      c.fillStyle = 'rgba(3,20,24,.96)';
+    }
+  }
+});
+
+/* ================= 02 鲸影广场 ================= */
+makeScene('cv-whale', {
+  init(s) {
+    s.whale = { x: s.w * .5, y: s.h * .36, dir: 1, glow: 0, idlex: R(0, 9) };
+    s.ripples = []; s.sparks = []; s.fish = [];
+    for (let i = 0; i < 7; i++) s.fish.push({ ox: R(-160, -60), oy: R(-50, 50), ph: R(0, 9), sz: R(6, 10) });
+  },
+  tap(s) {
+    whaleCall();
+    s.whale.glow = 1;
+    s.ripples.push({ x: s.local.x, y: s.local.y, r: 6, a: .6 });
+  },
+  draw(s, dt) {
+    const c = s.ctx, w = s.w, h = s.h, t = s.t;
+    c.fillStyle = grad(c, 0, 0, 0, h, [[0, '#0d5a50'], [.14, '#0a3c3c'], [.3, '#08302f'], [1, '#041c1d']]);
+    c.fillRect(0, 0, w, h);
+    // 头顶海光
+    c.save(); c.globalCompositeOperation = 'lighter';
+    c.fillStyle = grad(c, 0, 0, 0, h * .2, [[0, `rgba(${MINT},.22)`], [1, 'rgba(141,252,230,0)']]);
+    c.fillRect(0, 0, w, h * .2);
+    c.restore();
+    // 沙地光网
+    causticField(c, w, h * .7, t, .05, MINT, h * .3);
+
+    const wh = s.whale, L = s.local;
+    if (L.in) {
+      wh.tx = clamp(L.x, 40, w - 40);
+      wh.ty = clamp(L.y, h * .16, h * .6);
+    } else {
+      wh.tx = w * .5 + Math.sin(t * .13 + wh.idlex) * w * .28;
+      wh.ty = h * .36 + Math.sin(t * .21) * h * .07;
+    }
+    wh.x += ((wh.tx || w * .5) - wh.x) * clamp(dt * .6, 0, 1);
+    wh.y += ((wh.ty || h * .36) - wh.y) * clamp(dt * .8, 0, 1);
+    const tdir = (wh.tx || 0) > wh.x ? 1 : -1;
+    if (Math.abs((wh.tx || 0) - wh.x) > 8) wh.dir += (tdir - wh.dir) * clamp(dt * 1.8, 0, 1);
+    wh.glow = Math.max(0, wh.glow - dt * .45);
+
+    // 鲸游过时投下的光柱
+    if (wh.glow > .02) {
+      c.save(); c.globalCompositeOperation = 'lighter';
+      c.fillStyle = grad(c, 0, wh.y, 0, h, [[0, `rgba(${MINT},${wh.glow * .18})`], [1, 'rgba(141,252,230,0)']]);
+      c.fillRect(wh.x - w * .16, wh.y, w * .32, h - wh.y);
+      c.restore();
+    }
+
+    // 护航小鱼
+    for (const f of s.fish) {
+      const fx = wh.x + f.ox * (wh.dir >= 0 ? 1 : -1) + Math.sin(t * 2 + f.ph) * 6;
+      const fy = wh.y + f.oy * .4 + Math.cos(t * 2.4 + f.ph) * 5;
+      drawFish(c, fx, fy, f.sz, wh.dir >= 0 ? 1 : -1, '#04333a', .8);
+    }
+    drawGlowWhale(c, wh.x, wh.y, clamp(w * .5, 240, 420), wh.dir >= 0 ? 1 : -1, Math.sin(t * 1.9) * .5, .6, wh.glow);
+
+    // 鲸落光斑（滴落在沙地上的光）
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 5; i++) {
+      const px = wh.x + Math.sin(t * .8 + i * 2.4) * w * .18;
+      const pu = .5 + .5 * Math.sin(t * 1.2 + i * 1.8);
+      glowDot(c, px, h * .82 + Math.sin(t * .5 + i) * h * .05, 26, GOLD, .05 + pu * .05);
+    }
+    // 点击涟漪
+    s.ripples = s.ripples.filter(r => r.a > 0);
+    for (const r of s.ripples) {
+      r.r += 90 * dt; r.a -= .5 * dt;
+      c.strokeStyle = `rgba(${MINT},${Math.max(0, r.a)})`; c.lineWidth = 1.4;
+      c.beginPath(); c.ellipse(r.x, r.y, r.r, r.r * .3, 0, 0, TAU); c.stroke();
+    }
+    // 孩子奔跑的足迹光
+    if (L.in && L.y > h * .6 && (Math.abs(L.x - L.px) > 3)) {
+      s.sparks.push({ x: L.x, y: L.y, a: .5, r: R(2, 5) });
+    }
+    s.sparks = s.sparks.filter(k => k.a > 0);
+    for (const k of s.sparks) {
+      k.a -= dt * .8;
+      glowDot(c, k.x, k.y, k.r * 5, MINT, Math.max(0, k.a) * .5);
+    }
+    c.restore();
+
+    // 远处的沙脊
+    c.fillStyle = 'rgba(3,15,18,.8)';
+    c.beginPath(); c.moveTo(0, h);
+    for (let x = 0; x <= w; x += 40) c.lineTo(x, h - 16 - Math.sin(x * .01 + 2) * 10);
+    c.lineTo(w, h); c.closePath(); c.fill();
+  }
+});
+
+/* ================= 03 珊瑚琴塔（SVG） ================= */
+function buildOrgan() {
+  const svg = document.getElementById('organ');
+  if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (n, at = {}) => {
+    const e = document.createElementNS(NS, n);
+    for (const k in at) e.setAttribute(k, at[k]);
+    return e;
+  };
+  const notes = [
+    { ch: '宫', f: 261.63, c1: '#ff8f6b', c2: '#b3452f' },
+    { ch: '商', f: 293.66, c1: '#ffb38a', c2: '#c26a3e' },
+    { ch: '角', f: 329.63, c1: '#ffd98e', c2: '#c2902f' },
+    { ch: '徵', f: 392.00, c1: '#ffe9c4', c2: '#d0a35c' },
+    { ch: '羽', f: 440.00, c1: '#9ef7dd', c2: '#2f9c85' },
+    { ch: '宫', f: 523.25, c1: '#ff9f8e', c2: '#c2503a', up: 1 },
+    { ch: '商', f: 587.33, c1: '#ffc9a3', c2: '#cc7a48', up: 1 },
+    { ch: '角', f: 659.25, c1: '#c4a1ff', c2: '#7a4fc0', up: 1 }
+  ];
+  const heights = [470, 430, 392, 352, 314, 276, 242, 210];
+  const B = 690;
+  // 礁石基座
+  const reef = el('path', {
+    d: 'M0 720 L0 700 Q80 656 170 692 Q260 712 340 684 Q460 650 560 690 Q680 716 780 676 Q900 646 1000 688 Q1100 712 1200 686 L1200 720 Z',
+    fill: '#04252a'
+  });
+  svg.appendChild(reef);
+  const defs = el('defs'); svg.appendChild(defs);
+  notes.forEach((n, i) => {
+    const x = 110 + i * 140, hgt = heights[i];
+    const w0 = 34, w1 = 22;
+    const lg = el('linearGradient', { id: 'pg' + i, x1: 0, y1: 1, x2: 0, y2: 0 });
+    lg.appendChild(el('stop', { offset: 0, 'stop-color': n.c2 }));
+    lg.appendChild(el('stop', { offset: 1, 'stop-color': n.c1 }));
+    defs.appendChild(lg);
+    const g = el('g', { class: 'pipe', 'data-hov': '' });
+    const dPath = `M ${x - w0} ${B}
+      C ${x - w0 - 3} ${B - hgt * .30} ${x - w1 - 4} ${B - hgt * .62} ${x - w1 - 2} ${B - hgt * .88}
+      C ${x - w1 - 1} ${B - hgt + 6} ${x - w1 + 2} ${B - hgt - 2} ${x - w1 + 6} ${B - hgt - 6}
+      Q ${x} ${B - hgt - 18} ${x + w1 - 6} ${B - hgt - 6}
+      C ${x + w1 - 2} ${B - hgt - 2} ${x + w1 + 1} ${B - hgt + 6} ${x + w1 + 2} ${B - hgt * .88}
+      C ${x + w1 + 4} ${B - hgt * .62} ${x + w0 + 3} ${B - hgt * .30} ${x + w0} ${B} Z`;
+    g.appendChild(el('path', { d: dPath, fill: `url(#pg${i})`, stroke: 'rgba(255,255,255,.14)', 'stroke-width': 1 }));
+    // 琴管的亮边
+    g.appendChild(el('path', {
+      d: `M ${x - w1 + 3} ${B - hgt * .82} C ${x - w1 - 1} ${B - hgt * .5} ${x - w0 + 3} ${B - hgt * .22} ${x - w0 + 4} ${B - 4}`,
+      fill: 'none', stroke: 'rgba(255,255,255,.3)', 'stroke-width': 3, 'stroke-linecap': 'round'
+    }));
+    // 管口
+    g.appendChild(el('ellipse', { cx: x, cy: B - hgt + 12, rx: w1 - 4, ry: 7, fill: 'rgba(2,16,20,.85)' }));
+    g.appendChild(el('ellipse', { cx: x, cy: B - hgt + 12, rx: w1 - 8, ry: 4, fill: n.c1, opacity: .75 }));
+    // 附生的小疤
+    for (let k = 0; k < 2; k++) {
+      g.appendChild(el('circle', {
+        cx: x + (k ? 1 : -1) * (w0 - 4), cy: B - hgt * R(.15, .55), r: R(3.5, 6.5),
+        fill: 'rgba(0,0,0,.28)'
+      }));
+    }
+    // 音名
+    g.appendChild(el('text', {
+      x, y: B - 26, 'text-anchor': 'middle',
+      style: `font-family:'Noto Serif SC',serif; font-size:25px; font-weight:600; fill:rgba(255,255,255,.92)`
+    })).textContent = n.ch + (n.up ? '↑' : '');
+    g.appendChild(el('text', {
+      x, y: B - 54, 'text-anchor': 'middle',
+      style: `font-family:'Fraunces',Georgia,serif; font-style:italic; font-size:12px; fill:rgba(0,0,0,.5)`
+    })).textContent = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5'][i];
+    g.addEventListener('pointerdown', ev => {
+      ensureAudio();
+      playNote(n.f, { dur: 2.2, vol: .42, type: 'sine' });
+      g.classList.remove('hit');
+      void g.getBoundingClientRect();
+      requestAnimationFrame(() => g.classList.add('hit'));
+      setTimeout(() => g.classList.remove('hit'), 600);
+      const sr = document.querySelector('.organ-scene').getBoundingClientRect();
+      coralBurst(ev.clientX - sr.left, ev.clientY - sr.top);
+    });
+    svg.appendChild(g);
+  });
+  // 礁石上的微光
+  for (let k = 0; k < 22; k++) {
+    svg.appendChild(el('circle', {
+      cx: R(0, 1200), cy: R(668, 712), r: R(1, 2.2), fill: 'rgba(141,252,230,.45)'
+    }));
+  }
+}
+buildOrgan();
+
+const coralScene = makeScene('cv-coral', {
+  init(s) { s.bub = []; s.spawnT = 1; },
+  draw(s, dt) {
+    const c = s.ctx, w = s.w, h = s.h, t = s.t;
+    c.clearRect(0, 0, w, h);
+    // 微弱的顶光
+    c.save(); c.globalCompositeOperation = 'lighter';
+    c.fillStyle = grad(c, 0, 0, 0, h * .5, [[0, `rgba(${MINT},.05)`], [1, 'rgba(141,252,230,0)']]);
+    c.fillRect(0, 0, w, h * .5);
+    // 闲时气泡
+    s.spawnT -= dt;
+    if (s.spawnT <= 0 && !RM) {
+      s.spawnT = R(1.2, 3.2);
+      s.bub.push({ x: R(w * .1, w * .9), y: h * .92, vy: R(16, 34), r: R(1.5, 3.5), wob: R(0, 9), life: 1 });
+    }
+    s.bub = s.bub.filter(b => b.life > 0);
+    for (const b of s.bub) {
+      b.y -= b.vy * dt; b.life -= dt * .12; b.x += Math.sin(t * 2 + b.wob) * 8 * dt;
+      c.strokeStyle = `rgba(${MINT},${.6 * b.life})`; c.lineWidth = 1;
+      c.beginPath(); c.arc(b.x, b.y, b.r, 0, TAU); c.stroke();
+    }
+    c.restore();
+  }
+});
+function coralBurst(x, y) {
+  if (!coralScene) return;
+  coralScene.bub = coralScene.bub || [];
+  for (let i = 0; i < 12; i++) {
+    coralScene.bub.push({
+      x, y, vy: R(30, 80), r: R(1.5, 4), wob: R(0, 9), life: 1
+    });
+  }
+}
+
+/* ================= 04 水母灯塔 ================= */
+makeScene('cv-jelly', {
+  init(s) {
+    const cols = [['196,161,255'], ['255,159,196'], ['141,252,230'], ['255,217,142']];
+    s.jellies = [];
+    for (let i = 0; i < 4; i++) {
+      s.jellies.push({
+        x: R(.12, .88) * s.w, y: s.h * (.3 + i * .12), r: [34, 46, 40, 28][i],
+        col: cols[i][0], ph: R(0, 9), sp: R(5, 13) * (R() > .5 ? 1 : -1), bell: 0
+      });
+    }
+    s.ripples = []; s.dots = [];
+    for (let i = 0; i < 26; i++) s.dots.push({ x: R(0, s.w), y: R(0, s.h), ph: R(0, 9), sz: R(.6, 1.6) });
+  },
+  tap(s) {
+    const L = s.local;
+    let hit = -1;
+    s.jellies.forEach((j, i) => { if (Math.hypot(j.x - L.x, (j.y - L.y) * 1.6) < j.r * 2) hit = i; });
+    if (hit < 0) hit = 0;
+    const j = s.jellies[hit];
+    j.bell = 1.6;
+    bellTone([440, 523.25, 659.25, 783.99][hit], .4);
+    s.ripples.push({ x: j.x, y: j.y, r: j.r * .8, a: .7 });
+  },
+  draw(s, dt) {
+    const c = s.ctx, w = s.w, h = s.h, t = s.t;
+    c.fillStyle = grad(c, 0, 0, 0, h, [[0, '#0e4a4c'], [.2, '#0a3438'], [.6, '#062327'], [1, '#03141a']]);
+    c.fillRect(0, 0, w, h);
+    c.save(); c.globalCompositeOperation = 'lighter';
+    // 浮游微光
+    for (const d of s.dots) {
+      const a = .12 + .12 * Math.sin(t * 1.4 + d.ph);
+      c.fillStyle = `rgba(${MINT},${a})`;
+      c.beginPath(); c.arc(d.x, d.y + Math.sin(t * .3 + d.ph) * 8, d.sz, 0, TAU); c.fill();
+    }
+    const L = s.local;
+    for (const j of s.jellies) {
+      j.x += j.sp * dt;
+      if (j.x < -80) j.x = w + 80; if (j.x > w + 80) j.x = -80;
+      const hovered = L.in && Math.hypot(j.x - L.x, (j.y - L.y) * 1.6) < j.r * 2;
+      j.bell = Math.max(j.bell - dt * 1.2, hovered ? .7 : 0);
+      const y = j.y + Math.sin(t * .6 + j.ph) * 10;
+      const r = j.r * (1 + j.bell * .06);
+      // 触手
+      c.lineWidth = 1.5;
+      for (let k = 0; k < 7; k++) {
+        const bx = j.x + (k / 6 - .5) * r * 1.5;
+        const len = r * (2.3 - j.bell * .5);
+        c.beginPath(); c.moveTo(bx, y + r * .5);
+        for (let st = 1; st <= 10; st++) {
+          const py = y + r * .5 + len * st / 10;
+          const px = bx + Math.sin(t * 2 + j.ph + k + st * .5) * (3 + st * 1.6);
+          c.lineTo(px, py);
+        }
+        c.strokeStyle = `rgba(${j.col},${.28 + j.bell * .35})`;
+        c.stroke();
+      }
+      // 伞盖
+      const g = c.createRadialGradient(j.x, y - r * .2, r * .1, j.x, y, r * 1.4);
+      g.addColorStop(0, `rgba(${j.col},${.4 + j.bell * .4})`);
+      g.addColorStop(.7, `rgba(${j.col},${.14 + j.bell * .2})`);
+      g.addColorStop(1, `rgba(${j.col},0)`);
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(j.x - r, y + r * .35);
+      c.bezierCurveTo(j.x - r * 1.15, y - r * .8, j.x + r * 1.15, y - r * .8, j.x + r, y + r * .35);
+      // 伞沿的小波浪
+      for (let k = 3; k >= 0; k--) {
+        const x1 = j.x - r + (k + 1) / 4 * 2 * r, x0 = j.x - r + k / 4 * 2 * r;
+        c.quadraticCurveTo((x0 + x1) / 2, y + r * .55, x1, y + r * .35);
+      }
+      c.closePath(); c.fill();
+      c.strokeStyle = `rgba(${j.col},${.55 + j.bell * .45})`; c.lineWidth = 1.6; c.stroke();
+      // 伞沿的灯珠
+      for (let k = 0; k < 8; k++) {
+        const ang = Math.PI * (k / 7);
+        const px = j.x - Math.cos(ang) * r, py = y + r * .3 + Math.sin(ang) * r * .2;
+        const a = .3 + .3 * Math.sin(t * 2.4 + k + j.ph) + j.bell * .4;
+        glowDot(c, px, py, 6, j.col, Math.min(1, a));
+      }
+      // 心脏
+      glowDot(c, j.x, y - r * .05, r * .6, j.col, .3 + j.bell * .5);
+    }
+    // 点击涟漪
+    s.ripples = s.ripples.filter(r => r.a > 0);
+    for (const r of s.ripples) {
+      r.r += 80 * dt; r.a -= .55 * dt;
+      c.strokeStyle = `rgba(${MINT},${Math.max(0, r.a)})`; c.lineWidth = 1.4;
+      c.beginPath(); c.arc(r.x, r.y, r.r, 0, TAU); c.stroke();
+    }
+    c.restore();
+    // 底部礁石
+    c.fillStyle = 'rgba(3,16,20,.9)';
+    c.beginPath(); c.moveTo(0, h);
+    for (let x = 0; x <= w; x += 60) c.lineTo(x, h - 10 - Math.sin(x * .008) * 14);
+    c.lineTo(w, h); c.closePath(); c.fill();
+  }
+});
+
+/* ================= 05 玻璃鳗滑道 ================= */
+makeScene('cv-eel', {
+  init(s) {
+    const bez = (p0, p1, p2, p3, n) => {
+      const pts = [];
+      for (let i = 0; i <= n; i++) {
+        const u = i / n, v = 1 - u;
+        pts.push([
+          v * v * v * p0[0] + 3 * v * v * u * p1[0] + 3 * v * u * u * p2[0] + u * u * u * p3[0],
+          v * v * v * p0[1] + 3 * v * v * u * p1[1] + 3 * v * u * u * p2[1] + u * u * u * p3[1]
+        ]);
+      }
+      return pts;
+    };
+    s.tubeA = bez([s.w * .08, -30], [s.w * .92, s.h * .25], [s.w * .05, s.h * .6], [s.w * .8, s.h + 30], 130);
+    s.tubeB = bez([s.w * .94, -30], [s.w * .08, s.h * .2], [s.w * .9, s.h * .55], [s.w * .28, s.h + 30], 130);
+    s.orbs = [];
+    for (let i = 0; i < 7; i++) s.orbs.push({ tube: i % 2, s: R(0, 1), sp: R(.05, .1), r: R(4.5, 8) });
+    s.splashes = [];
+    s.kelp = [];
+    for (let L = 0; L < 2; L++) {
+      const layer = [];
+      const n = L === 0 ? 16 : 10;
+      for (let i = 0; i < n; i++) layer.push({
+        x: R(0, s.w), len: R(s.h * .3, s.h * .72), w: R(4, 9),
+        ph: R(0, 9), lean: R(-40, 40), L
+      });
+      s.kelp.push(layer);
+    }
+  },
+  draw(s, dt) {
+    const c = s.ctx, w = s.w, h = s.h, t = s.t;
+    c.fillStyle = grad(c, 0, 0, 0, h, [[0, '#0b4644'], [.3, '#073231'], [1, '#03161a']]);
+    c.fillRect(0, 0, w, h);
+    // 顶部光束
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      const bx = w * (.2 + i * .3) + Math.sin(t * .1 + i) * 30;
+      c.fillStyle = grad(c, bx, 0, bx + 60, h, [[0, `rgba(${MINT},.06)`], [1, 'rgba(141,252,230,0)']]);
+      c.beginPath(); c.moveTo(bx - 20, 0); c.lineTo(bx + 20, 0); c.lineTo(bx + 90, h); c.lineTo(bx - 20, h); c.closePath(); c.fill();
+    }
+    c.restore();
+
+    // 海藻林（远层）
+    for (const layer of s.kelp) for (const b of layer) {
+      const sway = Math.sin(t * .8 + b.ph) * (16 + b.L * 12);
+      kelpBlade(c, b.x, h, b.len, b.w, sway, b.lean);
+      c.fillStyle = b.L === 0 ? 'rgba(4,28,29,.85)' : 'rgba(9,52,49,.9)';
+      c.fill();
+      if (b.L === 1) {
+        c.strokeStyle = 'rgba(141,252,230,.14)'; c.lineWidth = 1; c.stroke();
+      }
+    }
+
+    // 玻璃鳗
+    for (const tube of [s.tubeA, s.tubeB]) {
+      c.save(); c.globalCompositeOperation = 'lighter';
+      for (const [lw, col] of [[34, 'rgba(190,255,240,.06)'], [15, 'rgba(190,255,240,.12)'], [5, 'rgba(235,255,250,.25)']]) {
+        c.beginPath();
+        tube.forEach((p, i) => i === 0 ? c.moveTo(p[0], p[1]) : c.lineTo(p[0], p[1]));
+        c.lineWidth = lw; c.strokeStyle = col; c.lineCap = 'round'; c.stroke();
+      }
+      c.restore();
+    }
+    // 滑动的孩子
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (const o of s.orbs) {
+      o.s += o.sp * dt;
+      const tube = o.tube ? s.tubeB : s.tubeA;
+      if (o.s >= 1) {
+        const p = tube[tube.length - 1];
+        s.splashes.push({ x: p[0], y: Math.min(p[1], s.h - 10), r: 4, a: .8 });
+        o.s = 0; o.sp = R(.05, .1); o.r = R(4.5, 8);
+      }
+      const idx = clamp(Math.floor(o.s * (tube.length - 1)), 0, tube.length - 1);
+      const p = tube[idx];
+      const wob = Math.sin(t * 6 + o.r * 9) * 3;
+      // 光尾
+      for (let k = 1; k <= 5; k++) {
+        const j2 = clamp(idx - k * 3, 0, tube.length - 1);
+        const q = tube[j2];
+        glowDot(c, q[0], q[1], o.r * 2.2, MINT, .16 * (1 - k / 6));
+      }
+      glowDot(c, p[0] + wob * .4, p[1] + wob, o.r * 5, MINT, .4);
+      c.fillStyle = 'rgba(240,255,250,.9)';
+      c.beginPath(); c.arc(p[0], p[1] + wob, o.r, 0, TAU); c.fill();
+    }
+    s.splashes = s.splashes.filter(sp => sp.a > 0);
+    for (const sp of s.splashes) {
+      sp.r += 60 * dt; sp.a -= 1.4 * dt;
+      c.strokeStyle = `rgba(${GOLD},${Math.max(0, sp.a)})`; c.lineWidth = 1.4;
+      c.beginPath(); c.arc(sp.x, sp.y, sp.r, 0, TAU); c.stroke();
+    }
+    c.restore();
+
+    // 底部沙坑的微光
+    c.save(); c.globalCompositeOperation = 'lighter';
+    c.fillStyle = grad(c, 0, h - 60, 0, h, [[0, 'rgba(255,217,142,0)'], [1, `rgba(${GOLD},.14)`]]);
+    c.fillRect(0, h - 60, w, 60);
+    c.restore();
+  }
+});
+
+/* ================= 06 重力泉 ================= */
+makeScene('cv-gravity', {
+  init(s) {
+    s.orbs = []; s.rings = []; s.dust = [];
+    for (let i = 0; i < 34; i++) s.dust.push({ x: R(0, s.w), y: R(0, s.h), v: R(3, 10), a: R(.06, .2), sz: R(.6, 1.6) });
+    s.holding = false; s.charge = 0;
+  },
+  tap(s) { s.holding = true; s.charge = 0; },
+  up(s) {
+    if (!s.holding) return;
+    s.holding = false;
+    const ch = Math.min(s.charge, 2.4);
+    const x = clamp(s.local.x, 30, s.w - 30), y = clamp(s.local.y, 30, s.h - 40);
+    s.orbs.push({
+      x, y, r: 13 + ch * 22, vy: -(70 + ch * 110), vx: R(-6, 6),
+      wob: R(0, 9), gy: y, rise: true, sq: 1
+    });
+    playNote(196 + R(-6, 6), { dur: 1.2, vol: .18, type: 'triangle' });
+    s.rings.push({ x, y, r: 10, a: .6 });
+    if (s.orbs.length > 26) s.orbs.shift();
+  },
+  draw(s, dt) {
+    const c = s.ctx, w = s.w, h = s.h, t = s.t;
+    c.fillStyle = grad(c, 0, 0, 0, h, [[0, '#0b4644'], [.35, '#062a2b'], [1, '#03161a']]);
+    c.fillRect(0, 0, w, h);
+    // 泉池
+    const px = w * .5, py = h * .88;
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 4; i++) {
+      const pu = 1 + .1 * Math.sin(t * 2 + i);
+      c.strokeStyle = `rgba(${GOLD},${.22 - i * .05})`;
+      c.lineWidth = 1.6;
+      c.beginPath(); c.ellipse(px, py, (w * .3 - i * w * .06) * pu, (h * .05 - i * h * .01) * pu, 0, 0, TAU); c.stroke();
+    }
+    c.fillStyle = grad(c, px - w * .3, py - h * .06, px + w * .3, py + h * .06, [[0, 'rgba(255,217,142,0)'], [.5, `rgba(${GOLD},.12)`], [1, 'rgba(255,217,142,0)']]);
+    c.beginPath(); c.ellipse(px, py, w * .3, h * .05, 0, 0, TAU); c.fill();
+    for (const d of s.dust) {
+      d.y -= d.v * dt; if (d.y < 4) { d.y = h; d.x = R(0, w); }
+      c.fillStyle = `rgba(${MINT},${d.a})`;
+      c.beginPath(); c.arc(d.x, d.y, d.sz, 0, TAU); c.fill();
+    }
+    // 蓄力
+    if (s.holding) {
+      s.charge += dt;
+      const ch = Math.min(s.charge, 2.4);
+      const L = s.local;
+      const pulse = .5 + .5 * Math.sin(t * 10);
+      glowDot(c, L.x, L.y, 26 + ch * 30, GOLD, .25 + pulse * .3);
+      c.strokeStyle = `rgba(${GOLD},.7)`; c.lineWidth = 1.4;
+      c.beginPath(); c.arc(L.x, L.y, 14 + ch * 20, 0, TAU); c.stroke();
+      c.fillStyle = `rgba(255,240,210,.95)`;
+      c.beginPath(); c.arc(L.x, L.y, 3 + ch * 3, 0, TAU); c.fill();
+    }
+    // 飞行的孩子
+    s.orbs = s.orbs.filter(o => !o.dead);
+    for (const o of s.orbs) {
+      if (o.rise) {
+        o.y += o.vy * dt;
+        o.vy += 26 * dt;
+        o.sq = clamp(1 + o.vy / 900, .8, 1.15);
+        if (o.vy >= -4) { o.rise = false; o.hov = R(0, 9); }
+      } else {
+        o.vy += 42 * dt;
+        o.y += o.vy * dt;
+        o.sq = clamp(1 - o.vy / 900, .85, 1);
+        if (o.y >= o.gy) {
+          o.y = o.gy;
+          s.rings.push({ x: o.x, y: o.y, r: 6, a: .5 });
+          o.dead = true;
+        }
+      }
+      o.x += o.vx * dt + Math.sin(t * 2 + o.wob) * 10 * dt;
+      const halo = o.r * (4 + (o.rise ? .6 : 0));
+      glowDot(c, o.x, o.y, halo, MINT, .3);
+      glowDot(c, o.x, o.y, halo * .5, GOLD, .18);
+      c.fillStyle = `rgba(244,255,250,.95)`;
+      c.beginPath(); c.ellipse(o.x, o.y, o.r * o.sq, o.r / o.sq, 0, 0, TAU); c.fill();
+      // 悬停时眨眼
+      if (!o.rise) {
+        c.fillStyle = 'rgba(4,32,36,.8)';
+        const blink = Math.sin(t * 1.4 + o.wob) > .92 ? 0.2 : 1;
+        c.beginPath(); c.ellipse(o.x - o.r * .3, o.y - o.r * .15, o.r * .14, o.r * .2 * blink, 0, 0, TAU); c.fill();
+        c.beginPath(); c.ellipse(o.x + o.r * .3, o.y - o.r * .15, o.r * .14, o.r * .2 * blink, 0, 0, TAU); c.fill();
+        c.beginPath(); c.arc(o.x, o.y + o.r * .25, o.r * .3, .2, Math.PI - .2); c.strokeStyle = 'rgba(4,32,36,.8)'; c.lineWidth = 1.2; c.stroke();
+      }
+    }
+    s.rings = s.rings.filter(r => r.a > 0);
+    for (const r of s.rings) {
+      r.r += 80 * dt; r.a -= .8 * dt;
+      c.strokeStyle = `rgba(${MINT},${Math.max(0, r.a)})`; c.lineWidth = 1.4;
+      c.beginPath(); c.ellipse(r.x, r.y, r.r, r.r * .5, 0, 0, TAU); c.stroke();
+    }
+    c.restore();
+  }
+});
+
+/* ================= 07 夜光滩 ================= */
+makeScene('cv-shore', {
+  init(s) {
+    s.glow = [];
+    s.idle = 0;
+    s.tide = .14;
+  },
+  draw(s, dt) {
+    const c = s.ctx, w = s.w, h = s.h, t = s.t;
+    c.fillStyle = grad(c, 0, 0, 0, h, [[0, '#0a3f40'], [.16, '#07302f'], [.4, '#052527'], [1, '#02131a']]);
+    c.fillRect(0, 0, w, h);
+    c.save(); c.globalCompositeOperation = 'lighter';
+    // 头顶海光
+    c.fillStyle = grad(c, 0, 0, 0, h * .22, [[0, `rgba(${MINT},.2)`], [1, 'rgba(141,252,230,0)']]);
+    c.fillRect(0, 0, w, h * .22);
+    // 潮线缓慢起伏
+    const tideY = h * (s.tide + Math.sin(t * .2) * .015);
+    c.strokeStyle = `rgba(${MINT},.3)`; c.lineWidth = 1.2;
+    c.beginPath();
+    for (let x = 0; x <= w; x += 14) {
+      const y = tideY + Math.sin(x * .03 + t * 1.2) * 3;
+      x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+    }
+    c.stroke();
+    // 足迹
+    const L = s.local;
+    if (L.in && (Math.abs(L.x - L.px) + Math.abs(L.y - L.py)) > 2 && !RM) {
+      const spd = Math.hypot(L.x - L.px, L.y - L.py);
+      const n = clamp(Math.round(spd / 6), 1, 4);
+      for (let i = 0; i < n; i++) {
+        s.glow.push({
+          x: L.x + R(-10, 10), y: L.y + R(-8, 8), r: R(1.5, 5.5),
+          life: 1, dec: R(.18, .4), blue: R() > .5
+        });
+      }
+    } else {
+      s.idle -= dt;
+      if (s.idle <= 0) {
+        s.idle = R(.2, .7);
+        s.glow.push({ x: R(0, w), y: R(h * .25, h * .95), r: R(1, 3), life: 1, dec: R(.2, .5), blue: R() > .5 });
+      }
+    }
+    s.glow = s.glow.filter(g => g.life > 0);
+    for (const g of s.glow) {
+      g.life -= g.dec * dt;
+      const rgb = g.blue ? '120,190,255' : MINT;
+      glowDot(c, g.x, g.y, g.r * 6, rgb, Math.max(0, g.life) * .5);
+      c.fillStyle = `rgba(235,255,250,${Math.max(0, g.life) * .8})`;
+      c.beginPath(); c.arc(g.x, g.y, g.r * .4, 0, TAU); c.fill();
+    }
+    c.restore();
+    // 沙的细颗粒
+    c.fillStyle = 'rgba(2,14,17,.5)';
+    for (let i = 0; i < 90; i++) {
+      const x = (i * 89.7) % w, y = h * .5 + ((i * 53.3) % (h * .5));
+      c.fillRect(x, y, 1, 1);
+    }
+  }
+});
+
+/* ================= 08 海之尽 ================= */
+makeScene('cv-edge', {
+  init(s) {
+    s.seaY = s.h * .40;
+    s.stars = [];
+    for (let i = 0; i < (RM ? 90 : 200); i++)
+      s.stars.push({ x: R(0, s.w), y: R(s.seaY + 16, s.h * .96), sz: R(.5, 1.9), ph: R(0, 9), sp: R(.5, 2.2) });
+    s.glints = []; s.shoot = null; s.shootT = R(3, 7); s.swingX = s.w * .5; s.sparkle = null;
+  },
+  tap(s) {
+    if (!s.shoot) s.shoot = { x: R(s.w * .1, s.w * .7), y: R(s.h * .5, s.h * .75), vx: R(300, 480), vy: R(-140, -60), life: 1 };
+  },
+  draw(s, dt) {
+    const c = s.ctx, w = s.w, h = s.h, t = s.t;
+    const seaY = s.seaY;
+    c.fillStyle = grad(c, 0, 0, 0, h, [[0, '#062033'], [.35, '#041624'], [1, '#010810']]);
+    c.fillRect(0, 0, w, h);
+    // 星海
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (const st of s.stars) {
+      const a = .3 + .6 * (0.5 + 0.5 * Math.sin(t * st.sp + st.ph));
+      c.fillStyle = `rgba(230,240,255,${a})`;
+      c.beginPath(); c.arc(st.x, st.y, st.sz, 0, TAU); c.fill();
+    }
+    // 流星
+    s.shootT -= dt;
+    if (s.shootT <= 0 && !s.shoot && !RM) {
+      s.shootT = R(5, 11);
+      s.shoot = { x: R(w * .1, w * .7), y: R(h * .5, h * .75), vx: R(300, 480), vy: R(-140, -60), life: 1 };
+    }
+    if (s.shoot) {
+      const sh = s.shoot;
+      sh.x += sh.vx * dt; sh.y += sh.vy * dt; sh.life -= dt * .8;
+      const g = c.createLinearGradient(sh.x - sh.vx * .12, sh.y - sh.vy * .12, sh.x, sh.y);
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(1, `rgba(255,255,255,${sh.life})`);
+      c.strokeStyle = g; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(sh.x - sh.vx * .12, sh.y - sh.vy * .12); c.lineTo(sh.x, sh.y); c.stroke();
+      if (sh.life <= 0) s.shoot = null;
+    }
+    c.restore();
+
+    // 倒悬的海（横截面）
+    const seaH = seaY - h * .13;
+    c.save();
+    c.fillStyle = grad(c, 0, h * .13, 0, seaY, [[0, '#0a4a50'], [.5, '#0f6a60'], [1, '#1c8f80']]);
+    c.beginPath();
+    c.moveTo(0, h * .13);
+    for (let x = 0; x <= w; x += 30) c.lineTo(x, h * .13 + Math.sin(x * .012 + t * .3) * 3);
+    c.lineTo(w, seaY); c.lineTo(0, seaY); c.closePath(); c.fill();
+    // 海中的微光
+    c.clip();
+    c.globalCompositeOperation = 'lighter';
+    causticField(c, w, seaH, t, .07, MINT, h * .13);
+    c.restore();
+    // 金边海沿
+    c.save(); c.globalCompositeOperation = 'lighter';
+    c.strokeStyle = `rgba(${GOLD},.9)`; c.lineWidth = 1.8;
+    c.beginPath();
+    for (let x = 0; x <= w; x += 12) {
+      const y = seaY + Math.sin(x * .02 + t * .8) * 2;
+      x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+    }
+    c.stroke();
+    glowDot(c, w * .5, seaY, w * .3, GOLD, .10);
+    // 海沿滴落的星
+    if (!RM && R() < .02) s.glints.push({ x: R(0, w), y: seaY, vy: R(6, 16), life: 1 });
+    s.glints = s.glints.filter(g => g.life > 0);
+    for (const g of s.glints) {
+      g.y += g.vy * dt; g.life -= dt * .25;
+      const a = Math.max(0, g.life);
+      c.fillStyle = `rgba(255,255,255,${a})`;
+      c.beginPath(); c.arc(g.x, g.y, 1.2, 0, TAU); c.fill();
+      c.strokeStyle = `rgba(${MINT},${a * .5})`; c.lineWidth = .8;
+      c.beginPath(); c.moveTo(g.x - 4, g.y); c.lineTo(g.x + 4, g.y); c.moveTo(g.x, g.y - 4); c.lineTo(g.x, g.y + 4); c.stroke();
+    }
+    c.restore();
+
+    // 秋千
+    const ax = s.swingX, len = h * .34;
+    const th = Math.sin(t * .55) * .26;
+    c.save();
+    c.translate(ax, seaY);
+    c.rotate(th);
+    c.strokeStyle = 'rgba(210,230,240,.5)'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(-16, 0); c.lineTo(-16, len); c.moveTo(16, 0); c.lineTo(16, len); c.stroke();
+    // 座板
+    c.fillStyle = 'rgba(255,217,142,.85)';
+    c.beginPath(); c.roundRect(-22, len, 44, 5, 2.5); c.fill();
+    // 孩子的剪影
+    c.fillStyle = 'rgba(3,12,18,.95)';
+    c.beginPath(); c.arc(0, len - 26, 5, 0, TAU); c.fill();
+    c.beginPath(); c.roundRect(-4.5, len - 21, 9, 20, 4); c.fill();
+    c.strokeStyle = 'rgba(3,12,18,.95)'; c.lineWidth = 3; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(0, len - 6); c.lineTo(6, len + 4); c.stroke();
+    // 脚尖碰到星星
+    if (Math.abs(th) > .245) {
+      const fx = 8, fy = len + 5;
+      glowDot(c, fx, fy, 14, MINT, .8);
+      s.sparkle = { x: ax + Math.sin(th) * len + 8, y: seaY + Math.cos(th) * len, r: 4, a: 1 };
+    }
+    c.restore();
+    if (s.sparkle) {
+      const sp = s.sparkle;
+      sp.r += 26 * dt; sp.a -= dt * 1.8;
+      c.save(); c.globalCompositeOperation = 'lighter';
+      c.strokeStyle = `rgba(${MINT},${Math.max(0, sp.a)})`; c.lineWidth = 1.2;
+      c.beginPath(); c.arc(sp.x, sp.y, sp.r, 0, TAU); c.stroke();
+      c.restore();
+      if (sp.a <= 0) s.sparkle = null;
+    }
+
+    // 海沿之下的大地剪影 + 星的倒影
+    c.fillStyle = 'rgba(2,10,14,.9)';
+    c.beginPath(); c.moveTo(0, h);
+    for (let x = 0; x <= w; x += 50) c.lineTo(x, h - 12 - Math.sin(x * .006) * 10);
+    c.lineTo(w, h); c.closePath(); c.fill();
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 24; i++) {
+      const x = (i * 137.5) % w, y = h - R(8, 26);
+      c.fillStyle = `rgba(230,240,255,${.05 + .04 * Math.sin(t + i)})`;
+      c.beginPath(); c.arc(x, y, .8, 0, TAU); c.fill();
+    }
+    c.restore();
+  }
+});
+
+/* ================= 自定义光标 ================= */
+const curCv = document.getElementById('cv-cursor');
+const curOK = matchMedia('(hover:hover) and (pointer:fine)').matches && !RM;
+let curCtx = null, curTrail = [], curRing = { r: 9, a: .9 };
+if (curOK) {
+  document.documentElement.classList.add('cc');
+  const fitCur = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    curCv.width = innerWidth * dpr; curCv.height = innerHeight * dpr;
+    curCtx = curCv.getContext('2d');
+    curCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  fitCur();
+  window.addEventListener('resize', fitCur);
+  document.addEventListener('mouseover', e => {
+    P.hot = !!(e.target.closest && e.target.closest('[data-hov], a, button, .pipe'));
+  });
+}
+function cursorDraw(dt) {
+  if (!curOK || !curCtx) return;
+  const c = curCtx;
+  c.clearRect(0, 0, innerWidth, innerHeight);
+  if (P.moved) {
+    P.moved = false;
+    curTrail.push({ x: P.x, y: P.y, vy: R(-24, -8), r: R(.8, 2.6), life: 1 });
+    if (curTrail.length > 36) curTrail.shift();
+  }
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  curTrail = curTrail.filter(b => b.life > 0);
+  for (const b of curTrail) {
+    b.life -= dt * 1.4; b.y += b.vy * dt;
+    glowDot(c, b.x, b.y, b.r * 5, MINT, Math.max(0, b.life) * .35);
+  }
+  const hot = P.hot;
+  curRing.r += ((hot ? 17 : 9) - curRing.r) * clamp(dt * 10, 0, 1);
+  const rgb = hot ? GOLD : MINT;
+  glowDot(c, P.x, P.y, 22, rgb, .5);
+  c.strokeStyle = `rgba(${rgb},.9)`; c.lineWidth = 1.2;
+  c.beginPath(); c.arc(P.x, P.y, curRing.r, 0, TAU); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.95)';
+  c.beginPath(); c.arc(P.x, P.y, 2.4, 0, TAU); c.fill();
+  c.restore();
+}
+
+/* ================= 主循环 ================= */
+let lastFrame = performance.now();
+function loop(now) {
+  const dt = Math.min((now - lastFrame) / 1000, .05);
+  lastFrame = now;
+  if (!document.hidden) {
+    for (const s of SCENES) {
+      if (s.active && s.ctx) {
+        s.t += dt;
+        try { s.draw(s, dt); } catch (e) { s.active = false; }
+      }
+    }
+    cursorDraw(dt);
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* resize */
+let rzT;
+window.addEventListener('resize', () => {
+  clearTimeout(rzT);
+  rzT = setTimeout(() => { for (const s of SCENES) s.fit(); }, 160);
+});
+
+/* ================= 进场揭示 ================= */
+const rvIO = new IntersectionObserver(es => {
+  for (const e of es) {
+    if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); }
+  }
+}, { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => rvIO.observe(el));
+
+/* ================= 深度计 & 导航 ================= */
+const mVal = document.querySelector('#meter .m-val');
+const mBub = document.querySelector('#meter .m-bub');
+function onScroll() {
+  document.body.classList.toggle('scrolled', scrollY > 40);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const frac = max > 0 ? scrollY / max : 0;
+  if (mBub) mBub.style.top = (frac * 124) + 'px';
+  if (mVal) mVal.textContent = frac > .985 ? '−∞' : '−' + Math.round(frac * 47) + ' M';
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ================= 音效开关 ================= */
+const sndBtn = document.getElementById('snd');
+sndBtn.addEventListener('click', () => {
+  ensureAudio();
+  A.muted = !A.muted;
+  if (A.ctx && A.master) A.master.gain.setTargetAtTime(A.muted ? 0 : .7, A.ctx.currentTime, .05);
+  sndBtn.classList.toggle('off', A.muted);
+  sndBtn.setAttribute('aria-pressed', A.muted ? 'true' : 'false');
+});
+</script>
+</body>
+</html>

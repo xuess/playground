@@ -1,6 +1,0 @@
-{
-  "ok": true,
-  "smokeR37": true,
-  "smokeAge5": true,
-  "note": "回归冒烟仍全绿，过渡加长未导致超时"
-}
