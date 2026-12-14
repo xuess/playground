@@ -184,7 +184,9 @@ export function GardenGame({ onExit, onComplete, muted, onToggleSound }: GamePro
   const [message, setMessage] = useState('先选一个照顾方式，再轻轻点一点花盆吧。')
   const [shelf, setShelf] = useState<GardenFlower[]>(() => loadShelf())
   const [complete, setComplete] = useState(false)
-  const mobile = useMediaQuery('(max-width: 760px)')
+  // The shelf card is narrower than the game's 760px layout breakpoint on
+  // small tablets, so show four mini flowers there too.
+  const compactShelf = useMediaQuery('(max-width: 1100px)')
   const hintTimer = useRef<number | null>(null)
   const completeSent = useRef(false)
   const onCompleteRef = useRef(onComplete)
@@ -383,7 +385,7 @@ export function GardenGame({ onExit, onComplete, muted, onToggleSound }: GamePro
               {shelf.length === 0 ? (
                 <span className="garden-shelf-empty">第一朵花正在等你</span>
               ) : (
-                shelf.slice(mobile ? -4 : -7).map((flower, index) => (
+                shelf.slice(compactShelf ? -4 : -7).map((flower, index) => (
                   <FlowerArt key={flower.id ?? `saved-${index}`} flower={flower} mini />
                 ))
               )}

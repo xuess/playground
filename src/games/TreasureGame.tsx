@@ -233,8 +233,19 @@ function HiddenStar({
             <ringGeometry args={[0.76, 0.81, 36]} />
             <meshBasicMaterial color={star.color} side={THREE.DoubleSide} transparent opacity={0.22} depthWrite={false} blending={THREE.AdditiveBlending} />
           </mesh>
-          <Html center position={[0, 0.85, 0]} zIndexRange={[12, 0]} style={{ pointerEvents: 'none' }}>
-            <span className={`treasure-star-label ${hovered ? 'is-hot' : ''}`}>{star.name}</span>
+          <Html center position={[0, 0.85, 0]} zIndexRange={[12, 0]} style={{ pointerEvents: 'auto' }}>
+            <button
+              type="button"
+              className={`treasure-star-label ${hovered ? 'is-hot' : ''}`}
+              aria-label={`收集${star.name}`}
+              onClick={(event) => {
+                event.stopPropagation()
+                if (performance.now() < suppressUntil.current) return
+                onCollect(star.id)
+              }}
+            >
+              {star.name}
+            </button>
           </Html>
         </group>
       )}

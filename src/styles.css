@@ -7580,6 +7580,7 @@ figure {
 
 .is-welcoming .hub-label-holder {
   opacity: 0 !important;
+  visibility: hidden;
   pointer-events: none !important;
   transition: opacity 0.4s ease;
 }
@@ -10550,4 +10551,19 @@ figure {
 
 .dream-fallback-reload:hover {
   color: rgba(255, 250, 240, 0.9);
+}
+
+button.treasure-star-label {
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+button.treasure-star-label:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: rgba(87, 65, 83, 0.9);
+  border-color: rgba(255, 236, 178, 0.7);
+}
+
+button.treasure-star-label:active {
+  transform: scale(0.96);
 }

@@ -49,53 +49,74 @@ class DreamAudio {
     if (typeof window === 'undefined') return null
     const Ctor = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
     if (!Ctor) return null
-    const ctx = new Ctor()
+    let ctx: AudioContext
+    try {
+      ctx = new Ctor()
+    } catch {
+      // Some embedded browsers expose AudioContext but refuse to start it.
+      return null
+    }
     this.ctx = ctx
 
-    this.master = ctx.createGain()
-    this.master.gain.value = this.muted ? 0 : 0.9
-    this.master.connect(ctx.destination)
+    try {
+      this.master = ctx.createGain()
+      this.master.gain.value = this.muted ? 0 : 0.9
+      this.master.connect(ctx.destination)
 
-    const compressor = ctx.createDynamicsCompressor()
-    compressor.threshold.value = -16
-    compressor.knee.value = 18
-    compressor.ratio.value = 4
-    compressor.attack.value = 0.01
-    compressor.release.value = 0.25
-    compressor.connect(this.master)
+      const compressor = ctx.createDynamicsCompressor()
+      compressor.threshold.value = -16
+      compressor.knee.value = 18
+      compressor.ratio.value = 4
+      compressor.attack.value = 0.01
+      compressor.release.value = 0.25
+      compressor.connect(this.master)
 
-    this.fxBus = ctx.createGain()
-    this.fxBus.gain.value = 0.8
-    this.fxBus.connect(compressor)
+      this.fxBus = ctx.createGain()
+      this.fxBus.gain.value = 0.8
+      this.fxBus.connect(compressor)
 
-    this.musicBus = ctx.createGain()
-    this.musicBus.gain.value = 0.5
-    this.musicBus.connect(compressor)
+      this.musicBus = ctx.createGain()
+      this.musicBus.gain.value = 0.5
+      this.musicBus.connect(compressor)
 
-    // A soft, generated hall for all those tiny bells.
-    const seconds = 2.4
-    const buffer = ctx.createBuffer(2, Math.floor(ctx.sampleRate * seconds), ctx.sampleRate)
-    for (let channel = 0; channel < 2; channel++) {
-      const data = buffer.getChannelData(channel)
-      for (let i = 0; i < data.length; i++) {
-        const decay = Math.pow(1 - i / data.length, 2.8)
-        data[i] = (Math.random() * 2 - 1) * decay * (channel === 0 ? 1 : 0.8)
+      // A soft, generated hall for all those tiny bells.
+      const seconds = 2.4
+      const buffer = ctx.createBuffer(2, Math.floor(ctx.sampleRate * seconds), ctx.sampleRate)
+      for (let channel = 0; channel < 2; channel++) {
+        const data = buffer.getChannelData(channel)
+        for (let i = 0; i < data.length; i++) {
+          const decay = Math.pow(1 - i / data.length, 2.8)
+          data[i] = (Math.random() * 2 - 1) * decay * (channel === 0 ? 1 : 0.8)
+        }
       }
+      const convolver = ctx.createConvolver()
+      convolver.buffer = buffer
+      this.reverb = convolver
+      const wet = ctx.createGain()
+      wet.gain.value = 0.3
+      convolver.connect(wet)
+      wet.connect(compressor)
+      return ctx
+    } catch {
+      // Leave the game completely playable with silent magic.
+      this.ctx = null
+      this.master = null
+      this.fxBus = null
+      this.musicBus = null
+      this.reverb = null
+      try {
+        void ctx.close()
+      } catch {
+        // Nothing else to clean up.
+      }
+      return null
     }
-    const convolver = ctx.createConvolver()
-    convolver.buffer = buffer
-    this.reverb = convolver
-    const wet = ctx.createGain()
-    wet.gain.value = 0.3
-    convolver.connect(wet)
-    wet.connect(compressor)
-    return ctx
   }
 
   setMuted(muted: boolean) {
     this.muted = muted
     writeStorage('dreamland-muted', String(muted))
-    if (this.master && this.ctx) {
+    if (this.master && this.ctx && this.ctx.state !== 'closed') {
       const t = this.ctx.currentTime
       this.master.gain.cancelScheduledValues(t)
       this.master.gain.setTargetAtTime(muted ? 0 : 0.9, t, 0.06)
@@ -110,7 +131,7 @@ class DreamAudio {
   }
 
   private note(midi: number, opts: NoteOptions = {}) {
-    if (!this.ctx || !this.fxBus) return
+    if (!this.ctx || !this.fxBus || this.ctx.state === 'closed') return
     if (this.ctx.state === 'suspended') void this.ctx.resume()
     const {
       duration = 0.45,
@@ -163,7 +184,7 @@ class DreamAudio {
   }
 
   private noiseSweep(from: number, to: number, duration: number, volume = 0.06) {
-    if (!this.ctx || !this.fxBus) return
+    if (!this.ctx || !this.fxBus || this.ctx.state === 'closed') return
     const ctx = this.ctx
     const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * duration), ctx.sampleRate)
     const data = buffer.getChannelData(0)
