@@ -16,6 +16,16 @@ npm run build
 npm run preview
 ```
 
+## 部署到 GitHub Pages
+
+推送 `main` 分支会自动触发 `.github/workflows/deploy.yml`，构建并发布到：
+
+https://xuess.github.io/playground/
+
+首次部署前，需要在仓库 **Settings → Pages → Build and deployment** 中把 **Source** 设为 **GitHub Actions**。
+
+`vite.config.ts` 里生产构建的 `base` 是 `/playground/`，与仓库名一致；如果仓库改名，需要同步修改这里。
+
 ## 五座小岛
 
 | 小岛 | 玩法 |
