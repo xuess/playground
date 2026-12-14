@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { GameFrame } from '../components/Shell'
 import { GAME_BY_ID, GameProps } from '../lib/games'
 import { audio } from '../lib/audio'
+import { readStorage, writeStorage } from '../lib/storage'
 import { useMediaQuery } from '../lib/utils'
 import { StarIcon } from '../components/Icons'
 
@@ -13,6 +14,8 @@ const BUBBLE_COLORS = [
   { base: '#6fdcb1', light: '#ddfff0', deep: '#1d936c' },
   { base: '#ffa16d', light: '#ffebde', deep: '#b95c2f' },
 ]
+
+const GOLD_COLOR = { base: '#ffd35e', light: '#fff8cf', deep: '#a36e05' }
 
 function hexToRgba(hex: string, alpha: number) {
   const value = hex.replace('#', '')
@@ -34,6 +37,8 @@ type Bubble = {
   note: number
   born: number
   blinkOffset: number
+  special: boolean
+  gradient?: CanvasGradient
 }
 
 type Spark = {
@@ -220,18 +225,20 @@ function BubbleCanvas({
       const minR = width < 560 ? 24 : 28
       const maxR = width < 560 ? 48 : 58
       const r = minR + Math.random() * (maxR - minR)
+      const special = Math.random() < 0.11
       return {
         id: idCounter++,
         x: r + 18 + Math.random() * Math.max(1, width - r * 2 - 36),
         y: atBottom ? height + r + 16 + Math.random() * height * 0.08 : Math.random() * height,
-        r,
+        r: special ? r * 1.06 : r,
         speed: (width < 560 ? 16 : 20) + Math.random() * (width < 560 ? 23 : 32),
         phase: Math.random() * Math.PI * 2,
         sway: 8 + Math.random() * 22,
-        color: BUBBLE_COLORS[Math.floor(Math.random() * BUBBLE_COLORS.length)],
+        color: special ? GOLD_COLOR : BUBBLE_COLORS[Math.floor(Math.random() * BUBBLE_COLORS.length)],
         note: Math.floor(Math.random() * 8),
         born: performance.now(),
         blinkOffset: Math.random() * 5,
+        special,
       }
     }
 
@@ -264,11 +271,13 @@ function BubbleCanvas({
       combo = now - lastPopAt < 1400 ? combo + 1 : 1
       lastPopAt = now
       comboCallback.current(combo)
-      audio.bubble(bubble.note, (bubble.x / width) * 1.6 - 0.8)
+      const pan = (bubble.x / width) * 1.6 - 0.8
+      audio.bubble(bubble.note, pan)
+      if (bubble.special) audio.starBubble(pan)
       if (combo > 0 && combo % 4 === 0) audio.sparkleTap(combo % 4)
 
       const color = bubble.color
-      const sparkCount = reduced ? 7 : 16
+      const sparkCount = reduced ? 7 : bubble.special ? 26 : 16
       for (let i = 0; i < sparkCount; i++) {
         const angle = Math.random() * Math.PI * 2
         const speed = 55 + Math.random() * 170
@@ -294,13 +303,13 @@ function BubbleCanvas({
         y: bubble.y - bubble.r * 0.2,
         life: 0,
         ttl: 1.1,
-        text: combo >= 3 ? `×${combo}` : ['叮', '啵', '咻'][Math.floor(Math.random() * 3)],
-        color: color.deep,
+        text: bubble.special ? '+2 星光' : combo >= 3 ? `×${combo}` : ['叮', '啵', '咻'][Math.floor(Math.random() * 3)],
+        color: bubble.special ? '#ffe8a2' : color.deep,
         vel: 34,
       })
 
       if (!endedRef.current) {
-        const next = Math.min(GOAL, countRef.current + 1)
+        const next = Math.min(GOAL, countRef.current + (bubble.special ? 2 : 1))
         countRef.current = next
         countCallback.current(next)
         if (next >= GOAL) {
@@ -334,7 +343,11 @@ function BubbleCanvas({
     const onDown = (event: PointerEvent) => {
       event.preventDefault()
       pointerDown = true
-      canvas.setPointerCapture?.(event.pointerId)
+      try {
+        canvas.setPointerCapture(event.pointerId)
+      } catch {
+        // Keep popping even if pointer capture is unavailable.
+      }
       const { x, y } = toLocal(event)
       popAt(x, y)
     }
@@ -493,16 +506,37 @@ function drawBubble(ctx: CanvasRenderingContext2D, b: Bubble, time: number) {
   ctx.save()
   ctx.translate(b.x, b.y)
   ctx.scale(scale * (1 + wobble), scale * (1 - wobble))
+  if (b.special) {
+    // A little ring of golden stars crowns the rare double-note bubble.
+    ctx.save()
+    ctx.rotate(time * 0.55 + b.phase)
+    ctx.fillStyle = '#fff6c4'
+    ctx.shadowColor = '#ffe28a'
+    ctx.shadowBlur = b.r * 0.4
+    for (let i = 0; i < 6; i++) {
+      const angle = (i / 6) * Math.PI * 2
+      ctx.save()
+      ctx.translate(Math.cos(angle) * b.r * 1.25, Math.sin(angle) * b.r * 1.25)
+      ctx.rotate(angle)
+      drawStar(ctx, b.r * 0.13)
+      ctx.fill()
+      ctx.restore()
+    }
+    ctx.restore()
+  }
   ctx.shadowColor = b.color.base
   ctx.shadowBlur = b.r * 0.9
-  const gradient = ctx.createRadialGradient(-b.r * 0.32, -b.r * 0.38, b.r * 0.08, 0, 0, b.r)
-  gradient.addColorStop(0, 'rgba(255,255,255,.96)')
-  gradient.addColorStop(0.16, b.color.light)
-  gradient.addColorStop(0.52, hexToRgba(b.color.base, 0.2))
-  gradient.addColorStop(0.84, hexToRgba(b.color.base, 0.7))
-  gradient.addColorStop(1, b.color.base)
+  if (!b.gradient) {
+    const gradient = ctx.createRadialGradient(-b.r * 0.32, -b.r * 0.38, b.r * 0.08, 0, 0, b.r)
+    gradient.addColorStop(0, 'rgba(255,255,255,.96)')
+    gradient.addColorStop(0.16, b.color.light)
+    gradient.addColorStop(0.52, hexToRgba(b.color.base, 0.2))
+    gradient.addColorStop(0.84, hexToRgba(b.color.base, 0.7))
+    gradient.addColorStop(1, b.color.base)
+    b.gradient = gradient
+  }
   ctx.globalAlpha = 0.98
-  ctx.fillStyle = gradient
+  ctx.fillStyle = b.gradient
   ctx.beginPath()
   ctx.arc(0, 0, b.r, 0, Math.PI * 2)
   ctx.fill()
@@ -565,11 +599,16 @@ function drawBubble(ctx: CanvasRenderingContext2D, b: Bubble, time: number) {
 export function BubblesGame({ onExit, onComplete, muted, onToggleSound }: GameProps) {
   const [count, setCount] = useState(0)
   const [combo, setCombo] = useState(0)
+  const [bestCombo, setBestCombo] = useState(() => {
+    const stored = Number.parseInt(readStorage('dreamland-bubbles-best') ?? '0', 10)
+    return Number.isFinite(stored) && stored > 0 ? stored : 0
+  })
   const [won, setWon] = useState(false)
   const [paused] = useState(false)
   const [showIntro, setShowIntro] = useState(true)
   const called = useRef(false)
   const onCompleteRef = useRef(onComplete)
+  const comboTimer = useRef<number | null>(null)
   const mobile = useMediaQuery('(max-width: 760px)')
 
   useEffect(() => {
@@ -580,6 +619,29 @@ export function BubblesGame({ onExit, onComplete, muted, onToggleSound }: GamePr
     const timer = window.setTimeout(() => setShowIntro(false), 4200)
     return () => window.clearTimeout(timer)
   }, [])
+
+  useEffect(() => {
+    return () => {
+      if (comboTimer.current) window.clearTimeout(comboTimer.current)
+    }
+  }, [])
+
+  const handleCombo = (value: number) => {
+    setCombo(value)
+    // The combo pill used to stay on screen forever after the last pop.
+    // Let it fade away when the chain really ends.
+    if (comboTimer.current) window.clearTimeout(comboTimer.current)
+    comboTimer.current = window.setTimeout(() => {
+      setCombo(0)
+      comboTimer.current = null
+    }, 1500)
+  }
+
+  useEffect(() => {
+    if (combo < 3 || combo <= bestCombo) return
+    setBestCombo(combo)
+    writeStorage('dreamland-bubbles-best', String(combo))
+  }, [combo, bestCombo])
 
   useEffect(() => {
     if (count < GOAL || called.current) return
@@ -647,7 +709,7 @@ export function BubblesGame({ onExit, onComplete, muted, onToggleSound }: GamePr
           <span className="bubble-wave wave-c" />
         </div>
 
-        <BubbleCanvas onCount={setCount} onCombo={setCombo} paused={paused} />
+        <BubbleCanvas onCount={setCount} onCombo={handleCombo} paused={paused} />
 
         <div className="bubble-hud">
           <div className="bubble-score-card">
@@ -685,6 +747,10 @@ export function BubblesGame({ onExit, onComplete, muted, onToggleSound }: GamePr
                 </span>
               ))}
             </div>
+            <div className="bubble-gold-legend">
+              <span aria-hidden="true">✦</span> 金色星星泡泡一次亮 2 个音符
+              {bestCombo >= 3 && <em>最高连击 ×{bestCombo}</em>}
+            </div>
           </div>
 
           <div className="bubble-side-tip">
@@ -693,11 +759,13 @@ export function BubblesGame({ onExit, onComplete, muted, onToggleSound }: GamePr
             </span>
             <p>每颗泡泡都是一个音符</p>
             <strong>点心 = 唱歌</strong>
+            <span className="bubble-golden-hint">✦ 金色星星泡泡 = 2 个音符</span>
           </div>
 
           {combo >= 3 && (
             <div className="combo-pill" key={combo}>
               <span aria-hidden="true">♬</span> 连击 ×{combo}
+              <i className="combo-timer" aria-hidden="true" />
             </div>
           )}
         </div>

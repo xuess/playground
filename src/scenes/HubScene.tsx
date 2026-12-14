@@ -1,6 +1,6 @@
 import { Html, useCursor } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { GameId, GameMeta, GAMES } from '../lib/games'
 import { useMediaQuery, useReducedMotion } from '../lib/utils'
@@ -72,8 +72,16 @@ function makeGlowTexture(inner = 'rgba(255,247,205,1)', outer = 'rgba(255,220,14
   return texture
 }
 
+// One soft glow texture is enough for every lantern, pod and star. Reusing it
+// avoids dozens of 256px canvas textures each time the hub remounts.
+let sharedGlowTexture: THREE.CanvasTexture | null = null
+function getGlowTexture() {
+  if (!sharedGlowTexture) sharedGlowTexture = makeGlowTexture()
+  return sharedGlowTexture
+}
+
 function Glow({ color = '#fff4cc', scale = 4, position = [0, 0, 0] as [number, number, number] }) {
-  const texture = useMemo(() => makeGlowTexture(), [])
+  const texture = useMemo(() => getGlowTexture(), [])
   return (
     <sprite position={position} scale={[scale, scale, 1]}>
       <spriteMaterial map={texture} color={color} transparent depthWrite={false} blending={THREE.AdditiveBlending} opacity={0.85} />
@@ -457,6 +465,12 @@ function Fountain() {
 function Castle() {
   const roofTexture = useMemo(() => makeStripedTexture('#f07aa9', '#fff2df'), [])
   const roofTexture2 = useMemo(() => makeStripedTexture('#7f66dd', '#fff1dd'), [])
+  useEffect(() => {
+    return () => {
+      roofTexture.dispose()
+      roofTexture2.dispose()
+    }
+  }, [roofTexture, roofTexture2])
   const flagRef = useRef<THREE.Mesh>(null)
   useFrame(({ clock }) => {
     if (flagRef.current) {
@@ -611,9 +625,22 @@ function Rainbow() {
   )
 }
 
-function Moon() {
+function Moon({ onSecret }: { onSecret: () => void }) {
+  const [hovered, setHovered] = useState(false)
+  useCursor(hovered)
   return (
-    <group position={[-6.3, 5.3, -13]}>
+    <group
+      position={[-6.3, 5.3, -13]}
+      onClick={(event) => {
+        event.stopPropagation()
+        onSecret()
+      }}
+      onPointerOver={(event) => {
+        event.stopPropagation()
+        setHovered(true)
+      }}
+      onPointerOut={() => setHovered(false)}
+    >
       <Glow color="#ffe7b0" scale={12} />
       <mesh>
         <sphereGeometry args={[2.55, 40, 32]} />
@@ -657,8 +684,10 @@ function Moon() {
   )
 }
 
-function DreamWhale() {
+function DreamWhale({ onSecret }: { onSecret: () => void }) {
   const ref = useRef<THREE.Group>(null)
+  const [hovered, setHovered] = useState(false)
+  useCursor(hovered)
   useFrame(({ clock }) => {
     if (!ref.current) return
     const t = clock.elapsedTime
@@ -667,7 +696,21 @@ function DreamWhale() {
     ref.current.rotation.z = Math.sin(t * 0.42) * 0.04
   })
   return (
-    <group ref={ref} position={[4.15, 5.15, -8.6]} rotation={[0, -0.55, 0]} scale={0.66}>
+    <group
+      ref={ref}
+      position={[4.15, 5.15, -8.6]}
+      rotation={[0, -0.55, 0]}
+      scale={0.66}
+      onClick={(event) => {
+        event.stopPropagation()
+        onSecret()
+      }}
+      onPointerOver={(event) => {
+        event.stopPropagation()
+        setHovered(true)
+      }}
+      onPointerOut={() => setHovered(false)}
+    >
       <Glow scale={4} color="#c4bbff" />
       <mesh scale={[1.22, 0.76, 0.86]}>
         <sphereGeometry args={[1, 32, 24]} />
@@ -787,6 +830,11 @@ function BubbleShell({ color, hovered }: { color: string; hovered: boolean }) {
       }),
     [color],
   )
+  useEffect(() => {
+    return () => {
+      material.dispose()
+    }
+  }, [material])
   useFrame((_, delta) => {
     const target = hovered ? 1 : 0
     material.uniforms.uHover.value = THREE.MathUtils.damp(material.uniforms.uHover.value, target, 8, delta)
@@ -1141,14 +1189,15 @@ function Pods({ mobile, badges, onSelect }: { mobile: boolean; badges: GameId[];
 
 function CameraRig({ mobile }: { mobile: boolean }) {
   const { camera } = useThree()
+  const reduced = useReducedMotion()
   const look = useRef(new THREE.Vector3(0, 1.35, 0))
   useFrame(({ clock, pointer }, delta) => {
     const t = clock.elapsedTime
-    const baseX = mobile ? 0 : 0
+    const baseX = 0
     const baseY = mobile ? 2.65 : 2.35
     const baseZ = mobile ? 18.5 : 13.4
-    const targetX = baseX + pointer.x * (mobile ? 0.25 : 0.4) + Math.sin(t * 0.1) * 0.04
-    const targetY = baseY + pointer.y * (mobile ? 0.14 : 0.2) + Math.sin(t * 0.16) * 0.05
+    const targetX = baseX + (reduced ? 0 : pointer.x * (mobile ? 0.25 : 0.4) + Math.sin(t * 0.1) * 0.04)
+    const targetY = baseY + (reduced ? 0 : pointer.y * (mobile ? 0.14 : 0.2) + Math.sin(t * 0.16) * 0.05)
     camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 2.8, delta)
     camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY, 2.8, delta)
     camera.position.z = THREE.MathUtils.damp(camera.position.z, baseZ, 1.8, delta)
@@ -1229,6 +1278,11 @@ function SkyDome() {
       }),
     [],
   )
+  useEffect(() => {
+    return () => {
+      material.dispose()
+    }
+  }, [material])
   const ref = useRef<THREE.Mesh>(null)
   const { camera } = useThree()
   useFrame(({ clock }) => {
@@ -1413,16 +1467,19 @@ function World({
   mobile,
   badges,
   onSelect,
+  onSecret,
 }: {
   mobile: boolean
   badges: GameId[]
   onSelect: (id: GameId) => void
+  onSecret: (kind: 'moon' | 'whale') => void
 }) {
   const island = useRef<THREE.Group>(null)
+  const reduced = useReducedMotion()
   useFrame(({ clock }) => {
     if (!island.current) return
-    island.current.rotation.z = Math.sin(clock.elapsedTime * 0.23) * 0.007
-    island.current.position.y = -1.4 + Math.sin(clock.elapsedTime * 0.34) * 0.035
+    island.current.rotation.z = reduced ? 0 : Math.sin(clock.elapsedTime * 0.23) * 0.007
+    island.current.position.y = -1.4 + (reduced ? 0 : Math.sin(clock.elapsedTime * 0.34) * 0.035)
   })
   return (
     <>
@@ -1463,8 +1520,8 @@ function World({
 
       <Pods mobile={mobile} badges={badges} onSelect={onSelect} />
       <Rainbow />
-      <Moon />
-      <DreamWhale />
+      <Moon onSecret={() => onSecret('moon')} />
+      <DreamWhale onSecret={() => onSecret('whale')} />
       <Balloon />
       <FerrisWheel />
       <ButterflyFriend seed={0} color="#ffc5de" />
@@ -1486,7 +1543,15 @@ function World({
   )
 }
 
-export function HubScene({ badges, onSelect }: { badges: GameId[]; onSelect: (id: GameId) => void }) {
+export function HubScene({
+  badges,
+  onSelect,
+  onSecret,
+}: {
+  badges: GameId[]
+  onSelect: (id: GameId) => void
+  onSecret: (kind: 'moon' | 'whale') => void
+}) {
   const mobile = useMediaQuery('(max-width: 760px)')
   return (
     <div className="hub-canvas">
@@ -1501,7 +1566,7 @@ export function HubScene({ badges, onSelect }: { badges: GameId[]; onSelect: (id
           gl.toneMappingExposure = 0.98
         }}
       >
-        <World mobile={mobile} badges={badges} onSelect={onSelect} />
+        <World mobile={mobile} badges={badges} onSelect={onSelect} onSecret={onSecret} />
       </Canvas>
     </div>
   )

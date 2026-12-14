@@ -1,5 +1,5 @@
 import { useFrame, useThree } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
 type MoteFieldProps = {
@@ -95,6 +95,12 @@ export function MoteField({
       }),
     [color, opacity, size, gl],
   )
+
+  useEffect(() => {
+    return () => {
+      material.dispose()
+    }
+  }, [material])
 
   useFrame(({ clock }) => {
     material.uniforms.uTime.value = clock.elapsedTime

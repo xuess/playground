@@ -227,7 +227,6 @@ function Critter({
   info,
   position,
   scale,
-  mobile,
   hearts,
   fedFruit,
   feedSignal,
@@ -238,7 +237,6 @@ function Critter({
   info: CritterInfo
   position: [number, number, number]
   scale: number
-  mobile: boolean
   hearts: number
   fedFruit: FruitId
   feedSignal: number
@@ -875,7 +873,6 @@ function CritterScene({
           info={info}
           position={(mobile ? mobilePositions : desktopPositions)[i]}
           scale={scales[i]}
-          mobile={mobile}
           hearts={hearts[i]}
           fedFruit={fedFruits[i]}
           feedSignal={feedSignals[i]}
@@ -943,12 +940,13 @@ export function CrittersGame({ onExit, onComplete, muted, onToggleSound }: GameP
       const favorite = fruit === info.favorite
       const amount = favorite ? 2 : 1
       next[index] = Math.min(3, current + amount)
+      const gained = next[index] - current
       nextFed[index] = fruit
       nextFeedSignals[index] += 1
       setFedFruits(nextFed)
       setFeedSignals(nextFeedSignals)
       setSelectedFruit(null)
-      setMessage(`${info.name}：${favorite ? info.favoriteLine : info.feedLine}  ${favorite ? '+2 ♥' : '+1 ♥'}`)
+      setMessage(`${info.name}：${favorite ? info.favoriteLine : info.feedLine}  +${gained} ♥`)
       audio.feed()
       if (favorite) audio.sparkleTap(index)
     } else {
@@ -1040,7 +1038,7 @@ export function CrittersGame({ onExit, onComplete, muted, onToggleSound }: GameP
             {total}<small>/9</small>
           </strong>
         </div>
-        <div className={`critter-message-pill ${hasSelected ? 'is-fruit-mode' : ''}`}>
+        <div className={`critter-message-pill ${hasSelected ? 'is-fruit-mode' : ''}`} role="status" aria-live="polite">
           <span aria-hidden="true">{hasSelected ? selectedInfo?.emoji : '💬'}</span>
           <span>
             {hasSelected

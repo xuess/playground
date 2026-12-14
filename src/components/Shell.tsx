@@ -36,14 +36,14 @@ export function SoundButton({
 
 export function StickerCount({ badges, onClick }: { badges: GameId[]; onClick: () => void }) {
   return (
-    <button type="button" className="sticker-count" onClick={onClick} aria-label={`宝物袋，已收集 ${badges.length} 颗星星，共 5 颗`}>
+    <button type="button" className="sticker-count" onClick={onClick} aria-label={`宝物袋，已收集 ${badges.length} 颗星星，共 ${GAMES.length} 颗`}>
       <span className="sticker-count-star">
         <StarIcon size={20} />
       </span>
       <span className="sticker-count-label">宝物袋</span>
       <strong>
         {badges.length}
-        <span>/5</span>
+        <span>/{GAMES.length}</span>
       </strong>
     </button>
   )
@@ -198,6 +198,7 @@ export function HubChrome({
     '每完成一座小岛，宝物袋里就会多一颗星星。',
     '别怕玩错，在梦里，所有尝试都会被温柔接住。',
     '慢慢来，想先玩哪一个都可以。',
+    '听说月亮和大鲸鱼也藏着悄悄话，点一点试试？',
   ]
 
   useEffect(() => {
@@ -263,11 +264,15 @@ export function AlbumModal({
   badges,
   onClose,
   onPlay,
+  onReset,
 }: {
   badges: GameId[]
   onClose: () => void
   onPlay: (id: GameId) => void
+  onReset: () => void
 }) {
+  const [confirmReset, setConfirmReset] = useState(false)
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
@@ -295,7 +300,7 @@ export function AlbumModal({
           <div>
             <span className="eyebrow">MY LITTLE TREASURE</span>
             <h2 id="album-title">星星宝物袋</h2>
-            <p>{badges.length === 5 ? '五颗星星全部点亮，你让整座小岛闪闪发光！' : `已经点亮 ${badges.length} 颗星星，还有 ${5 - badges.length} 颗等你发现。`}</p>
+            <p>{badges.length === GAMES.length ? '五颗星星全部点亮，你让整座小岛闪闪发光！' : `已经点亮 ${badges.length} 颗星星，还有 ${GAMES.length - badges.length} 颗等你发现。`}</p>
           </div>
           <div className="album-star-meter" aria-hidden="true">
             {GAMES.map((game, i) => (
@@ -348,6 +353,33 @@ export function AlbumModal({
           <span className="album-footer-star">✦</span>
           <span>每个小朋友的梦都独一无二</span>
         </div>
+
+        {badges.length > 0 && (
+          <div className="album-reset-row">
+            {confirmReset ? (
+              <>
+                <span>要把 {badges.length} 颗星星放回夜空吗？</span>
+                <button
+                  type="button"
+                  className="album-reset-button is-confirming"
+                  onClick={() => {
+                    setConfirmReset(false)
+                    onReset()
+                  }}
+                >
+                  确定清空
+                </button>
+                <button type="button" className="album-reset-button" onClick={() => setConfirmReset(false)}>
+                  再想想
+                </button>
+              </>
+            ) : (
+              <button type="button" className="album-reset-button" onClick={() => setConfirmReset(true)}>
+                想重新收集？清空星星
+              </button>
+            )}
+          </div>
+        )}
       </section>
     </div>
   )

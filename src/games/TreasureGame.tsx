@@ -106,6 +106,12 @@ function makeGlowTexture() {
   return texture
 }
 
+let sharedHaloTexture: THREE.CanvasTexture | null = null
+function getHaloTexture() {
+  if (!sharedHaloTexture) sharedHaloTexture = makeGlowTexture()
+  return sharedHaloTexture
+}
+
 function Halo({
   color,
   scale = 2,
@@ -117,7 +123,7 @@ function Halo({
   opacity?: number
   position?: [number, number, number]
 }) {
-  const texture = useMemo(() => makeGlowTexture(), [])
+  const texture = useMemo(() => getHaloTexture(), [])
   return (
     <sprite position={position} scale={[scale, scale, 1]}>
       <spriteMaterial map={texture} color={color} transparent opacity={opacity} depthWrite={false} blending={THREE.AdditiveBlending} />
@@ -712,6 +718,7 @@ export function TreasureGame({ onExit, onComplete, muted, onToggleSound }: GameP
   const [message, setMessage] = useState('')
   const [complete, setComplete] = useState(false)
   const [hintPulse, setHintPulse] = useState(0)
+  const foundRef = useRef<StarId[]>([])
   const rotationTarget = useRef(0)
   const suppressUntil = useRef(0)
   const dragRef = useRef<{ startX: number; startRotation: number; moved: boolean; pointerId: number } | null>(null)
@@ -742,10 +749,13 @@ export function TreasureGame({ onExit, onComplete, muted, onToggleSound }: GameP
   }, [found.length])
 
   const collect = (id: StarId) => {
-    if (found.includes(id) || performance.now() < suppressUntil.current) return
+    // R3F fires both pointerdown and click on the same tap; keep the guard
+    // synchronous so the treasure chime only sings once.
+    if (foundRef.current.includes(id) || performance.now() < suppressUntil.current) return
     const star = HIDDEN_STARS.find((s) => s.id === id)
     if (!star) return
-    setFound((current) => (current.includes(id) ? current : [...current, id]))
+    foundRef.current = [...foundRef.current, id]
+    setFound(foundRef.current)
     setHinted(null)
     if (hintTimer.current) window.clearTimeout(hintTimer.current)
     setMessage(star.line)
@@ -783,7 +793,11 @@ export function TreasureGame({ onExit, onComplete, muted, onToggleSound }: GameP
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     dragRef.current = { startX: event.clientX, startRotation: rotationTarget.current, moved: false, pointerId: event.pointerId }
-    event.currentTarget.setPointerCapture?.(event.pointerId)
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    } catch {
+      // Rotating still works without pointer capture.
+    }
   }
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {

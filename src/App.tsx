@@ -1,24 +1,65 @@
-import { useEffect, useRef, useState } from 'react'
-import { AlbumModal, BuddyId, HubChrome, RewardModal, Welcome } from './components/Shell'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { AlbumModal, BuddyId, GameFrame, HubChrome, RewardModal, Welcome } from './components/Shell'
+import { DreamErrorBoundary } from './components/ErrorBoundary'
 import { audio } from './lib/audio'
-import { GameId, loadBadges, saveBadges } from './lib/games'
-import { HubScene } from './scenes/HubScene'
-import { CrittersGame } from './games/CrittersGame'
-import { BubblesGame } from './games/BubblesGame'
-import { PuzzleGame } from './games/PuzzleGame'
-import { AtelierGame } from './games/AtelierGame'
-import { TreasureGame } from './games/TreasureGame'
+import { GAME_BY_ID, GAMES, GameId, loadBadges, saveBadges } from './lib/games'
+import { readStorage, writeStorage } from './lib/storage'
+
+// The hub and the five games live in their own chunks. The welcome UI can
+// paint before the 3D scene streams in, and each little island is cached
+// separately instead of blocking the whole park behind one giant bundle.
+const HubScene = lazy(() => import('./scenes/HubScene'))
+const CrittersGame = lazy(() => import('./games/CrittersGame').then((m) => ({ default: m.CrittersGame })))
+const BubblesGame = lazy(() => import('./games/BubblesGame').then((m) => ({ default: m.BubblesGame })))
+const PuzzleGame = lazy(() => import('./games/PuzzleGame').then((m) => ({ default: m.PuzzleGame })))
+const AtelierGame = lazy(() => import('./games/AtelierGame').then((m) => ({ default: m.AtelierGame })))
+const TreasureGame = lazy(() => import('./games/TreasureGame').then((m) => ({ default: m.TreasureGame })))
 
 type RewardState = { id: GameId; isNew: boolean } | null
 
 function readBuddy(): BuddyId {
-  try {
-    const value = window.localStorage.getItem('dreamland-buddy')
-    if (value === 'bunny' || value === 'cat' || value === 'bear') return value
-  } catch {
-    // No worries if storage is shy.
-  }
+  const value = readStorage('dreamland-buddy')
+  if (value === 'bunny' || value === 'cat' || value === 'bear') return value
   return 'bunny'
+}
+
+function HubLoading() {
+  return (
+    <div className="scene-loading hub-loading" role="status">
+      <span className="scene-loading-cloud" aria-hidden="true">☁️</span>
+      <strong>云端小岛正在醒来…</strong>
+      <span>数三颗星星就好</span>
+    </div>
+  )
+}
+
+function GameLoading({
+  id,
+  onExit,
+  muted,
+  onToggleSound,
+}: {
+  id: GameId
+  onExit: () => void
+  muted: boolean
+  onToggleSound: () => void
+}) {
+  const game = GAME_BY_ID[id]
+  return (
+    <GameFrame
+      game={game}
+      onExit={onExit}
+      muted={muted}
+      onToggleSound={onToggleSound}
+      className="game-loading-frame"
+    >
+      <div className="scene-loading game-loading-body" role="status">
+        <span className="scene-loading-cloud" aria-hidden="true">☁️</span>
+        <strong>{game.title}正在铺云朵路…</strong>
+        <span>马上就可以玩啦</span>
+      </div>
+    </GameFrame>
+  )
 }
 
 export default function App() {
@@ -30,21 +71,46 @@ export default function App() {
   const [muted, setMuted] = useState(() => audio.muted)
   const [buddy, setBuddy] = useState<BuddyId>(readBuddy)
   const [reward, setReward] = useState<RewardState>(null)
+  const [secret, setSecret] = useState<{ kind: 'moon' | 'whale'; text: string } | null>(null)
   const rewardTimeout = useRef<number | null>(null)
+  const secretTimeout = useRef<number | null>(null)
 
   useEffect(() => {
     saveBadges(badges)
   }, [badges])
 
   useEffect(() => {
-    window.localStorage.setItem('dreamland-buddy', buddy)
+    writeStorage('dreamland-buddy', buddy)
   }, [buddy])
 
   useEffect(() => {
     return () => {
       if (rewardTimeout.current) window.clearTimeout(rewardTimeout.current)
+      if (secretTimeout.current) window.clearTimeout(secretTimeout.current)
     }
   }, [])
+
+  // Warm the hub chunk while the child is still choosing a buddy.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void import('./scenes/HubScene').catch(() => {})
+    }, 600)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  // Once inside the park, quietly warm the five game chunks so every island
+  // opens instantly. This happens while the hub is already interactive.
+  useEffect(() => {
+    if (!entered) return
+    const timer = window.setTimeout(() => {
+      void import('./games/CrittersGame').catch(() => {})
+      void import('./games/BubblesGame').catch(() => {})
+      void import('./games/PuzzleGame').catch(() => {})
+      void import('./games/AtelierGame').catch(() => {})
+      void import('./games/TreasureGame').catch(() => {})
+    }, 1200)
+    return () => window.clearTimeout(timer)
+  }, [entered])
 
   const toggleSound = () => {
     const next = !muted
@@ -69,6 +135,11 @@ export default function App() {
     audio.magicOpen()
     setAlbumOpen(false)
     setReward(null)
+    setSecret(null)
+    if (secretTimeout.current) {
+      window.clearTimeout(secretTimeout.current)
+      secretTimeout.current = null
+    }
     setGameRound((round) => round + 1)
     setActiveGame(id)
   }
@@ -114,6 +185,30 @@ export default function App() {
     setAlbumOpen(true)
   }
 
+  const resetProgress = () => {
+    setBadges([])
+    saveBadges([])
+    setAlbumOpen(false)
+    if (!muted) audio.uiBack()
+  }
+
+  const showSecret = (kind: 'moon' | 'whale') => {
+    const text =
+      kind === 'moon'
+        ? '月亮打了个哈欠，把一小片月光放进了你的口袋。'
+        : '大鲸鱼轻轻唱了一句，云朵都停下来听。'
+    setSecret({ kind, text })
+    if (!muted) {
+      if (kind === 'moon') audio.hint()
+      else audio.treasure()
+    }
+    if (secretTimeout.current) window.clearTimeout(secretTimeout.current)
+    secretTimeout.current = window.setTimeout(() => {
+      setSecret(null)
+      secretTimeout.current = null
+    }, 5200)
+  }
+
   const gameProps = {
     onExit: exitGame,
     onComplete: completeGame,
@@ -125,15 +220,41 @@ export default function App() {
     <div className={`app ${entered ? 'is-entered' : 'is-welcoming'} ${activeGame ? 'is-playing' : ''}`}>
       {activeGame ? (
         <div className="game-host" key={`${activeGame}-${gameRound}`}>
-          {activeGame === 'critters' && <CrittersGame {...gameProps} />}
-          {activeGame === 'bubbles' && <BubblesGame {...gameProps} />}
-          {activeGame === 'puzzle' && <PuzzleGame {...gameProps} />}
-          {activeGame === 'atelier' && <AtelierGame {...gameProps} />}
-          {activeGame === 'treasure' && <TreasureGame {...gameProps} />}
+          <DreamErrorBoundary
+            key={`${activeGame}-${gameRound}-boundary`}
+            label={GAME_BY_ID[activeGame].title}
+            onHome={exitGame}
+            homeLabel="回乐园"
+          >
+            <Suspense
+              fallback={
+                <GameLoading
+                  id={activeGame}
+                  onExit={exitGame}
+                  muted={muted}
+                  onToggleSound={toggleSound}
+                />
+              }
+            >
+              {activeGame === 'critters' && <CrittersGame {...gameProps} />}
+              {activeGame === 'bubbles' && <BubblesGame {...gameProps} />}
+              {activeGame === 'puzzle' && <PuzzleGame {...gameProps} />}
+              {activeGame === 'atelier' && <AtelierGame {...gameProps} />}
+              {activeGame === 'treasure' && <TreasureGame {...gameProps} />}
+            </Suspense>
+          </DreamErrorBoundary>
         </div>
       ) : (
         <div className="hub">
-          <HubScene badges={badges} onSelect={playGame} />
+          <DreamErrorBoundary
+            label="云端小岛"
+            onHome={() => window.location.reload()}
+            homeLabel="刷新页面"
+          >
+            <Suspense fallback={<HubLoading />}>
+              <HubScene badges={badges} onSelect={playGame} onSecret={showSecret} />
+            </Suspense>
+          </DreamErrorBoundary>
           {entered && (
             <>
               <HubChrome
@@ -143,7 +264,15 @@ export default function App() {
                 muted={muted}
                 onToggleSound={toggleSound}
               />
-              {badges.length === 5 && <div className="hub-crown" aria-hidden="true">👑</div>}
+              {badges.length === GAMES.length && <div className="hub-crown" aria-hidden="true">👑</div>}
+              {secret && (
+                <div className={`hub-secret-toast is-${secret.kind}`} role="status">
+                  <span className="hub-secret-emoji" aria-hidden="true">
+                    {secret.kind === 'moon' ? '🌙' : '🐋'}
+                  </span>
+                  <p>{secret.text}</p>
+                </div>
+              )}
             </>
           )}
         </div>
@@ -160,7 +289,12 @@ export default function App() {
       )}
 
       {albumOpen && (
-        <AlbumModal badges={badges} onClose={() => setAlbumOpen(false)} onPlay={playGame} />
+        <AlbumModal
+          badges={badges}
+          onClose={() => setAlbumOpen(false)}
+          onPlay={playGame}
+          onReset={resetProgress}
+        />
       )}
 
       {reward && (

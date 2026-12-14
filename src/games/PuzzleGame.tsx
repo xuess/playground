@@ -32,6 +32,7 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
   const [drag, setDrag] = useState<{ from: number; dx: number; dy: number; moved: boolean } | null>(null)
   const [notice, setNotice] = useState('点一块画片，再点另一块，它们就会交换位置。')
   const [preview, setPreview] = useState(false)
+  const [hintedPair, setHintedPair] = useState<[number, number] | null>(null)
   const [solved, setSolved] = useState(false)
   const [scoreFlash, setScoreFlash] = useState(0)
   const dragRef = useRef<{ from: number; startX: number; startY: number; moved: boolean; pointerId: number } | null>(null)
@@ -55,6 +56,11 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
     setDrag(null)
     dragRef.current = null
     setPreview(false)
+    setHintedPair(null)
+    if (previewTimer.current) {
+      window.clearTimeout(previewTimer.current)
+      previewTimer.current = null
+    }
     setNotice(nextDifficulty === 'easy' ? '四片小画片，拼起来刚刚好。' : '九片小画片飞散了，一块一块找回来吧。')
     audio.uiClick()
   }
@@ -80,6 +86,7 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
     setLocked(nextLocked)
     setSelected(null)
     setDrag(null)
+    setHintedPair(null)
     if (newLocks > 0) {
       setScoreFlash((n) => n + 1)
       audio.sparkleTap(newLocks)
@@ -118,10 +125,22 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
   const showHint = () => {
     if (solved) return
     audio.hint()
-    setPreview(true)
+    const candidates: Array<[number, number]> = []
+    for (let index = 0; index < count; index++) {
+      if (locked[index] || pieces[index] === index) continue
+      const home = pieces[index]
+      if (home >= 0 && home < count && !locked[home]) candidates.push([index, home])
+    }
+    const pair = candidates.length > 0 ? candidates[Math.floor(Math.random() * candidates.length)] : null
+    setHintedPair(pair)
+    setPreview(!pair)
     if (previewTimer.current) window.clearTimeout(previewTimer.current)
-    previewTimer.current = window.setTimeout(() => setPreview(false), 2800)
-    setNotice('偷偷看一眼原图，再继续拼吧。')
+    previewTimer.current = window.setTimeout(() => {
+      setPreview(false)
+      setHintedPair(null)
+      previewTimer.current = null
+    }, 3200)
+    setNotice(pair ? '这两片画片在偷偷使眼色，试着把它们换一换吧。' : '偷偷看一眼原图，再继续拼吧。')
   }
 
   const handleTap = (index: number) => {
@@ -152,7 +171,11 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
 
   const onPointerDown = (index: number) => (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (locked[index] || solved) return
-    event.currentTarget.setPointerCapture?.(event.pointerId)
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    } catch {
+      // Dragging still works when capture is unavailable.
+    }
     dragRef.current = {
       from: index,
       startX: event.clientX,
@@ -306,12 +329,13 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
                   const isLocked = locked[index]
                   const isSelected = selected === index
                   const isDragging = drag?.moved && drag.from === index
+                  const isHinted = hintedPair?.includes(index) ?? false
                   const bgPos = `${cols === 1 ? 0 : (pieceCol / (cols - 1)) * 100}% ${rows === 1 ? 0 : (pieceRow / (rows - 1)) * 100}%`
                   return (
                     <button
                       key={`${difficulty}-${index}`}
                       type="button"
-                      className={`puzzle-tile ${isSelected ? 'is-selected' : ''} ${isLocked ? 'is-locked' : ''} ${isDragging ? 'is-dragging' : ''}`}
+                      className={`puzzle-tile ${isSelected ? 'is-selected' : ''} ${isLocked ? 'is-locked' : ''} ${isDragging ? 'is-dragging' : ''} ${isHinted ? 'is-hinted' : ''}`}
                       style={
                         {
                           backgroundImage: puzzleArtUrl,

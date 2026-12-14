@@ -10,15 +10,15 @@ import {
 import { GameFrame } from '../components/Shell'
 import { GAME_BY_ID, GameProps } from '../lib/games'
 import { audio } from '../lib/audio'
-import { useMediaQuery } from '../lib/utils'
 import { SparkleIcon, StarIcon } from '../components/Icons'
 
-type DrawMode = 'brush' | 'rainbow' | 'glitter' | 'stamp' | 'eraser'
+type DrawMode = 'brush' | 'rainbow' | 'magic' | 'glitter' | 'stamp' | 'eraser'
 type StampId = 'star' | 'heart' | 'flower' | 'butterfly' | 'rainbow' | 'cloud'
 
 const MODES: Array<{ id: DrawMode; icon: string; label: string; hint: string }> = [
   { id: 'brush', icon: '🖌️', label: '画笔', hint: '画出软软的线条' },
   { id: 'rainbow', icon: '🌈', label: '彩虹笔', hint: '一笔就有七种颜色' },
+  { id: 'magic', icon: '🪄', label: '魔法笔', hint: '彩虹和星星一起跳舞' },
   { id: 'glitter', icon: '✨', label: '亮片笔', hint: '会留下亮晶晶的星屑' },
   { id: 'stamp', icon: '🌟', label: '印章', hint: '在纸上盖一个魔法图案' },
   { id: 'eraser', icon: '🧽', label: '橡皮', hint: '轻轻擦掉一小块' },
@@ -252,9 +252,25 @@ const AtelierCanvas = forwardRef<
   const saveHistory = () => {
     const canvas = canvasRef.current
     if (!canvas) return
+    // Undo snapshots are big base64 PNGs. Capping their pixel size and count
+    // keeps Safari/iPad memory happy during long drawing sessions.
+    const maxSide = 1440
+    const scale = Math.min(1, maxSide / Math.max(canvas.width, canvas.height))
+    let snapshot = ''
+    if (scale < 1) {
+      const small = document.createElement('canvas')
+      small.width = Math.max(1, Math.round(canvas.width * scale))
+      small.height = Math.max(1, Math.round(canvas.height * scale))
+      const c = small.getContext('2d')
+      if (!c) return
+      c.drawImage(canvas, 0, 0, small.width, small.height)
+      snapshot = small.toDataURL('image/png')
+    } else {
+      snapshot = canvas.toDataURL('image/png')
+    }
     const history = historyRef.current
-    history.push(canvas.toDataURL('image/png'))
-    if (history.length > 12) history.shift()
+    history.push(snapshot)
+    if (history.length > 9) history.shift()
   }
 
   const restoreDataUrl = (url: string) => {
@@ -420,6 +436,33 @@ const AtelierCanvas = forwardRef<
           c.lineTo(from.x + (to.x - from.x) * t1, from.y + (to.y - from.y) * t1)
           c.stroke()
         }
+      } else if (current.mode === 'magic') {
+        const distance = Math.hypot(to.x - from.x, to.y - from.y)
+        const steps = Math.max(1, Math.ceil(distance / 5))
+        c.shadowBlur = Math.max(5, current.size * 0.9)
+        for (let i = 0; i < steps; i++) {
+          const t0 = i / steps
+          const t1 = (i + 1) / steps
+          hueRef.current = (hueRef.current + 9) % 360
+          c.strokeStyle = `hsl(${hueRef.current} 92% 68%)`
+          c.shadowColor = `hsl(${hueRef.current} 92% 72%)`
+          c.lineWidth = current.size * (0.88 + Math.sin(i * 0.9) * 0.12)
+          c.beginPath()
+          c.moveTo(from.x + (to.x - from.x) * t0, from.y + (to.y - from.y) * t0)
+          c.lineTo(from.x + (to.x - from.x) * t1, from.y + (to.y - from.y) * t1)
+          c.stroke()
+        }
+        c.shadowBlur = 0
+        const stars = Math.min(9, Math.max(3, Math.floor(distance / 16) + 2))
+        for (let i = 0; i < stars; i++) {
+          const t = Math.random()
+          const px = from.x + (to.x - from.x) * t + (Math.random() - 0.5) * current.size * 2.4
+          const py = from.y + (to.y - from.y) * t + (Math.random() - 0.5) * current.size * 2.4
+          const radius = 1.8 + Math.random() * current.size * 0.34
+          c.fillStyle = i % 3 === 0 ? '#ffe27f' : '#fff9d8'
+          starPath(c, px, py, radius, radius * 0.36, 4)
+          c.fill()
+        }
       } else if (current.mode === 'glitter') {
         c.strokeStyle = current.color
         c.globalAlpha = 0.38
@@ -476,7 +519,12 @@ const AtelierCanvas = forwardRef<
     const down = (event: PointerEvent) => {
       if (event.button !== 0 && event.pointerType === 'mouse') return
       event.preventDefault()
-      canvas.setPointerCapture?.(event.pointerId)
+      try {
+        canvas.setPointerCapture(event.pointerId)
+      } catch {
+        // Some webviews don't have an active pointer to capture; drawing
+        // still works without capture.
+      }
       drawingRef.current = true
       const current = toolRef.current
       const point = pointerPos(event)
@@ -491,22 +539,24 @@ const AtelierCanvas = forwardRef<
         c.save()
         c.globalCompositeOperation = current.mode === 'eraser' ? 'destination-out' : 'source-over'
         c.globalAlpha = current.mode === 'glitter' ? 0.7 : 1
-        if (current.mode === 'rainbow') {
-          hueRef.current = (hueRef.current + 8) % 360
-          c.fillStyle = `hsl(${hueRef.current} 85% 64%)`
+        if (current.mode === 'rainbow' || current.mode === 'magic') {
+          hueRef.current = (hueRef.current + (current.mode === 'magic' ? 12 : 8)) % 360
+          c.fillStyle = `hsl(${hueRef.current} ${current.mode === 'magic' ? 92 : 85}% ${current.mode === 'magic' ? 68 : 64}%)`
         } else {
           c.fillStyle = current.color
         }
         c.beginPath()
         c.arc(point.x, point.y, current.mode === 'eraser' ? current.size * 1.15 : current.size * 0.5, 0, Math.PI * 2)
         c.fill()
-        if (current.mode === 'glitter') {
+        if (current.mode === 'glitter' || current.mode === 'magic') {
           c.globalAlpha = 0.95
-          for (let i = 0; i < 5; i++) {
+          const count = current.mode === 'magic' ? 8 : 5
+          for (let i = 0; i < count; i++) {
             const a = Math.random() * Math.PI * 2
-            const r = current.size * (0.4 + Math.random() * 0.8)
-            c.fillStyle = i % 2 ? '#fff8d6' : current.color
-            starPath(c, point.x + Math.cos(a) * r, point.y + Math.sin(a) * r, 1.5 + Math.random() * 2.5, 0.8, 4)
+            const r = current.size * (0.4 + Math.random() * 0.9)
+            c.fillStyle = current.mode === 'magic' ? (i % 3 === 0 ? '#ffe27f' : '#fff9d8') : i % 2 ? '#fff8d6' : current.color
+            const radius = current.mode === 'magic' ? 2 + Math.random() * current.size * 0.34 : 1.5 + Math.random() * 2.5
+            starPath(c, point.x + Math.cos(a) * r, point.y + Math.sin(a) * r, radius, radius * 0.45, 4)
             c.fill()
           }
         }
@@ -548,7 +598,13 @@ const AtelierCanvas = forwardRef<
       if (!drawingRef.current) return
       drawingRef.current = false
       lastPointRef.current = null
-      if (event.pointerType === 'mouse') canvas.releasePointerCapture?.(event.pointerId)
+      if (event.pointerType === 'mouse') {
+        try {
+          canvas.releasePointerCapture(event.pointerId)
+        } catch {
+          // The pointer may already be released by the browser.
+        }
+      }
       saveHistory()
     }
 
@@ -593,7 +649,11 @@ function downloadArtwork(url: string, name = '我的梦幻画作') {
   const link = document.createElement('a')
   link.href = url
   link.download = `${name}.png`
+  link.rel = 'noopener'
+  // Safari needs the anchor to be attached while it is clicked.
+  document.body.appendChild(link)
   link.click()
+  link.remove()
 }
 
 export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GameProps) {
@@ -608,9 +668,10 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
   const [preview, setPreview] = useState('')
   const [toast, setToast] = useState('')
   const toastTimer = useRef<number | null>(null)
+  const finishTimer = useRef<number | null>(null)
   const finishSent = useRef(false)
+  const onCompleteRef = useRef(onComplete)
   const canvasApi = useRef<AtelierCanvasHandle>(null)
-  const mobile = useMediaQuery('(max-width: 760px)')
   const currentMode = MODES.find((m) => m.id === mode)!
 
   const showToast = (text: string) => {
@@ -620,10 +681,26 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
   }
 
   useEffect(() => {
+    onCompleteRef.current = onComplete
+  }, [onComplete])
+
+  useEffect(() => {
     return () => {
       if (toastTimer.current) window.clearTimeout(toastTimer.current)
+      if (finishTimer.current) window.clearTimeout(finishTimer.current)
     }
   }, [])
+
+  useEffect(() => {
+    if (!finishOpen && !galleryOpen) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setFinishOpen(false)
+      setGalleryOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [finishOpen, galleryOpen])
 
   const startFinish = () => {
     if (!hasMarks) {
@@ -635,17 +712,28 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
     }
     const art = canvasApi.current?.exportArt() ?? ''
     setPreview(art)
-    setArtworks((current) => [art, ...current.filter((a) => a !== art)].slice(0, 4))
     setFinishOpen(true)
     audio.sparkleTap(2)
   }
 
   const confirmFinish = () => {
     if (finishSent.current) return
+    if (!preview) {
+      setFinishOpen(false)
+      showToast('这幅画还没准备好，再画一笔试试吧。')
+      return
+    }
     finishSent.current = true
+    // Only hang the artwork after the child confirms; peeking "再画一会儿"
+    // should not quietly add a half-finished piece to the wall.
+    setArtworks((current) => [preview, ...current.filter((a) => a !== preview)].slice(0, 4))
     audio.levelUp()
     setFinishOpen(false)
-    window.setTimeout(() => onComplete('atelier'), 650)
+    if (finishTimer.current) window.clearTimeout(finishTimer.current)
+    finishTimer.current = window.setTimeout(() => {
+      finishTimer.current = null
+      onCompleteRef.current('atelier')
+    }, 650)
   }
 
   const selectedStamp = STAMPS.find((s) => s.id === stamp)!
@@ -833,7 +921,7 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
               </div>
               <div className="atelier-color-note">
                 <span className="color-note-dot" style={{ background: color }} />
-                <span>{mode === 'rainbow' ? '彩虹会自己变换颜色' : mode === 'eraser' ? '橡皮轻轻擦' : `正在用 ${selectedStamp.label} 的魔法`}</span>
+                <span>{mode === 'rainbow' ? '彩虹会自己变换颜色' : mode === 'magic' ? '魔法笔会撒下彩虹和星星' : mode === 'eraser' ? '橡皮轻轻擦' : `正在用 ${selectedStamp.label} 的魔法`}</span>
               </div>
             </div>
 

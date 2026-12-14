@@ -1,3 +1,5 @@
+import { readStorage, writeStorage } from './storage'
+
 export type GameId = 'critters' | 'bubbles' | 'puzzle' | 'atelier' | 'treasure'
 
 export type GameMeta = {
@@ -113,20 +115,17 @@ export type BadgeId = GameId
 
 export function loadBadges(): BadgeId[] {
   try {
-    const raw = window.localStorage.getItem('dreamland-badges')
+    const raw = readStorage('dreamland-badges')
     if (!raw) return []
     const parsed = JSON.parse(raw)
     if (!Array.isArray(parsed)) return []
-    return parsed.filter((id): id is BadgeId => GAMES.some((g) => g.id === id))
+    const valid = parsed.filter((id): id is BadgeId => GAMES.some((g) => g.id === id))
+    return Array.from(new Set(valid)).slice(0, GAMES.length)
   } catch {
     return []
   }
 }
 
 export function saveBadges(badges: BadgeId[]) {
-  try {
-    window.localStorage.setItem('dreamland-badges', JSON.stringify(badges))
-  } catch {
-    // A private little dream still works without storage.
-  }
+  writeStorage('dreamland-badges', JSON.stringify(badges))
 }

@@ -1,3 +1,5 @@
+import { readStorage, writeStorage } from './storage'
+
 // A tiny procedural music box. No audio files, no autoplay, no ads.
 type NoteOptions = {
   duration?: number
@@ -28,12 +30,14 @@ class DreamAudio {
   private arpTimer: number | null = null
   private step = 0
   private started = false
+  private ambientWanted = false
+  private visibilityBound = false
   private lastPaint = 0
   muted = false
 
   constructor() {
     if (typeof window !== 'undefined') {
-      this.muted = window.localStorage.getItem('dreamland-muted') === 'true'
+      this.muted = readStorage('dreamland-muted') === 'true'
     }
   }
 
@@ -90,11 +94,18 @@ class DreamAudio {
 
   setMuted(muted: boolean) {
     this.muted = muted
-    window.localStorage.setItem('dreamland-muted', String(muted))
+    writeStorage('dreamland-muted', String(muted))
     if (this.master && this.ctx) {
       const t = this.ctx.currentTime
       this.master.gain.cancelScheduledValues(t)
       this.master.gain.setTargetAtTime(muted ? 0 : 0.9, t, 0.06)
+    }
+    // Don't keep scheduling silent notes while muted: it saves battery on
+    // phones, and keeps the music box clean when it comes back.
+    if (muted) {
+      this.clearAmbientTimers()
+    } else if (this.ambientWanted && !(typeof document !== 'undefined' && document.hidden)) {
+      this.startAmbientTimers()
     }
   }
 
@@ -178,6 +189,42 @@ class DreamAudio {
 
   startAmbient() {
     this.init()
+    if (!this.ctx) return
+    this.ambientWanted = true
+    this.bindVisibility()
+    if (document.hidden) return
+    this.startAmbientTimers()
+  }
+
+  stopAmbient() {
+    this.ambientWanted = false
+    this.clearAmbientTimers()
+  }
+
+  private bindVisibility() {
+    if (this.visibilityBound || typeof document === 'undefined') return
+    this.visibilityBound = true
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        // AudioContext time can freeze in a hidden tab while timers keep
+        // firing. Stopping them avoids a stack of notes all landing at once
+        // when the page comes back.
+        this.clearAmbientTimers()
+      } else if (this.ambientWanted && !this.muted) {
+        this.startAmbientTimers()
+      }
+    })
+  }
+
+  private clearAmbientTimers() {
+    if (this.ambientTimer !== null) window.clearInterval(this.ambientTimer)
+    if (this.arpTimer !== null) window.clearInterval(this.arpTimer)
+    this.ambientTimer = null
+    this.arpTimer = null
+    this.started = false
+  }
+
+  private startAmbientTimers() {
     if (!this.ctx || this.started) return
     this.started = true
     this.step = 0
@@ -225,14 +272,6 @@ class DreamAudio {
       })
       this.step++
     }, 620)
-  }
-
-  stopAmbient() {
-    if (this.ambientTimer !== null) window.clearInterval(this.ambientTimer)
-    if (this.arpTimer !== null) window.clearInterval(this.arpTimer)
-    this.ambientTimer = null
-    this.arpTimer = null
-    this.started = false
   }
 
   uiClick() {
@@ -387,6 +426,12 @@ class DreamAudio {
   treasure() {
     this.sparkle([76, 79, 84, 88, 91, 96], { volume: 0.04, duration: 0.36 })
     this.note(52, { volume: 0.05, duration: 0.7, release: 0.8, type: 'triangle', send: 0.2 })
+  }
+
+  starBubble(pan = 0) {
+    this.sparkle([79, 84, 88, 91, 96], { volume: 0.038, duration: 0.4, pan })
+    this.note(64, { volume: 0.06, duration: 0.22, release: 0.5, type: 'sine', pan, send: 0.55 })
+    this.note(76, { volume: 0.03, duration: 0.34, release: 0.6, type: 'triangle', pan, send: 0.6 })
   }
 
   hint() {
