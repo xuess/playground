@@ -1017,11 +1017,83 @@ function TreasureIcon() {
   )
 }
 
+function GardenIcon() {
+  return (
+    <group position={[0, -0.05, 0.1]} scale={0.9}>
+      <mesh position={[0, -0.34, 0]} scale={[0.4, 0.3, 0.36]}>
+        <cylinderGeometry args={[0.5, 0.36, 0.62, 16]} />
+        <meshStandardMaterial color="#d99a70" roughness={0.62} />
+      </mesh>
+      <mesh position={[0, -0.19, 0]} scale={[0.45, 0.09, 0.41]}>
+        <cylinderGeometry args={[0.5, 0.5, 0.2, 16]} />
+        <meshStandardMaterial color="#f3bc90" roughness={0.5} />
+      </mesh>
+      <mesh position={[0, 0.06, 0]}>
+        <cylinderGeometry args={[0.032, 0.045, 0.62, 6]} />
+        <meshStandardMaterial color="#62b57e" roughness={0.7} />
+      </mesh>
+      {[-1, 1].map((dir) => (
+        <mesh key={dir} position={[dir * 0.13, 0.06, 0.04]} rotation={[0.2, 0, dir * -0.8]} scale={[0.16, 0.07, 0.1]}>
+          <sphereGeometry args={[1, 10, 8]} />
+          <meshStandardMaterial color="#8ed9a0" roughness={0.7} />
+        </mesh>
+      ))}
+      {Array.from({ length: 5 }, (_, i) => {
+        const a = (i / 5) * Math.PI * 2
+        return (
+          <mesh key={i} position={[Math.cos(a) * 0.16, 0.42 + Math.sin(a) * 0.16, 0.06]} scale={[0.12, 0.09, 0.055]}>
+            <sphereGeometry args={[1, 14, 10]} />
+            <meshStandardMaterial color={i % 2 ? '#ffafd0' : '#ffe18e'} emissive={i % 2 ? '#ff8fbb' : '#ffd35e'} emissiveIntensity={0.18} roughness={0.45} />
+          </mesh>
+        )
+      })}
+      <mesh position={[0, 0.42, 0.11]} scale={0.075}>
+        <sphereGeometry args={[1, 12, 10]} />
+        <meshStandardMaterial color="#ffe27b" emissive="#ffc94e" emissiveIntensity={0.35} />
+      </mesh>
+    </group>
+  )
+}
+
+function PostIcon() {
+  return (
+    <group position={[0, -0.07, 0.12]} rotation={[0, -0.08, 0]}>
+      <mesh position={[0, 0.02, -0.06]} rotation={[0.1, 0, 0]} scale={[0.5, 0.33, 0.045]}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color="#fff4dd" roughness={0.65} />
+      </mesh>
+      <mesh position={[0, -0.24, 0.06]} scale={[0.42, 0.34, 0.2]}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color="#ff9ab8" roughness={0.5} />
+      </mesh>
+      <mesh position={[0, 0.07, 0.06]} rotation={[0, 0, Math.PI / 4]} scale={[0.4, 0.4, 0.21]}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color="#ffc2d4" roughness={0.45} />
+      </mesh>
+      <mesh position={[0, -0.13, 0.26]} scale={[0.27, 0.045, 0.02]}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshBasicMaterial color="#6b4354" />
+      </mesh>
+      <mesh position={[0.37, 0.02, 0.08]} scale={[0.028, 0.3, 0.028]}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color="#8b6a58" roughness={0.6} />
+      </mesh>
+      <mesh position={[0.48, 0.18, 0.08]} scale={[0.17, 0.1, 0.03]}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color="#ff6f9f" emissive="#ff9ab8" emissiveIntensity={0.25} roughness={0.45} />
+      </mesh>
+      <StarMesh position={[0, -0.26, 0.27]} scale={0.15} color="#ffe27a" />
+    </group>
+  )
+}
+
 function PodIcon({ id }: { id: GameId }) {
   if (id === 'critters') return <CritterIcon />
   if (id === 'bubbles') return <BubbleIcon />
   if (id === 'puzzle') return <PuzzleIcon />
   if (id === 'atelier') return <AtelierIcon />
+  if (id === 'garden') return <GardenIcon />
+  if (id === 'post') return <PostIcon />
   return <TreasureIcon />
 }
 
@@ -1150,21 +1222,42 @@ function Pod({
 }
 
 function Pods({ mobile, badges, onSelect }: { mobile: boolean; badges: GameId[]; onSelect: (id: GameId) => void }) {
-  const desktopPositions: Array<[number, number, number]> = [
-    [-4.45, 1.42, 0.6],
-    [-2.25, 1.92, 1.15],
-    [0, 2.35, 1.55],
-    [2.25, 1.92, 1.15],
-    [4.45, 1.42, 0.6],
-  ]
-  const mobilePositions: Array<[number, number, number]> = [
-    [-1.65, 3.65, -0.3],
-    [0, 3.35, 0.2],
-    [1.65, 3.65, -0.3],
-    [-0.95, 1.42, 1.25],
-    [0.95, 1.42, 1.25],
-  ]
-  const scales = mobile ? [0.62, 0.74, 0.62, 0.7, 0.7] : [0.72, 0.82, 0.92, 0.82, 0.72]
+  const desktopPositions: Record<GameId, [number, number, number]> = {
+    critters: [-5.15, 1.5, 0.35],
+    bubbles: [-3.4, 1.95, 0.95],
+    garden: [-1.55, 2.3, 1.35],
+    puzzle: [0.15, 2.48, 1.55],
+    post: [1.85, 2.3, 1.35],
+    atelier: [3.55, 1.93, 0.9],
+    treasure: [5.15, 1.48, 0.35],
+  }
+  const mobilePositions: Record<GameId, [number, number, number]> = {
+    critters: [-1.55, 4.4, -0.2],
+    puzzle: [0, 4.25, 0.1],
+    treasure: [1.55, 4.4, -0.2],
+    bubbles: [-1.3, 3.0, 0.55],
+    atelier: [1.3, 3.0, 0.55],
+    garden: [-0.85, 1.65, 1.25],
+    post: [0.85, 1.65, 1.25],
+  }
+  const desktopScales: Record<GameId, number> = {
+    critters: 0.62,
+    bubbles: 0.7,
+    garden: 0.78,
+    puzzle: 0.84,
+    post: 0.78,
+    atelier: 0.7,
+    treasure: 0.62,
+  }
+  const mobileScales: Record<GameId, number> = {
+    critters: 0.48,
+    puzzle: 0.52,
+    treasure: 0.48,
+    bubbles: 0.54,
+    atelier: 0.54,
+    garden: 0.6,
+    post: 0.6,
+  }
   return (
     <group>
       {GAMES.map((game, i) => (
@@ -1172,8 +1265,8 @@ function Pods({ mobile, badges, onSelect }: { mobile: boolean; badges: GameId[];
           key={game.id}
           game={game}
           index={i}
-          position={(mobile ? mobilePositions : desktopPositions)[i]}
-          scale={scales[i]}
+          position={(mobile ? mobilePositions : desktopPositions)[game.id]}
+          scale={(mobile ? mobileScales : desktopScales)[game.id]}
           mobile={mobile}
           complete={badges.includes(game.id)}
           onSelect={onSelect}
@@ -1552,9 +1645,11 @@ export function HubScene({
   onSelect: (id: GameId) => void
   onSecret: (kind: 'moon' | 'whale') => void
 }) {
-  const mobile = useMediaQuery('(max-width: 760px)')
+  // Seven pods need the roomier phone layout a little earlier than the
+  // original five-pod hub did, otherwise portrait tablets clip the outer pods.
+  const mobile = useMediaQuery('(max-width: 980px)')
   return (
-    <div className="hub-canvas">
+    <div className={`hub-canvas ${GAMES.length > 5 ? 'has-many-pods' : ''}`}>
       <Canvas
         shadows
         dpr={[1, 1.75]}

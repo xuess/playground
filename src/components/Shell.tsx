@@ -239,7 +239,7 @@ export function HubChrome({
           <span className="guide-name">{allDone ? '梦之岛大明星' : selected.name}</span>
           <p>
             {allDone
-              ? '五颗星星都亮啦！小岛正在为你放一场不会结束的烟花。'
+              ? '所有星星都亮啦！小岛正在为你放一场不会结束的烟花。'
               : tips[tip]}
           </p>
         </div>
@@ -300,7 +300,7 @@ export function AlbumModal({
           <div>
             <span className="eyebrow">MY LITTLE TREASURE</span>
             <h2 id="album-title">星星宝物袋</h2>
-            <p>{badges.length === GAMES.length ? '五颗星星全部点亮，你让整座小岛闪闪发光！' : `已经点亮 ${badges.length} 颗星星，还有 ${GAMES.length - badges.length} 颗等你发现。`}</p>
+            <p>{badges.length === GAMES.length ? '所有星星全部点亮，你让整座小岛闪闪发光！' : `已经点亮 ${badges.length} 颗星星，还有 ${GAMES.length - badges.length} 颗等你发现。`}</p>
           </div>
           <div className="album-star-meter" aria-hidden="true">
             {GAMES.map((game, i) => (

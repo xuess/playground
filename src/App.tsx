@@ -14,6 +14,8 @@ const BubblesGame = lazy(() => import('./games/BubblesGame').then((m) => ({ defa
 const PuzzleGame = lazy(() => import('./games/PuzzleGame').then((m) => ({ default: m.PuzzleGame })))
 const AtelierGame = lazy(() => import('./games/AtelierGame').then((m) => ({ default: m.AtelierGame })))
 const TreasureGame = lazy(() => import('./games/TreasureGame').then((m) => ({ default: m.TreasureGame })))
+const GardenGame = lazy(() => import('./games/GardenGame').then((m) => ({ default: m.GardenGame })))
+const PostGame = lazy(() => import('./games/PostGame').then((m) => ({ default: m.PostGame })))
 
 type RewardState = { id: GameId; isNew: boolean } | null
 
@@ -108,6 +110,8 @@ export default function App() {
       void import('./games/PuzzleGame').catch(() => {})
       void import('./games/AtelierGame').catch(() => {})
       void import('./games/TreasureGame').catch(() => {})
+      void import('./games/GardenGame').catch(() => {})
+      void import('./games/PostGame').catch(() => {})
     }, 1200)
     return () => window.clearTimeout(timer)
   }, [entered])
@@ -241,6 +245,8 @@ export default function App() {
               {activeGame === 'puzzle' && <PuzzleGame {...gameProps} />}
               {activeGame === 'atelier' && <AtelierGame {...gameProps} />}
               {activeGame === 'treasure' && <TreasureGame {...gameProps} />}
+              {activeGame === 'garden' && <GardenGame {...gameProps} />}
+              {activeGame === 'post' && <PostGame {...gameProps} />}
             </Suspense>
           </DreamErrorBoundary>
         </div>

@@ -364,6 +364,29 @@ class DreamAudio {
     this.note(72, { volume: 0.04, duration: 0.18, release: 0.3, delay: 0.18, type: 'sine' })
   }
 
+  water() {
+    this.noiseSweep(900, 300, 0.32, 0.02)
+    this.note(72, { volume: 0.04, duration: 0.2, release: 0.35, type: 'sine', send: 0.5 })
+    this.note(76, { volume: 0.03, duration: 0.24, release: 0.4, delay: 0.06, type: 'triangle', send: 0.5 })
+  }
+
+  sun() {
+    this.sparkle([72, 76, 79, 84], { volume: 0.032, duration: 0.42 })
+    this.note(60, { volume: 0.03, duration: 0.5, release: 0.6, type: 'sine', send: 0.4 })
+  }
+
+  whisper() {
+    this.noiseSweep(420, 1200, 0.65, 0.012)
+    this.note(69, { volume: 0.022, duration: 0.6, release: 0.8, type: 'sine', send: 0.7 })
+    this.note(74, { volume: 0.018, duration: 0.55, release: 0.8, delay: 0.12, type: 'sine', send: 0.7 })
+  }
+
+  bloom() {
+    this.sparkle([76, 79, 84, 88, 91, 96], { volume: 0.038, duration: 0.45 })
+    this.note(60, { volume: 0.05, duration: 0.6, release: 0.9, type: 'triangle', send: 0.35 })
+    this.note(67, { volume: 0.04, duration: 0.55, release: 0.8, delay: 0.08, type: 'sine', send: 0.5 })
+  }
+
   stamp() {
     this.note(79, { volume: 0.04, duration: 0.16, release: 0.35, type: 'sine' })
     this.note(86, { volume: 0.025, duration: 0.12, release: 0.28, type: 'triangle' })

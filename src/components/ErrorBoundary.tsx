@@ -52,6 +52,9 @@ export class DreamErrorBoundary extends Component<Props, State> {
             </button>
           )}
         </div>
+        <button type="button" className="dream-fallback-reload" onClick={() => window.location.reload()}>
+          刷新页面
+        </button>
       </div>
     )
   }

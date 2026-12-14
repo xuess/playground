@@ -1135,6 +1135,16 @@ figure {
   margin-top: 24px;
 }
 
+@media (min-width: 761px) {
+  /* With an odd number of islands the last sticker sits in the middle of
+     the row instead of leaving an awkward empty column. */
+  .album-sticker:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 7px);
+    justify-self: center;
+  }
+}
+
 .album-sticker {
   position: relative;
   display: grid;
@@ -8268,4 +8278,2276 @@ figure {
   .hub-secret-toast p {
     font-size: 10px;
   }
+}
+
+/* ==================================================================
+   云芽花园 · Cloud Bud Garden
+   ================================================================== */
+
+.garden-game {
+  background: #dff5e4;
+}
+
+.garden-world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+
+.garden-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 54% 32% at 72% 15%, rgba(255, 247, 196, 0.85), transparent 68%),
+    radial-gradient(ellipse 60% 34% at 20% 26%, rgba(255, 222, 236, 0.6), transparent 72%),
+    linear-gradient(180deg, #9ed9fb 0%, #cdeeff 26%, #ffe7ef 54%, #f7ffdc 100%);
+}
+
+.garden-sun {
+  position: absolute;
+  top: 8%;
+  right: 11%;
+  width: clamp(80px, 9vw, 150px);
+  height: clamp(80px, 9vw, 150px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #fffbe0, #ffe38f 58%, #ffc95e);
+  box-shadow: 0 0 50px rgba(255, 225, 132, 0.72), 0 0 120px rgba(255, 215, 110, 0.35);
+}
+
+.garden-cloud {
+  position: absolute;
+  width: 160px;
+  height: 48px;
+  border-radius: 999px;
+  background: rgba(255, 251, 246, 0.78);
+  box-shadow: 40px 10px 0 -8px rgba(255, 251, 246, 0.68), -38px 12px 0 -12px rgba(255, 251, 246, 0.6);
+  filter: blur(1px);
+  animation: gardenCloudDrift 18s ease-in-out infinite alternate;
+}
+
+.garden-cloud.cloud-a {
+  top: 16%;
+  left: 6%;
+  transform: scale(0.9);
+}
+
+.garden-cloud.cloud-b {
+  top: 27%;
+  right: 4%;
+  width: 120px;
+  animation-delay: -6s;
+  opacity: 0.72;
+}
+
+.garden-cloud.cloud-c {
+  top: 7%;
+  left: 38%;
+  width: 105px;
+  animation-delay: -11s;
+  opacity: 0.5;
+}
+
+.garden-hill {
+  position: absolute;
+  bottom: -28%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #b4e8ab, #7fcb86);
+  box-shadow: 0 -10px 30px rgba(85, 158, 99, 0.12);
+}
+
+.garden-hill.hill-a {
+  left: -12%;
+  width: 78%;
+  height: 52%;
+  transform: rotate(-4deg);
+}
+
+.garden-hill.hill-b {
+  right: -14%;
+  width: 82%;
+  height: 47%;
+  background: linear-gradient(180deg, #99df9d, #6fc47d);
+  transform: rotate(5deg);
+}
+
+.garden-rainbow {
+  position: absolute;
+  left: 18%;
+  bottom: 12%;
+  width: 64%;
+  height: 48%;
+  border-radius: 50%;
+  border: 12px solid transparent;
+  border-top-color: rgba(255, 152, 190, 0.3);
+  border-right-color: rgba(255, 209, 110, 0.24);
+  border-left-color: rgba(140, 198, 255, 0.22);
+  filter: blur(1px);
+  transform: rotate(-6deg);
+}
+
+.garden-motes span {
+  position: absolute;
+  color: rgba(255, 255, 221, 0.78);
+  animation: gardenMote 5s ease-in-out infinite;
+}
+
+@keyframes gardenCloudDrift {
+  from { transform: translateX(-10px); }
+  to { transform: translateX(18px); }
+}
+
+@keyframes gardenMote {
+  0%, 100% { opacity: 0.2; transform: translateY(0) scale(0.8); }
+  50% { opacity: 0.85; transform: translateY(-14px) scale(1.1); }
+}
+
+/* HUD ------------------------------------------------------------------ */
+
+.garden-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.garden-quest-card,
+.garden-shelf-card {
+  position: absolute;
+  top: calc(82px + var(--safe-top));
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 251, 242, 0.76);
+  box-shadow: 0 14px 34px rgba(81, 131, 88, 0.13), 0 2px 0 rgba(255, 255, 255, 0.5) inset;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #51604a;
+}
+
+.garden-quest-card {
+  left: 20px;
+  width: min(360px, 34vw);
+  padding: 13px 15px 12px;
+}
+
+.garden-quest-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.garden-quest-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #e9ffd8, #b7eb9e);
+  box-shadow: 0 3px 0 rgba(94, 148, 75, 0.12);
+  font-size: 23px;
+}
+
+.garden-quest-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.garden-quest-card .eyebrow {
+  color: #8aa47c;
+  font-size: 8px;
+}
+
+.garden-quest-head strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  color: #496441;
+  letter-spacing: 0.03em;
+}
+
+.garden-quest-count {
+  margin-left: auto;
+  font-family: var(--font-round);
+  font-size: 25px;
+  color: #6ca85b;
+}
+
+.garden-quest-count small {
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.garden-progress {
+  position: relative;
+  height: 8px;
+  margin-top: 11px;
+  border-radius: 999px;
+  background: rgba(136, 169, 123, 0.2);
+  overflow: visible;
+}
+
+.garden-progress > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8bd276, #f1cf69);
+  box-shadow: 0 0 12px rgba(143, 212, 110, 0.4);
+  transition: width 0.55s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.garden-progress b {
+  position: absolute;
+  top: 50%;
+  color: #d8dfca;
+  transform: translate(-50%, -50%);
+  transition: color 0.3s ease, filter 0.3s ease;
+}
+
+.garden-progress b.is-lit {
+  color: #f3bf4e;
+  filter: drop-shadow(0 0 5px rgba(243, 191, 78, 0.6));
+}
+
+.garden-quest-card > p {
+  margin-top: 9px;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #89947e;
+}
+
+.garden-shelf-card {
+  right: 20px;
+  width: min(310px, 28vw);
+  padding: 11px 13px 10px;
+}
+
+.garden-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-round);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #74866b;
+}
+
+.garden-shelf-head strong {
+  font-size: 14px;
+  color: #6fa75e;
+}
+
+.garden-shelf-row {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.garden-shelf-row .garden-flower {
+  flex: 0 0 auto;
+}
+
+.garden-shelf-empty {
+  font-size: 9px;
+  color: #a0ab94;
+}
+
+.garden-shelf-card small {
+  display: block;
+  margin-top: 4px;
+  font-size: 7.5px;
+  color: #a3ae98;
+}
+
+/* Pots and flowers ----------------------------------------------------- */
+
+.garden-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 120px;
+  z-index: 12;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 4vw, 64px);
+  padding: 0 18px;
+}
+
+.garden-pot {
+  --pot-h: clamp(62px, 9vh, 92px);
+  position: relative;
+  width: clamp(170px, 18vw, 250px);
+  height: clamp(290px, 42vh, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.garden-pot:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 8px;
+  border-radius: 30px;
+}
+
+.garden-need,
+.garden-bloom-name {
+  position: absolute;
+  left: 50%;
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 253, 244, 0.9);
+  box-shadow: 0 6px 18px rgba(80, 123, 83, 0.15);
+  color: #6c7b60;
+  font-family: var(--font-round);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.garden-need {
+  bottom: calc(var(--pot-h) + 7px);
+  margin-left: 42px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  animation: gardenNeedFloat 3.2s ease-in-out infinite;
+}
+
+.garden-need b {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.garden-need > span {
+  display: none;
+}
+
+.garden-bloom-name {
+  top: 2px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  color: #97701f;
+  background: linear-gradient(160deg, #fffbe3, #ffefb8);
+}
+
+@keyframes gardenNeedFloat {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -5px); }
+}
+
+.garden-plant {
+  position: absolute;
+  bottom: calc(var(--pot-h) - 6px);
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  height: 300px;
+  pointer-events: none;
+}
+
+.garden-seed {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 34px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #a9754c, #71452f);
+  box-shadow: 0 3px 5px rgba(60, 40, 24, 0.3);
+  transform: translateX(-50%);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.garden-stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 12px;
+  height: 0;
+  border-radius: 7px;
+  transform: translateX(-50%);
+  transition: height 0.75s cubic-bezier(0.2, 0.8, 0.3, 1);
+  box-shadow: 3px 0 0 rgba(255, 255, 255, 0.2) inset;
+}
+
+.garden-leaf {
+  position: absolute;
+  bottom: 28%;
+  width: 68px;
+  height: 35px;
+  opacity: 0;
+  border-radius: 100% 0 100% 0;
+  transform-origin: right center;
+  transition: opacity 0.45s ease, transform 0.6s ease;
+  filter: drop-shadow(0 3px 3px rgba(54, 106, 67, 0.12));
+}
+
+.garden-leaf.leaf-left {
+  left: calc(50% - 54px);
+  transform: rotate(18deg) scale(0.4);
+}
+
+.garden-leaf.leaf-right {
+  right: calc(50% - 54px);
+  transform: rotate(-18deg) scale(0.4) scaleX(-1);
+}
+
+.garden-bud {
+  position: absolute;
+  bottom: 42%;
+  left: 50%;
+  width: 54px;
+  height: 65px;
+  border-radius: 52% 52% 45% 45%;
+  background: radial-gradient(circle at 38% 30%, var(--bud), var(--bud-deep) 82%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25) inset, 0 8px 16px rgba(67, 107, 71, 0.14);
+  opacity: 0;
+  transform: translateX(-50%) scale(0.25);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 1.2, 0.3, 1);
+}
+
+.garden-plant .garden-flower {
+  position: absolute;
+  bottom: 46%;
+  left: 50%;
+  width: clamp(126px, 11vw, 166px);
+  height: clamp(126px, 11vw, 166px);
+  transform: translateX(-50%) scale(0.15);
+  opacity: 0;
+}
+
+.garden-pot.stage-0 .garden-stem {
+  height: 0;
+}
+
+.garden-pot.stage-1 .garden-seed,
+.garden-pot.stage-2 .garden-seed,
+.garden-pot.stage-3 .garden-seed {
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(0.6);
+}
+
+.garden-pot.stage-1 .garden-stem {
+  height: 46%;
+}
+
+.garden-pot.stage-2 .garden-stem {
+  height: 68%;
+}
+
+.garden-pot.stage-3 .garden-stem {
+  height: 76%;
+}
+
+.garden-pot.stage-1 .garden-leaf,
+.garden-pot.stage-2 .garden-leaf,
+.garden-pot.stage-3 .garden-leaf {
+  opacity: 1;
+}
+
+.garden-pot.stage-2 .garden-leaf.leaf-left,
+.garden-pot.stage-3 .garden-leaf.leaf-left {
+  transform: rotate(18deg) scale(1);
+}
+
+.garden-pot.stage-2 .garden-leaf.leaf-right,
+.garden-pot.stage-3 .garden-leaf.leaf-right {
+  transform: rotate(-18deg) scale(1) scaleX(-1);
+}
+
+.garden-pot.stage-2 .garden-bud {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.garden-pot.stage-3 .garden-bud {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.55);
+}
+
+.garden-pot.stage-3 .garden-flower {
+  animation: gardenFlowerBloom 0.95s cubic-bezier(0.2, 1.25, 0.3, 1) forwards;
+}
+
+@keyframes gardenFlowerBloom {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.15) rotate(-16deg); }
+  62% { opacity: 1; transform: translateX(-50%) scale(1.08) rotate(4deg); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(0); }
+}
+
+.garden-pot-body {
+  position: relative;
+  z-index: 3;
+  width: 78%;
+  height: var(--pot-h);
+  border-radius: 9px 9px 34% 34% / 9px 9px 22% 22%;
+  background: linear-gradient(155deg, #f7c9a3, #df9b78 58%, #c67b60);
+  box-shadow: 0 12px 24px rgba(121, 78, 49, 0.2), 0 2px 0 rgba(255, 255, 255, 0.35) inset;
+}
+
+.garden-pot-rim {
+  position: absolute;
+  top: -12px;
+  left: -6%;
+  width: 112%;
+  height: 27px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ffd9b4, #df9b78 72%);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.34) inset;
+}
+
+.garden-pot-soil {
+  position: absolute;
+  top: -5px;
+  left: 10%;
+  width: 80%;
+  height: 18px;
+  border-radius: 50%;
+  background: #76503b;
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.1) inset, 0 3px 7px rgba(58, 36, 22, 0.25) inset;
+}
+
+.garden-pot:hover .garden-pot-body {
+  filter: brightness(1.04);
+}
+
+.garden-pot:hover .garden-need {
+  transform: translateX(-50%) translateY(-3px);
+}
+
+/* Flower art ----------------------------------------------------------- */
+
+.garden-flower {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(74, 91, 57, 0.13));
+}
+
+.garden-flower i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34%;
+  height: 47%;
+  border-radius: 52% 52% 42% 42%;
+  background: linear-gradient(180deg, var(--petal-light), var(--petal) 48%, var(--petal-deep));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16) inset, 0 3px 6px rgba(91, 68, 76, 0.08);
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) rotate(calc(var(--i) * 360deg / var(--n)));
+}
+
+.garden-flower.shape-1 i {
+  width: 30%;
+  height: 34%;
+  border-radius: 50%;
+  transform: translate(-50%, -118%) rotate(calc(var(--i) * 360deg / var(--n)));
+}
+
+.garden-flower.shape-2 i {
+  width: 27%;
+  height: 48%;
+  border-radius: 48% 8% 48% 8%;
+  clip-path: polygon(50% 0%, 64% 35%, 100% 50%, 64% 65%, 50% 100%, 36% 65%, 0% 50%, 36% 35%);
+}
+
+.garden-flower > b {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fffbe2, var(--center) 62%, #eeb74d);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.32) inset, 0 2px 5px rgba(130, 88, 31, 0.18);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.garden-flower.is-mini {
+  width: 36px;
+  height: 36px;
+  filter: none;
+}
+
+.garden-flower.is-mini i {
+  width: 34%;
+  height: 46%;
+}
+
+.garden-flower.is-blooming {
+  animation: gardenFlowerSway 4.5s ease-in-out infinite;
+}
+
+@keyframes gardenFlowerSway {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 2deg; }
+}
+
+/* Care effects --------------------------------------------------------- */
+
+.garden-care-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.garden-care-fx.is-water i {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  font-size: 16px;
+  animation: gardenDrop 0.9s ease-in forwards;
+}
+
+.garden-care-fx.is-water i:nth-child(2) {
+  left: 40%;
+  font-size: 12px;
+  animation-delay: 0.08s;
+}
+
+.garden-care-fx.is-water i:nth-child(3) {
+  left: 60%;
+  font-size: 13px;
+  animation-delay: 0.16s;
+}
+
+@keyframes gardenDrop {
+  from { opacity: 0; transform: translate(-50%, -6px) scale(0.6); }
+  25% { opacity: 1; }
+  to { opacity: 0; transform: translate(-50%, 120px) scale(1); }
+}
+
+.garden-care-fx.is-sun .garden-sunbeam {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 231, 133, 0.8), rgba(255, 216, 98, 0.18) 48%, transparent 70%);
+  transform: translateX(-50%);
+  animation: gardenSunbeam 1s ease-out forwards;
+}
+
+@keyframes gardenSunbeam {
+  from { opacity: 0; transform: translateX(-50%) scale(0.4); }
+  45% { opacity: 1; }
+  to { opacity: 0; transform: translateX(-50%) scale(1.25); }
+}
+
+.garden-care-fx.is-whisper i {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  color: #efc4ec;
+  font-size: 17px;
+  text-shadow: 0 0 10px rgba(255, 217, 247, 0.7);
+  animation: gardenWhisper 1.1s ease-out forwards;
+}
+
+.garden-care-fx.is-whisper i:nth-child(2) {
+  left: 38%;
+  font-size: 21px;
+  animation-delay: 0.1s;
+}
+
+.garden-care-fx.is-whisper i:nth-child(3) {
+  left: 62%;
+  font-size: 14px;
+  animation-delay: 0.2s;
+}
+
+@keyframes gardenWhisper {
+  from { opacity: 0; transform: translate(-50%, 10px) scale(0.6); }
+  35% { opacity: 1; }
+  to { opacity: 0; transform: translate(-50%, -70px) scale(1.1) rotate(10deg); }
+}
+
+.garden-bump {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: gardenPotShake 0.45s ease-in-out;
+}
+
+@keyframes gardenPotShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-1.5deg); }
+  45% { transform: translateX(6px) rotate(1.2deg); }
+  70% { transform: translateX(-3px); }
+}
+
+/* Dock / message ------------------------------------------------------- */
+
+.garden-tool-dock {
+  position: absolute;
+  z-index: 22;
+  left: 50%;
+  bottom: calc(14px + var(--safe-bottom));
+  width: min(720px, 94vw);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 16px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 251, 242, 0.88);
+  box-shadow: 0 16px 38px rgba(73, 121, 73, 0.16), 0 2px 0 rgba(255, 255, 255, 0.55) inset;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transform: translateX(-50%);
+}
+
+.garden-dock-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.garden-dock-copy .eyebrow {
+  color: #9aa88d;
+  font-size: 7.5px;
+}
+
+.garden-dock-copy strong {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  color: #5c7053;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.garden-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.garden-tool {
+  min-width: 82px;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 9px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: rgba(255, 255, 255, 0.34);
+  color: #7f8a74;
+  font-family: var(--font-display);
+  font-size: 10px;
+  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.garden-tool:hover {
+  background: rgba(255, 255, 255, 0.68);
+  transform: translateY(-1px);
+}
+
+.garden-tool.is-active {
+  border-color: color-mix(in srgb, var(--care-color) 58%, white);
+  background: linear-gradient(150deg, #fffef6, color-mix(in srgb, var(--care-color) 22%, white));
+  color: color-mix(in srgb, var(--care-color) 62%, #5d5a50);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--care-color) 16%, transparent), 0 8px 18px rgba(93, 112, 80, 0.12);
+  transform: translateY(-2px);
+}
+
+.garden-tool.is-hinting {
+  animation: gardenToolHint 0.7s ease-in-out infinite;
+}
+
+@keyframes gardenToolHint {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 213, 106, 0); }
+  50% { box-shadow: 0 0 0 5px rgba(255, 213, 106, 0.28), 0 0 20px rgba(255, 209, 92, 0.3); }
+}
+
+.garden-tool-icon {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.garden-message {
+  position: absolute;
+  z-index: 21;
+  left: 50%;
+  bottom: calc(86px + var(--safe-bottom));
+  max-width: min(760px, 92vw);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(55, 78, 53, 0.62);
+  color: #fffdf2;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  transform: translateX(-50%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(43, 66, 43, 0.16);
+}
+
+.garden-message > span:first-child {
+  flex: 0 0 auto;
+  font-size: 14px;
+}
+
+/* Finale --------------------------------------------------------------- */
+
+.garden-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 24px 40px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 250, 205, 0.5), transparent 42%),
+    rgba(241, 255, 232, 0.86);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  text-align: center;
+  animation: postFinaleIn 0.55s ease both;
+}
+
+.garden-finale-glow {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  width: min(640px, 80vw);
+  height: min(640px, 80vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 239, 154, 0.45), transparent 64%);
+  transform: translate(-50%, -50%);
+  animation: finaleGlow 4s ease-in-out infinite;
+}
+
+.garden-finale .eyebrow {
+  color: #89a67a;
+}
+
+.garden-finale h2 {
+  position: relative;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #4d7047;
+}
+
+.garden-finale p {
+  position: relative;
+  max-width: 44ch;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: #78906f;
+}
+
+.garden-finale-flowers {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 22px);
+  margin-top: 18px;
+}
+
+.garden-finale-flowers .garden-flower {
+  width: clamp(74px, 9vw, 118px);
+  height: clamp(74px, 9vw, 118px);
+  animation: gardenFinaleFlower 3.6s ease-in-out infinite;
+}
+
+.garden-finale-flowers .garden-flower:nth-child(2) {
+  animation-delay: -1.2s;
+}
+
+.garden-finale-flowers .garden-flower:nth-child(3) {
+  animation-delay: -2.4s;
+}
+
+@keyframes gardenFinaleFlower {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+@media (max-width: 760px) {
+  .garden-quest-card {
+    top: calc(68px + var(--safe-top));
+    left: 10px;
+    width: 218px;
+    padding: 9px 10px;
+  }
+
+  .garden-quest-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+
+  .garden-quest-head strong {
+    font-size: 13px;
+  }
+
+  .garden-quest-card .eyebrow {
+    font-size: 6.5px;
+  }
+
+  .garden-quest-count {
+    font-size: 19px;
+  }
+
+  .garden-quest-card > p {
+    display: none;
+  }
+
+  .garden-shelf-card {
+    top: calc(68px + var(--safe-top));
+    right: 10px;
+    width: 132px;
+    padding: 8px 9px;
+  }
+
+  .garden-shelf-head {
+    font-size: 8px;
+  }
+
+  .garden-shelf-row {
+    min-height: 28px;
+  }
+
+  .garden-shelf-row .garden-flower.is-mini {
+    width: 25px;
+    height: 25px;
+  }
+
+  .garden-shelf-card small {
+    display: none;
+  }
+
+  .garden-shelf-empty {
+    font-size: 7.5px;
+  }
+
+  .garden-stage {
+    bottom: 108px;
+    gap: 0;
+    padding: 0 4px;
+  }
+
+  .garden-pot {
+    --pot-h: 58px;
+    width: 32vw;
+    height: 280px;
+  }
+
+  .garden-plant {
+    bottom: calc(var(--pot-h) - 6px);
+    height: 220px;
+  }
+
+  .garden-pot-body {
+    height: var(--pot-h);
+    width: 82%;
+  }
+
+  .garden-pot-rim {
+    height: 20px;
+    top: -9px;
+  }
+
+  .garden-pot-soil {
+    height: 13px;
+    top: -4px;
+  }
+
+  .garden-need {
+    bottom: calc(var(--pot-h) + 5px);
+    margin-left: 27px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+
+  .garden-need b {
+    font-size: 16px;
+  }
+
+  .garden-bloom-name {
+    top: 0;
+    bottom: auto;
+    max-width: 96%;
+    padding: 3px 7px;
+    font-size: 8px;
+    gap: 3px;
+  }
+
+  .garden-leaf {
+    width: 42px;
+    height: 22px;
+  }
+
+  .garden-leaf.leaf-left {
+    left: calc(50% - 41px);
+  }
+
+  .garden-leaf.leaf-right {
+    right: calc(50% - 41px);
+  }
+
+  .garden-bud {
+    width: 32px;
+    height: 40px;
+  }
+
+  .garden-plant .garden-flower {
+    width: 100px;
+    height: 100px;
+  }
+
+  .garden-tool-dock {
+    bottom: calc(8px + var(--safe-bottom));
+    width: 96vw;
+    padding: 5px;
+    gap: 4px;
+    border-radius: 18px;
+  }
+
+  .garden-dock-copy {
+    display: none;
+  }
+
+  .garden-tools {
+    flex: 1;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .garden-tool {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 3px 4px;
+    font-size: 8.5px;
+  }
+
+  .garden-tool-icon {
+    font-size: 18px;
+  }
+
+  .garden-message {
+    bottom: calc(70px + var(--safe-bottom));
+    max-width: 94vw;
+    padding: 6px 10px;
+    font-size: 8.5px;
+  }
+
+  .garden-finale {
+    padding-top: 74px;
+  }
+
+  .garden-finale h2 {
+    font-size: 32px;
+  }
+
+  .garden-finale p {
+    font-size: 10px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 761px) {
+  .garden-stage {
+    bottom: 104px;
+  }
+
+  .garden-pot {
+    height: 300px;
+  }
+
+  .garden-plant {
+    height: 200px;
+  }
+
+  .garden-tool-dock {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .garden-tool {
+    min-height: 44px;
+  }
+
+  .garden-message {
+    bottom: 74px;
+  }
+}
+
+/* ==================================================================
+   星星小邮局 · Starlight Post Office
+   ================================================================== */
+
+.post-game {
+  color: #fbf4ff;
+  background: #2c2d59;
+}
+
+.post-world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+
+.post-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 52% 34% at 78% 18%, rgba(255, 210, 145, 0.32), transparent 68%),
+    linear-gradient(180deg, #252b58 0%, #4c4377 28%, #a1749a 56%, #e9a989 78%, #ffdfb5 100%);
+}
+
+.post-sun {
+  position: absolute;
+  top: 10%;
+  right: 9%;
+  width: clamp(78px, 8vw, 126px);
+  height: clamp(78px, 8vw, 126px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fffce8, #ffe7ad 58%, #ffc873);
+  box-shadow: 0 0 40px rgba(255, 223, 152, 0.65), 0 0 110px rgba(255, 210, 120, 0.26);
+}
+
+.post-cloud {
+  position: absolute;
+  width: 150px;
+  height: 42px;
+  border-radius: 999px;
+  background: rgba(255, 248, 239, 0.3);
+  box-shadow: 36px 8px 0 -10px rgba(255, 248, 239, 0.26), -34px 10px 0 -12px rgba(255, 248, 239, 0.22);
+  filter: blur(1px);
+  animation: postCloudDrift 20s ease-in-out infinite alternate;
+}
+
+.post-cloud.cloud-a { top: 17%; left: 5%; }
+.post-cloud.cloud-b { top: 28%; right: 5%; width: 112px; animation-delay: -7s; opacity: 0.7; }
+.post-cloud.cloud-c { top: 8%; left: 42%; width: 90px; animation-delay: -12s; opacity: 0.45; }
+
+@keyframes postCloudDrift {
+  from { transform: translateX(-12px); }
+  to { transform: translateX(20px); }
+}
+
+.post-stars span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff4d0;
+  animation: postStarTwinkle 3.8s ease-in-out infinite;
+}
+
+@keyframes postStarTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50% { opacity: 0.9; transform: scale(1.2); }
+}
+
+.post-hill {
+  position: absolute;
+  bottom: -32%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #5f9b83, #3d7466);
+  opacity: 0.82;
+}
+
+.post-hill.hill-a {
+  left: -16%;
+  width: 82%;
+  height: 46%;
+  transform: rotate(-4deg);
+}
+
+.post-hill.hill-b {
+  right: -18%;
+  width: 86%;
+  height: 42%;
+  background: linear-gradient(180deg, #4f8e7e, #36695f);
+  transform: rotate(4deg);
+}
+
+/* HUD ------------------------------------------------------------------ */
+
+.post-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.post-quest-card,
+.post-rule-card {
+  position: absolute;
+  top: calc(82px + var(--safe-top));
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(34, 29, 61, 0.56);
+  box-shadow: 0 16px 36px rgba(23, 17, 47, 0.24), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  color: #fff6e7;
+}
+
+.post-quest-card {
+  left: 20px;
+  width: min(360px, 34vw);
+  padding: 13px 15px 11px;
+}
+
+.post-quest-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.post-quest-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ffe9b9, #ffc578);
+  box-shadow: 0 3px 0 rgba(109, 66, 21, 0.18);
+  font-size: 23px;
+}
+
+.post-quest-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.post-quest-card .eyebrow,
+.post-rule-card .eyebrow {
+  color: rgba(255, 224, 171, 0.72);
+  font-size: 7.5px;
+}
+
+.post-quest-head strong,
+.post-rule-head strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #fff5e3;
+}
+
+.post-count {
+  margin-left: auto;
+  font-family: var(--font-round);
+  font-size: 25px;
+  color: #ffe08f;
+}
+
+.post-count small {
+  font-size: 11px;
+  opacity: 0.62;
+}
+
+.post-progress {
+  height: 7px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.post-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffd37e, #ffeec2);
+  box-shadow: 0 0 12px rgba(255, 210, 116, 0.45);
+  transition: width 0.5s ease;
+}
+
+.post-stamp-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.post-stamp-row span {
+  color: rgba(255, 244, 218, 0.18);
+}
+
+.post-stamp-row span.is-lit {
+  color: #ffe08f;
+  filter: drop-shadow(0 0 5px rgba(255, 216, 121, 0.55));
+}
+
+.post-quest-card > p {
+  margin-top: 8px;
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(255, 239, 215, 0.55);
+}
+
+.post-rule-card {
+  right: 20px;
+  width: min(320px, 30vw);
+  padding: 13px 15px 12px;
+  pointer-events: auto;
+}
+
+.post-rule-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.post-owl {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff4d8, #e8bd7f 70%, #c98c4c);
+  box-shadow: 0 3px 0 rgba(99, 59, 22, 0.16);
+  font-size: 23px;
+}
+
+.post-rule-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.post-rule-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 9px;
+}
+
+.post-rule-tabs span {
+  flex: 1;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 244, 224, 0.46);
+  font-family: var(--font-round);
+  font-size: 8px;
+  text-align: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.post-rule-tabs span.is-active {
+  background: rgba(255, 218, 140, 0.22);
+  color: #ffe3a2;
+}
+
+.post-rule-tabs span.is-done {
+  color: rgba(255, 228, 170, 0.78);
+}
+
+.post-rule-card > p {
+  margin-top: 7px;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(255, 243, 224, 0.62);
+}
+
+.post-hint-button {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 8px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 228, 164, 0.3);
+  background: rgba(255, 225, 164, 0.12);
+  color: #ffe3a2;
+  font-family: var(--font-display);
+  font-size: 10px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.post-hint-button:hover:not(:disabled) {
+  background: rgba(255, 225, 164, 0.2);
+  transform: translateY(-1px);
+}
+
+.post-hint-button:disabled {
+  opacity: 0.35;
+}
+
+/* Mailboxes ------------------------------------------------------------ */
+
+.post-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.post-mailboxes {
+  position: absolute;
+  top: 33%;
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(18px, 4.6vw, 72px);
+  width: min(960px, 88vw);
+  transform: translateX(-50%);
+}
+
+.post-mailbox {
+  position: relative;
+  width: clamp(148px, 14.5vw, 206px);
+  height: clamp(190px, 25vh, 260px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.post-mailbox:hover .post-mailbox-art {
+  transform: translateY(-3px);
+}
+
+.post-mailbox.is-ready .post-mailbox-art {
+  animation: postMailboxReady 3.4s ease-in-out infinite;
+}
+
+.post-mailbox-art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: transform 0.2s ease;
+}
+
+.post-mailbox-art.is-bumping {
+  animation: postMailboxShake 0.45s ease-in-out;
+}
+
+.post-mailbox.is-hinted .post-mailbox-art {
+  animation: postMailboxHint 1s ease-in-out infinite;
+}
+
+@keyframes postMailboxReady {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes postMailboxHint {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 227, 157, 0)); transform: translateY(0) scale(1); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 220, 137, 0.8)); transform: translateY(-4px) scale(1.03); }
+}
+
+@keyframes postMailboxShake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-7px) rotate(-1.5deg); }
+  45% { transform: translateX(6px) rotate(1.4deg); }
+  70% { transform: translateX(-2px); }
+}
+
+.post-mailbox-roof {
+  position: relative;
+  z-index: 2;
+  width: 98%;
+  height: 30px;
+  border-radius: 50% 50% 9px 9px / 80% 80% 9px 9px;
+  background: linear-gradient(180deg, #fff6e2, color-mix(in srgb, var(--box-color) 52%, #fff5e3));
+  box-shadow: 0 4px 0 rgba(123, 79, 43, 0.12);
+}
+
+.post-mailbox-body {
+  position: relative;
+  z-index: 1;
+  width: 86%;
+  height: 66%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 10px 10px 16px 16px;
+  border: 3px solid rgba(255, 251, 239, 0.8);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--box-color) 72%, white), var(--box-color));
+  box-shadow: 0 14px 24px rgba(36, 24, 55, 0.18), 0 2px 0 rgba(255, 255, 255, 0.4) inset;
+  overflow: hidden;
+}
+
+.post-mailbox-slot {
+  position: absolute;
+  top: 13%;
+  left: 18%;
+  width: 64%;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(47, 34, 54, 0.66);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.16) inset;
+}
+
+.post-mailbox-mark {
+  margin-top: 7px;
+  color: var(--box-ink);
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.4vw, 48px);
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+
+.post-mailbox-label {
+  margin-bottom: 9px;
+  font-family: var(--font-round);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: color-mix(in srgb, var(--box-ink) 84%, #3c2b2b);
+}
+
+.post-mailbox-flag {
+  position: absolute;
+  z-index: 3;
+  top: 20%;
+  right: 2%;
+  width: 22px;
+  height: 48px;
+}
+
+.post-mailbox-flag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 9px;
+  width: 3px;
+  height: 100%;
+  border-radius: 3px;
+  background: #8a6a58;
+}
+
+.post-mailbox-flag::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 11px;
+  width: 24px;
+  height: 15px;
+  border-radius: 0 5px 5px 0;
+  background: linear-gradient(135deg, #ffadc5, #e66f9a);
+  box-shadow: 0 2px 4px rgba(92, 45, 61, 0.2);
+  transform-origin: left center;
+  animation: postFlagWave 3.2s ease-in-out infinite;
+}
+
+@keyframes postFlagWave {
+  0%, 100% { transform: skewY(0deg); }
+  50% { transform: skewY(-5deg); }
+}
+
+/* Counter and letters -------------------------------------------------- */
+
+.post-counter {
+  position: absolute;
+  left: 50%;
+  bottom: calc(20px + var(--safe-bottom));
+  width: min(920px, 92vw);
+  padding: 8px 16px 12px;
+  border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.5), transparent 46%),
+    linear-gradient(180deg, #fff8e8, #ffe8c4);
+  box-shadow: 0 18px 42px rgba(50, 31, 59, 0.22), 0 2px 0 rgba(255, 255, 255, 0.6) inset;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.post-counter-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 22px;
+  color: #7a522b;
+}
+
+.post-counter-top > span {
+  font-size: 15px;
+}
+
+.post-counter-top strong {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.post-counter-top small {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(143, 97, 48, 0.09);
+  font-size: 8px;
+  color: #9b7444;
+}
+
+.post-tray {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 2.6vw, 32px);
+  min-height: 138px;
+  padding-top: 7px;
+}
+
+.post-tray-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 118px;
+  color: #a78659;
+  font-size: 10px;
+}
+
+.post-letter {
+  width: clamp(104px, 10vw, 142px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #956d42;
+  cursor: grab;
+  transform: rotate(calc((var(--i) - 1) * 2.2deg));
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1.1), filter 0.2s ease;
+}
+
+.post-letter:active {
+  cursor: grabbing;
+}
+
+.post-letter:hover {
+  transform: translateY(-4px) rotate(calc((var(--i) - 1) * 1.2deg));
+}
+
+.post-letter.is-picked {
+  z-index: 4;
+  transform: translateY(-15px) rotate(0deg) scale(1.04);
+  filter: drop-shadow(0 12px 18px rgba(116, 76, 36, 0.2));
+}
+
+.post-letter-envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.42;
+  border-radius: 9px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(160deg, #fffdF5, #ffedcd);
+  box-shadow: 0 7px 12px rgba(113, 73, 33, 0.16), 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+  overflow: hidden;
+}
+
+.post-letter-envelope::before {
+  content: '';
+  position: absolute;
+  top: -38%;
+  left: -14%;
+  width: 128%;
+  height: 96%;
+  background: linear-gradient(180deg, rgba(255, 240, 202, 0.94), rgba(255, 222, 173, 0.72));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: rotate(180deg);
+}
+
+.post-letter-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+}
+
+.post-color-seal {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 22px;
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.4) inset, 0 3px 6px rgba(82, 48, 19, 0.16);
+}
+
+.post-shape-seal {
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+.post-count-stars {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  color: #b88129;
+  font-size: 23px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.post-count-stars i {
+  font-style: normal;
+}
+
+.post-letter small {
+  max-width: 100%;
+  font-family: var(--font-round);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  color: #98764e;
+  text-align: center;
+}
+
+/* Message, round banner and finale ------------------------------------ */
+
+.post-message {
+  position: absolute;
+  z-index: 18;
+  left: 50%;
+  bottom: calc(222px + var(--safe-bottom));
+  width: max-content;
+  max-width: min(780px, 92vw);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 227, 172, 0.24);
+  background: rgba(40, 31, 62, 0.66);
+  color: #fff4df;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  transform: translateX(-50%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(30, 20, 48, 0.2);
+}
+
+.post-message > span:first-child {
+  flex: 0 0 auto;
+  font-size: 14px;
+}
+
+.post-round-banner {
+  position: absolute;
+  z-index: 24;
+  left: 50%;
+  top: 45%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 237, 185, 0.45);
+  background: linear-gradient(135deg, #fff3d2, #ffd78f);
+  color: #8b5c23;
+  font-family: var(--font-display);
+  font-size: 17px;
+  box-shadow: 0 16px 38px rgba(42, 26, 48, 0.28);
+  transform: translate(-50%, -50%);
+  animation: postBannerIn 0.4s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+
+@keyframes postBannerIn {
+  from { opacity: 0; transform: translate(-50%, -40%) scale(0.86); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.post-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 24px 40px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 226, 160, 0.24), transparent 44%),
+    rgba(30, 25, 55, 0.78);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  text-align: center;
+  animation: postFinaleIn 0.55s ease both;
+}
+
+.post-finale-glow {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: min(660px, 78vw);
+  height: min(660px, 78vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 144, 0.32), transparent 64%);
+  transform: translate(-50%, -50%);
+  animation: finaleGlow 4s ease-in-out infinite;
+}
+
+.post-finale .eyebrow {
+  position: relative;
+  color: rgba(255, 229, 168, 0.8);
+}
+
+.post-finale h2 {
+  position: relative;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #fff2d2;
+}
+
+.post-finale p {
+  position: relative;
+  max-width: 44ch;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: rgba(255, 241, 220, 0.68);
+}
+
+.post-finale-stamps {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, 1.2vw, 9px);
+  margin-top: 18px;
+}
+
+.post-finale-stamps span {
+  width: clamp(34px, 4vw, 54px);
+  height: clamp(34px, 4vw, 54px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 226, 158, 0.4);
+  background: rgba(255, 218, 132, 0.12);
+  color: #ffe49a;
+  font-size: clamp(18px, 2vw, 28px);
+  animation: postStampPop 0.6s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 0.07s);
+}
+
+@keyframes postStampPop {
+  from { opacity: 0; transform: scale(0.5) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes postFinaleIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  .post-quest-card {
+    top: calc(68px + var(--safe-top));
+    left: 10px;
+    width: 210px;
+    padding: 9px 10px;
+  }
+
+  .post-quest-icon {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+    font-size: 17px;
+  }
+
+  .post-quest-head strong,
+  .post-rule-head strong {
+    font-size: 12px;
+  }
+
+  .post-quest-card .eyebrow,
+  .post-rule-card .eyebrow {
+    font-size: 6px;
+  }
+
+  .post-count {
+    font-size: 19px;
+  }
+
+  .post-quest-card > p,
+  .post-stamp-row {
+    display: none;
+  }
+
+  .post-rule-card {
+    top: calc(68px + var(--safe-top));
+    right: 10px;
+    width: 150px;
+    padding: 8px 9px;
+  }
+
+  .post-owl {
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+  }
+
+  .post-rule-card > p {
+    display: none;
+  }
+
+  .post-rule-tabs {
+    margin-top: 6px;
+  }
+
+  .post-rule-tabs span {
+    padding: 2px 3px;
+    font-size: 7px;
+  }
+
+  .post-hint-button {
+    min-height: 28px;
+    margin-top: 6px;
+    font-size: 8px;
+  }
+
+  .post-mailboxes {
+    top: 29%;
+    gap: 1.5vw;
+    width: 96vw;
+  }
+
+  .post-mailbox {
+    width: 30vw;
+    height: 178px;
+  }
+
+  .post-mailbox-roof {
+    height: 22px;
+  }
+
+  .post-mailbox-mark {
+    font-size: 29px;
+  }
+
+  .post-mailbox-label {
+    margin-bottom: 6px;
+    font-size: 7px;
+  }
+
+  .post-mailbox-flag {
+    width: 15px;
+    height: 34px;
+  }
+
+  .post-mailbox-flag::after {
+    width: 17px;
+    height: 11px;
+  }
+
+  .post-counter {
+    bottom: calc(8px + var(--safe-bottom));
+    width: 96vw;
+    padding: 6px 8px 8px;
+    border-radius: 18px;
+  }
+
+  .post-counter-top strong {
+    font-size: 10px;
+  }
+
+  .post-counter-top small {
+    font-size: 7px;
+  }
+
+  .post-tray {
+    min-height: 102px;
+    gap: 2vw;
+    padding-top: 3px;
+  }
+
+  .post-letter {
+    width: 27vw;
+    max-width: 112px;
+  }
+
+  .post-letter small {
+    font-size: 6.5px;
+  }
+
+  .post-message {
+    bottom: calc(156px + var(--safe-bottom));
+    max-width: 94vw;
+    padding: 6px 10px;
+    font-size: 8.5px;
+  }
+
+  .post-mailbox-flag {
+    top: 17%;
+    right: 0;
+  }
+
+  .post-finale {
+    padding-top: 74px;
+  }
+
+  .post-finale h2 {
+    font-size: 32px;
+  }
+
+  .post-finale p {
+    font-size: 10px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 761px) {
+  .post-hud {
+    top: 0;
+  }
+
+  .post-quest-card,
+  .post-rule-card {
+    top: calc(66px + var(--safe-top));
+    padding-top: 9px;
+    padding-bottom: 8px;
+  }
+
+  .post-mailboxes {
+    top: 26%;
+  }
+
+  .post-mailbox {
+    height: 210px;
+  }
+
+  .post-counter {
+    bottom: 10px;
+    padding-bottom: 7px;
+  }
+
+  .post-tray {
+    min-height: 112px;
+  }
+
+  .post-message {
+    bottom: 190px;
+  }
+}
+
+/* Seven islands need a little more breathing room in the hub. */
+@media (min-width: 761px) and (max-width: 1560px) {
+  .hub-canvas.has-many-pods .hub-label {
+    min-width: 0;
+    padding: 5px 6px 5px 9px;
+    gap: 5px;
+  }
+
+  .hub-canvas.has-many-pods .hub-label-copy strong {
+    font-size: 15px;
+  }
+
+  .hub-canvas.has-many-pods .hub-label-copy small {
+    display: none;
+  }
+
+  .hub-canvas.has-many-pods .hub-label-play,
+  .hub-canvas.has-many-pods .hub-label-star {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hub-canvas.has-many-pods .hub-label {
+    min-width: 0;
+    min-height: 32px;
+    padding: 3px 7px;
+    border-radius: 12px;
+  }
+
+  .hub-canvas.has-many-pods .hub-label-copy small {
+    display: none;
+  }
+
+  .hub-canvas.has-many-pods .hub-label-play,
+  .hub-canvas.has-many-pods .hub-label-star {
+    display: none;
+  }
+
+  .hub-canvas.has-many-pods .hub-label-copy strong {
+    font-size: 11px;
+  }
+}
+
+@keyframes finaleGlow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+.garden-decor span {
+  position: absolute;
+  z-index: 2;
+  opacity: 0.82;
+  filter: drop-shadow(0 4px 5px rgba(70, 112, 66, 0.12));
+  animation: gardenDecorSway 5s ease-in-out infinite;
+}
+
+.garden-butterflies span {
+  position: absolute;
+  z-index: 3;
+  font-size: 22px;
+  opacity: 0.75;
+  filter: drop-shadow(0 5px 7px rgba(66, 100, 64, 0.12));
+  animation: gardenButterfly 13s ease-in-out infinite;
+}
+
+.garden-butterflies span:first-child {
+  left: 12%;
+  top: 38%;
+}
+
+.garden-butterflies span:last-child {
+  right: 14%;
+  top: 30%;
+  font-size: 17px;
+  animation-delay: -5.5s;
+  animation-duration: 16s;
+}
+
+@keyframes gardenDecorSway {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-5px); }
+}
+
+@keyframes gardenButterfly {
+  0% { transform: translate(0, 0) rotate(-6deg); }
+  25% { transform: translate(50px, -26px) rotate(7deg); }
+  50% { transform: translate(18px, -58px) rotate(-4deg); }
+  75% { transform: translate(-40px, -22px) rotate(5deg); }
+  100% { transform: translate(0, 0) rotate(-6deg); }
+}
+
+.garden-stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 4%;
+  right: 4%;
+  bottom: -28px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 55%, rgba(102, 191, 117, 0.38), rgba(127, 207, 133, 0.16) 58%, transparent 72%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+@media (min-width: 761px) and (max-width: 1400px) {
+  .hub-canvas.has-many-pods .hub-label-play,
+  .hub-canvas.has-many-pods .hub-label-star {
+    display: none;
+  }
+
+  .hub-canvas.has-many-pods .hub-label-copy strong {
+    font-size: 14px;
+  }
+}
+
+.dream-fallback-reload {
+  margin-top: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 244, 226, 0.55);
+  font-family: var(--font-round);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dream-fallback-reload:hover {
+  color: rgba(255, 250, 240, 0.9);
 }

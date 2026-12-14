@@ -1,6 +1,6 @@
 import { readStorage, writeStorage } from './storage'
 
-export type GameId = 'critters' | 'bubbles' | 'puzzle' | 'atelier' | 'treasure'
+export type GameId = 'critters' | 'bubbles' | 'puzzle' | 'atelier' | 'treasure' | 'garden' | 'post'
 
 export type GameMeta = {
   id: GameId
@@ -98,6 +98,38 @@ export const GAMES: GameMeta[] = [
       name: '寻星小勇士',
       emoji: '🔭',
       line: '五颗失去光芒的小星星，又回到夜空里跳舞了。',
+    },
+  },
+  {
+    id: 'garden',
+    title: '云芽花园',
+    shortTitle: '云芽花园',
+    subtitle: '种下一颗梦，等它开花',
+    prompt: '浇水、晒太阳、说悄悄话，把三朵梦之花养大吧！',
+    emoji: '🌷',
+    color: '#b8e8ad',
+    deep: '#3f8b5c',
+    glow: '#e9ffe4',
+    reward: {
+      name: '云芽园丁',
+      emoji: '🌷',
+      line: '三朵梦之花一起打开花瓣，连风都带着甜甜的香气。',
+    },
+  },
+  {
+    id: 'post',
+    title: '星星小邮局',
+    shortTitle: '星星小邮局',
+    subtitle: '把星光信件送回家',
+    prompt: '看看信上的颜色、形状和星星数量，把它送进正确的信箱吧！',
+    emoji: '📮',
+    color: '#ffd8a2',
+    deep: '#a0632b',
+    glow: '#fff0d6',
+    reward: {
+      name: '星光邮递员',
+      emoji: '📮',
+      line: '最后一封信也找到了家，星星们开始读你送来的光。',
     },
   },
 ]
