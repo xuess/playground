@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as R
 import { GameFrame } from '../components/Shell'
 import { GAME_BY_ID, GameProps } from '../lib/games'
 import { audio } from '../lib/audio'
+import { say, useNarration } from '../lib/narration'
 import { puzzleArtUrl } from '../assets/puzzleArt'
 import { SparkleIcon, StarIcon } from '../components/Icons'
 
@@ -25,6 +26,7 @@ function scramble(count: number): number[] {
 }
 
 export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GameProps) {
+  useNarration('puzzle_', 'puzzle_intro')
   const [difficulty, setDifficulty] = useState<Difficulty>('hard')
   const [pieces, setPieces] = useState<number[]>(() => scramble(9))
   const [locked, setLocked] = useState<boolean[]>(() => Array(9).fill(false))
@@ -69,7 +71,9 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
     if (solvedRef.current || a === b) return
     if (locked[a] || locked[b]) {
       audio.boop()
-      setNotice('这块画片已经亮晶晶地安家啦，换一块试试吧。')
+      const message = '这块画片已经亮晶晶地安家啦，换一块试试吧。'
+      setNotice(message)
+      say(message, 'narrator')
       return
     }
     const next = [...pieces]
@@ -91,7 +95,9 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
       setScoreFlash((n) => n + 1)
       audio.sparkleTap(newLocks)
       if (newLocks > 1) audio.levelUp()
-      setNotice(newLocks > 1 ? '哇！两块画片同时找到了家！' : '一块画片亮起来啦，梦之画更完整了。')
+      const message = newLocks > 1 ? '哇！两块画片同时找到了家！' : '一块画片亮起来啦，梦之画更完整了。'
+      setNotice(message)
+      say(message, 'narrator')
     } else {
       audio.uiClick()
       setNotice('画片交换好了，再听听它们在说什么吧。')
@@ -140,7 +146,9 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
       setHintedPair(null)
       previewTimer.current = null
     }, 3200)
-    setNotice(pair ? '这两片画片在偷偷使眼色，试着把它们换一换吧。' : '偷偷看一眼原图，再继续拼吧。')
+    const message = pair ? '这两片画片在偷偷使眼色，试着把它们换一换吧。' : '偷偷看一眼原图，再继续拼吧。'
+    setNotice(message)
+    say(message, 'rabbit')
   }
 
   const handleTap = (index: number) => {
@@ -210,7 +218,9 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
         if (locked[target]) {
           setSelected(null)
           audio.boop()
-          setNotice('那里已经有一块安家的画片啦，换个空位试试。')
+          const message = '那里已经有一块安家的画片啦，换个空位试试。'
+          setNotice(message)
+          say(message, 'narrator')
         } else {
           swap(index, target)
         }
@@ -419,7 +429,13 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
                       type="button"
                       className={`puzzle-segment ${difficulty === key ? 'is-active' : ''}`}
                       onClick={() => {
-                        if (difficulty !== key) reset(key)
+                        if (difficulty !== key) {
+                          reset(key)
+                          say(
+                            key === 'easy' ? '四片小画片，拼起来刚刚好。' : '九片小画片飞散了，一块一块找回来吧。',
+                            'narrator',
+                          )
+                        }
                       }}
                       aria-pressed={difficulty === key}
                     >
@@ -438,7 +454,9 @@ export function PuzzleGame({ onExit, onComplete, muted, onToggleSound }: GamePro
                   className="puzzle-action-button puzzle-action-quiet"
                   onClick={() => {
                     reset()
-                    setNotice('画片重新飞散啦，再拼一次吧。')
+                    const message = '画片重新飞散啦，再拼一次吧。'
+                    setNotice(message)
+                    say(message, 'narrator')
                   }}
                   disabled={solved}
                   aria-label="重新打乱拼图"

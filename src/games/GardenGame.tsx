@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { GameFrame } from '../components/Shell'
 import { GAME_BY_ID, GameProps } from '../lib/games'
 import { audio } from '../lib/audio'
+import { say, useNarration } from '../lib/narration'
 import { readStorage, writeStorage } from '../lib/storage'
 import { useMediaQuery } from '../lib/utils'
 import { SparkleIcon, StarIcon } from '../components/Icons'
@@ -178,6 +179,7 @@ function FlowerArt({
 /* ------------------------------------------------------------------ */
 
 export function GardenGame({ onExit, onComplete, muted, onToggleSound }: GameProps) {
+  useNarration('garden_', 'garden_intro')
   const [pots, setPots] = useState<Pot[]>(makePots)
   const [tool, setTool] = useState<Care | null>(null)
   const [hintTool, setHintTool] = useState<Care | null>(null)
@@ -225,7 +227,9 @@ export function GardenGame({ onExit, onComplete, muted, onToggleSound }: GamePro
   const chooseTool = (care: Care) => {
     setTool(care)
     setHintTool(null)
-    setMessage(`拿着${CARE_META[care].label}的小工具，去点一点需要它的花盆吧。`)
+    const message = `拿着${CARE_META[care].label}的小工具，去点一点需要它的花盆吧。`
+    setMessage(message)
+    say(message, 'narrator')
     audio.uiClick()
   }
 
@@ -233,13 +237,17 @@ export function GardenGame({ onExit, onComplete, muted, onToggleSound }: GamePro
     if (complete) return
     const kind = FLOWER_KINDS[pot.kind]
     if (pot.stage >= 3) {
-      setMessage(`${pot.flower?.name ?? kind.name}已经开好啦，正在风里轻轻摇。`)
+      const message = `${pot.flower?.name ?? kind.name}已经开好啦，正在风里轻轻摇。`
+      setMessage(message)
+      say(message, 'narrator')
       audio.sparkleTap(pot.id)
       return
     }
     const need = pot.needs[pot.careIndex]
     if (!tool) {
-      setMessage(`${kind.name}：${CARE_META[need].need} 先选一个照顾方式吧。`)
+      const message = `${kind.name}：${CARE_META[need].need} 先选一个照顾方式吧。`
+      setMessage(message)
+      say(message, 'narrator')
       pulseTool(need)
       audio.boop()
       return
@@ -248,7 +256,9 @@ export function GardenGame({ onExit, onComplete, muted, onToggleSound }: GamePro
       setPots((current) =>
         current.map((item) => (item.id === pot.id ? { ...item, bump: item.bump + 1 } : item)),
       )
-      setMessage(`${kind.name}：${CARE_META[need].need}`)
+      const message = `${kind.name}：${CARE_META[need].need}`
+      setMessage(message)
+      say(message, 'narrator')
       pulseTool(need)
       audio.boop()
       return
@@ -263,10 +273,14 @@ export function GardenGame({ onExit, onComplete, muted, onToggleSound }: GamePro
         saveShelf(next)
         return next
       })
-      setMessage(`开出了「${flower.name}」！花瓣里藏着一小片梦。`)
+      const message = `开出了「${flower.name}」！花瓣里藏着一小片梦。`
+      setMessage(message)
+      say(message, 'narrator')
       audio.bloom()
     } else {
-      setMessage(`${kind.name}：${CARE_META[need].verb}，又长大了一点点。`)
+      const message = `${kind.name}：${CARE_META[need].verb}，又长大了一点点。`
+      setMessage(message)
+      say(message, 'narrator')
       if (need === 'water') audio.water()
       else if (need === 'sun') audio.sun()
       else audio.whisper()

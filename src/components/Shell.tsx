@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { audio } from '../lib/audio'
+import { sayGroup } from '../lib/narration'
 import { GAME_BY_ID, GAMES, GameId, GameMeta } from '../lib/games'
 import { ConfettiBurst } from './ConfettiBurst'
 import { BackIcon, HomeIcon, SoundIcon, SparkleIcon, StarIcon } from './Icons'
@@ -72,6 +73,7 @@ export function Welcome({
   const start = () => {
     if (leaving) return
     audio.init()
+    audio.cancelNarration()
     audio.magicOpen()
     setLeaving(true)
     window.setTimeout(onEnter, 760)
@@ -137,8 +139,10 @@ export function Welcome({
                 className={`buddy-option ${buddy === b.id ? 'is-selected' : ''}`}
                 style={{ '--buddy-color': b.color } as CSSProperties}
                 onClick={() => {
+                  audio.init()
                   audio.uiClick()
                   onBuddy(b.id)
+                  sayGroup(`welcome_buddy_${b.id}`)
                 }}
                 aria-pressed={buddy === b.id}
               >
@@ -466,6 +470,10 @@ export function RewardModal({
   onReplay: () => void
 }) {
   const game = GAME_BY_ID[gameId]
+  useEffect(() => {
+    const timer = window.setTimeout(() => sayGroup(`reward_${gameId}`), 60)
+    return () => window.clearTimeout(timer)
+  }, [gameId])
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onHome()

@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AlbumModal, BuddyId, GameFrame, HubChrome, RewardModal, Welcome } from './components/Shell'
 import { DreamErrorBoundary } from './components/ErrorBoundary'
 import { audio } from './lib/audio'
+import { preloadNarration, sayGroup } from './lib/narration'
 import { GAME_BY_ID, GAMES, GameId, loadBadges, saveBadges } from './lib/games'
 import { readStorage, writeStorage } from './lib/storage'
 
@@ -94,11 +95,29 @@ export default function App() {
 
   // Warm the hub chunk while the child is still choosing a buddy.
   useEffect(() => {
+    void preloadNarration('welcome_')
     const timer = window.setTimeout(() => {
       void import('./scenes/HubScene').catch(() => {})
     }, 600)
     return () => window.clearTimeout(timer)
   }, [])
+
+  // Speak a warm welcome once the child steps onto the island. Clips for the
+  // hub, secrets, album and reward modal are warmed in the background.
+  useEffect(() => {
+    if (!entered) return
+    void preloadNarration('hub_')
+    void preloadNarration('secret_')
+    void preloadNarration('album_')
+    void preloadNarration('reward_')
+    const timer = window.setTimeout(() => {
+      if (badges.length === GAMES.length) sayGroup('hub_all_done')
+      else sayGroup(`welcome_enter_${buddy}`)
+    }, 420)
+    return () => window.clearTimeout(timer)
+    // Only once per entry; badge/buddy updates should not replay the welcome.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [entered])
 
   // Once inside the park, quietly warm the five game chunks so every island
   // opens instantly. This happens while the hub is already interactive.
@@ -137,6 +156,7 @@ export default function App() {
   const playGame = (id: GameId) => {
     audio.init()
     audio.magicOpen()
+    audio.cancelNarration()
     setAlbumOpen(false)
     setReward(null)
     setSecret(null)
@@ -149,6 +169,7 @@ export default function App() {
   }
 
   const exitGame = () => {
+    audio.cancelNarration()
     if (rewardTimeout.current) {
       window.clearTimeout(rewardTimeout.current)
       rewardTimeout.current = null
@@ -173,12 +194,18 @@ export default function App() {
   }
 
   const closeReward = () => {
+    const allDone = badges.length === GAMES.length && !!reward?.isNew
+    audio.cancelNarration()
     setReward(null)
     setActiveGame(null)
     if (!muted) audio.uiBack()
+    if (allDone) {
+      window.setTimeout(() => sayGroup('hub_all_done'), 480)
+    }
   }
 
   const replay = () => {
+    audio.cancelNarration()
     setReward(null)
     setGameRound((round) => round + 1)
     if (!muted) audio.uiClick()
@@ -187,9 +214,11 @@ export default function App() {
   const showAlbum = () => {
     if (!muted) audio.uiClick()
     setAlbumOpen(true)
+    sayGroup('album_open')
   }
 
   const resetProgress = () => {
+    audio.cancelNarration()
     setBadges([])
     saveBadges([])
     setAlbumOpen(false)
@@ -206,6 +235,7 @@ export default function App() {
       if (kind === 'moon') audio.hint()
       else audio.treasure()
     }
+    sayGroup(kind === 'moon' ? 'secret_moon' : 'secret_whale')
     if (secretTimeout.current) window.clearTimeout(secretTimeout.current)
     secretTimeout.current = window.setTimeout(() => {
       setSecret(null)
@@ -297,7 +327,10 @@ export default function App() {
       {albumOpen && (
         <AlbumModal
           badges={badges}
-          onClose={() => setAlbumOpen(false)}
+          onClose={() => {
+            audio.cancelNarration()
+            setAlbumOpen(false)
+          }}
           onPlay={playGame}
           onReset={resetProgress}
         />

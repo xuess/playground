@@ -10,6 +10,7 @@ import {
 import { GameFrame } from '../components/Shell'
 import { GAME_BY_ID, GameProps } from '../lib/games'
 import { audio } from '../lib/audio'
+import { say, sayGroup, useNarration } from '../lib/narration'
 import { SparkleIcon, StarIcon } from '../components/Icons'
 
 type DrawMode = 'brush' | 'rainbow' | 'magic' | 'glitter' | 'stamp' | 'eraser'
@@ -657,6 +658,7 @@ function downloadArtwork(url: string, name = '我的梦幻画作') {
 }
 
 export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GameProps) {
+  useNarration('atelier_', 'atelier_intro')
   const [mode, setMode] = useState<DrawMode>('brush')
   const [color, setColor] = useState(COLORS[0])
   const [size, setSize] = useState(SIZES[1].value)
@@ -695,6 +697,7 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
     if (!finishOpen && !galleryOpen) return
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
+      audio.cancelNarration()
       setFinishOpen(false)
       setGalleryOpen(false)
     }
@@ -705,7 +708,9 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
   const startFinish = () => {
     if (!hasMarks) {
       audio.boop()
-      showToast('先在画纸上留下一点点想象吧，比如一颗小星星。')
+      const message = '先在画纸上留下一点点想象吧，比如一颗小星星。'
+      showToast(message)
+      say(message, 'narrator')
       setMode('stamp')
       setStamp('star')
       return
@@ -714,13 +719,16 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
     setPreview(art)
     setFinishOpen(true)
     audio.sparkleTap(2)
+    sayGroup('atelier_finish_open')
   }
 
   const confirmFinish = () => {
     if (finishSent.current) return
     if (!preview) {
       setFinishOpen(false)
-      showToast('这幅画还没准备好，再画一笔试试吧。')
+      const message = '这幅画还没准备好，再画一笔试试吧。'
+      showToast(message)
+      say(message, 'narrator')
       return
     }
     finishSent.current = true
@@ -807,7 +815,9 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
                   className="paper-action-icon"
                   onClick={() => {
                     canvasApi.current?.clear()
-                    showToast('画纸变回一朵白云啦。')
+                    const message = '画纸变回一朵白云啦。'
+                    showToast(message)
+                    say(message, 'narrator')
                   }}
                   aria-label="清空画纸"
                 >
@@ -954,7 +964,13 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
         )}
 
         {finishOpen && (
-          <div className="atelier-finish-backdrop" onPointerDown={() => setFinishOpen(false)}>
+          <div
+            className="atelier-finish-backdrop"
+            onPointerDown={() => {
+              audio.cancelNarration()
+              setFinishOpen(false)
+            }}
+          >
             <section
               className="atelier-finish-card"
               role="dialog"
@@ -977,7 +993,14 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
                 <span className="finish-tape finish-tape-r" aria-hidden="true" />
               </div>
               <div className="finish-actions">
-                <button type="button" className="finish-secondary" onClick={() => setFinishOpen(false)}>
+                <button
+                  type="button"
+                  className="finish-secondary"
+                  onClick={() => {
+                    audio.cancelNarration()
+                    setFinishOpen(false)
+                  }}
+                >
                   再画一会儿
                 </button>
                 <button type="button" className="finish-primary" onClick={confirmFinish}>
@@ -989,7 +1012,9 @@ export function AtelierGame({ onExit, onComplete, muted, onToggleSound }: GamePr
                 className="finish-download"
                 onClick={() => {
                   if (preview) downloadArtwork(preview)
-                  showToast('画作已经开始下载啦，可以打印出来贴在墙上。')
+                  const message = '画作已经开始下载啦，可以打印出来贴在墙上。'
+                  showToast(message)
+                  say(message, 'narrator')
                 }}
               >
                 ↓ 保存这张画

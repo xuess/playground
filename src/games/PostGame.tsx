@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type DragEvent } from 
 import { GameFrame } from '../components/Shell'
 import { GAME_BY_ID, GameProps } from '../lib/games'
 import { audio } from '../lib/audio'
+import { say, useNarration } from '../lib/narration'
 import { SparkleIcon, StarIcon } from '../components/Icons'
 
 /* ------------------------------------------------------------------ */
@@ -163,6 +164,7 @@ function wrongLetterHint(letter: Letter) {
 /* ------------------------------------------------------------------ */
 
 export function PostGame({ onExit, onComplete, muted, onToggleSound }: GameProps) {
+  useNarration('post_', 'post_intro')
   const [rounds] = useState<Round[]>(makeRounds)
   const [roundIndex, setRoundIndex] = useState(0)
   const [delivered, setDelivered] = useState<string[]>([])
@@ -221,7 +223,9 @@ export function PostGame({ onExit, onComplete, muted, onToggleSound }: GameProps
       setSelected(null)
       setHintBox(null)
       setRoundBanner(null)
-      setMessage(RULE_META[rounds[nextIndex].rule].guide)
+      const nextGuide = RULE_META[rounds[nextIndex].rule].guide
+      setMessage(nextGuide)
+      say(nextGuide, 'owl')
       audio.whoosh()
       roundTimer.current = null
     }, 1450)
@@ -243,7 +247,9 @@ export function PostGame({ onExit, onComplete, muted, onToggleSound }: GameProps
     if (complete) return
     setSelected(letter.id)
     setHintBox(null)
-    setMessage(`拿好这封信啦：${letterLabel(letter)}。点一个信箱，或者拖过去。`)
+    const message = `拿好这封信啦：${letterLabel(letter)}。点一个信箱，或者拖过去。`
+    setMessage(message)
+    say(message, 'narrator')
     audio.uiClick()
   }
 
@@ -251,13 +257,17 @@ export function PostGame({ onExit, onComplete, muted, onToggleSound }: GameProps
     if (complete) return
     const letter = remaining.find((item) => item.id === letterId)
     if (!letter) {
-      setMessage('先在下面选一封信，再把它送进信箱吧。')
+      const message = '先在下面选一封信，再把它送进信箱吧。'
+      setMessage(message)
+      say(message, 'narrator')
       audio.boop()
       return
     }
     if (letter.boxId !== box.id) {
       setBump((current) => ({ id: box.id, n: current.n + 1 }))
-      setMessage(wrongLetterHint(letter))
+      const message = wrongLetterHint(letter)
+      setMessage(message)
+      say(message, 'owl')
       highlightBox(letter.boxId)
       audio.boop()
       return
@@ -266,7 +276,9 @@ export function PostGame({ onExit, onComplete, muted, onToggleSound }: GameProps
     setDelivered((current) => (current.includes(letter.id) ? current : [...current, letter.id]))
     setSelected(null)
     setHintBox(null)
-    setMessage(`${letterLabel(letter)}送对啦，邮局亮起一颗小星星。`)
+    const message = `${letterLabel(letter)}送对啦，邮局亮起一颗小星星。`
+    setMessage(message)
+    say(message, 'narrator')
     audio.stamp()
     if (letter.rule === 'count') audio.sparkleTap(letter.count)
   }
@@ -277,7 +289,9 @@ export function PostGame({ onExit, onComplete, muted, onToggleSound }: GameProps
     if (!letter) return
     setSelected(letter.id)
     highlightBox(letter.boxId)
-    setMessage(`${RULE_META[letter.rule].guide} 猫头鹰把正确的信箱指给你看啦。`)
+    const message = `${RULE_META[letter.rule].guide} 猫头鹰把正确的信箱指给你看啦。`
+    setMessage(message)
+    say(message, 'owl')
     audio.hint()
   }
 

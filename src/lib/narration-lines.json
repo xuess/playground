@@ -1,0 +1,562 @@
+{
+  "version": 1,
+  "model": "mimo-v2.5-tts",
+  "promptVersion": "dream-v1",
+  "voices": {
+    "narrator": "茉莉",
+    "meng": "冰糖",
+    "miao": "苏打",
+    "bao": "白桦",
+    "mian": "冰糖",
+    "bu": "白桦",
+    "dian": "苏打",
+    "rabbit": "冰糖",
+    "whale": "白桦",
+    "moon": "茉莉",
+    "owl": "冰糖"
+  },
+  "personas": {
+    "narrator": "你是一位温柔明亮的儿童乐园旁白姐姐，正在给二到十岁的小朋友介绍游戏。声音亲切、带着笑意，吐字清晰饱满，像蹲下来和孩子面对面说话。",
+    "meng": "你是梦梦兔，一只软软甜甜的小兔子，说话轻快带笑，充满好奇和鼓励，像孩子最好的玩伴。",
+    "miao": "你是咪咪猫，一只机灵又黏人的小猫咪，说话俏皮活泼，尾音软软的，爱撒娇。",
+    "bao": "你是抱抱熊，一只温暖憨厚的大熊，说话慢悠悠、暖乎乎，让人很有安全感。",
+    "mian": "你是棉棉，一只害羞又可爱的云朵小兔，声音软软的、轻轻的，像在好朋友耳边说话。",
+    "bu": "你是布布，一只圆滚滚的云朵小熊，说话憨憨的、暖暖的，总是笑呵呵。",
+    "dian": "你是点点，一只活泼的云朵小猫，说话轻快俏皮，充满元气。",
+    "rabbit": "你是住在月亮画里的小兔，说话轻柔、安静，带一点梦幻感，像在讲一个小小的秘密。",
+    "whale": "你是云海上的大鲸鱼，声音低沉温柔、辽阔，像在轻轻唱歌，但要让小朋友听得清楚。",
+    "moon": "你是夜空里的月亮，声音轻柔安静、慢悠悠的，带着一点困困的、温柔的笑意。",
+    "owl": "你是星星小邮局的猫头鹰邮差，说话清楚、机灵又耐心，像个聪明的小老师。"
+  },
+  "instruction": {
+    "global": "这段配音是给二到十岁小朋友听的儿童游戏旁白。请用自然亲切的语气，吐字清晰饱满，语速稍慢一些，像面对面给小朋友讲故事。不要播音腔，不要拖长音，不要一字一顿；按标点自然停顿：逗号短停，句号和感叹号稍作停顿，但不要出现长时间的空白。",
+    "styles": {
+      "intro": "这一句是在欢迎小朋友来到小岛或介绍玩法，带着期待、笑意和一点点兴奋。",
+      "guide": "这一句是在耐心告诉小朋友怎么做，温柔从容，像陪在旁边一起玩。",
+      "hint": "这一句是一个小提示，说得轻一点、慢一点，带一点神秘的微笑，不要催促。",
+      "praise": "这一句是在由衷地夸奖和鼓励小朋友，开心、真诚，温度高一点。",
+      "reaction": "这一句是角色在回应小朋友的动作，自然、可爱、有表情，像真的在和他说话。"
+    }
+  },
+  "lines": {
+    "welcome_buddy_bunny": {
+      "character": "meng",
+      "style": "intro",
+      "texts": [
+        "你好呀，我是梦梦兔！选好伙伴，我们就一起推开彩虹门吧。"
+      ]
+    },
+    "welcome_buddy_cat": {
+      "character": "miao",
+      "style": "intro",
+      "texts": [
+        "喵～我是咪咪猫！我准备好陪你一起玩啦。"
+      ]
+    },
+    "welcome_buddy_bear": {
+      "character": "bao",
+      "style": "intro",
+      "texts": [
+        "我是抱抱熊，给你一个大大的抱抱！准备好就一起出发吧。"
+      ]
+    },
+    "welcome_enter_bunny": {
+      "character": "meng",
+      "style": "intro",
+      "texts": [
+        "欢迎来到云朵上的游戏岛！点一点发光的小岛，就可以开始玩啦。我会一直陪着你的。"
+      ]
+    },
+    "welcome_enter_cat": {
+      "character": "miao",
+      "style": "intro",
+      "texts": [
+        "欢迎来到云朵上的游戏岛！喵～点一点发光的小岛，我们马上出发去玩吧。"
+      ]
+    },
+    "welcome_enter_bear": {
+      "character": "bao",
+      "style": "intro",
+      "texts": [
+        "欢迎来到云朵上的游戏岛！慢慢选，想先玩哪一座都可以，我会陪着你。"
+      ]
+    },
+    "hub_all_done": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "所有星星都亮啦！整座小岛正在为你放一场不会结束的烟花！"
+      ]
+    },
+    "secret_moon": {
+      "character": "moon",
+      "style": "reaction",
+      "texts": [
+        "月亮打了个哈欠，把一小片月光放进了你的口袋。"
+      ]
+    },
+    "secret_whale": {
+      "character": "whale",
+      "style": "reaction",
+      "texts": [
+        "大鲸鱼轻轻唱了一句，云朵都停下来听。"
+      ]
+    },
+    "album_open": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "这里是星星宝物袋，看看你已经点亮了多少颗星星吧。"
+      ]
+    },
+    "reward_critters": {
+      "character": "mian",
+      "style": "praise",
+      "texts": [
+        "获得「云兽好朋友」！棉棉、布布和点点都把你当成最好的朋友啦！"
+      ]
+    },
+    "reward_bubbles": {
+      "character": "whale",
+      "style": "praise",
+      "texts": [
+        "月光音乐会圆满谢幕！获得「歌鲸合唱团」！十八颗音符乘着泡泡飞上天空，大鲸鱼和月亮都为你鼓掌。"
+      ]
+    },
+    "reward_puzzle": {
+      "character": "rabbit",
+      "style": "praise",
+      "texts": [
+        "梦之画完整啦！获得「星月使者」！小兔正坐在月亮上，对你笑呢。"
+      ]
+    },
+    "reward_atelier": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "获得「彩虹小画家」！你的画里藏着一整个会发光的梦。"
+      ]
+    },
+    "reward_treasure": {
+      "character": "moon",
+      "style": "praise",
+      "texts": [
+        "获得「寻星小勇士」！五颗失去光芒的小星星，又回到夜空里跳舞了。"
+      ]
+    },
+    "reward_garden": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "获得「云芽园丁」！三朵梦之花一起打开花瓣，连风都带着甜甜的香气。"
+      ]
+    },
+    "reward_post": {
+      "character": "owl",
+      "style": "praise",
+      "texts": [
+        "星光邮局收工啦！获得「星光邮递员」！九封信都找到了自己的家，今晚的星星会读着你送来的光入睡。"
+      ]
+    },
+    "critters_intro": {
+      "character": "narrator",
+      "style": "intro",
+      "texts": [
+        "云兽谷。点一颗果果，再点一位云兽朋友，摸摸它、喂喂它。友谊能量满格，云兽谷就会开花！"
+      ]
+    },
+    "bubbles_intro": {
+      "character": "narrator",
+      "style": "intro",
+      "texts": [
+        "泡泡音乐会。点一点向上飘的泡泡，每颗泡泡都会唱出一个音符。收集十八颗月光音符，和大鲸鱼一起开一场月光音乐会！"
+      ]
+    },
+    "puzzle_intro": {
+      "character": "narrator",
+      "style": "intro",
+      "texts": [
+        "星月拼图。点一块画片，再点另一块，它们就会交换位置；也可以直接拖动。拼对的画片会自己发光锁住。把画片拼回小兔和月亮的样子吧！"
+      ]
+    },
+    "atelier_intro": {
+      "character": "narrator",
+      "style": "intro",
+      "texts": [
+        "彩虹画室。选一支喜欢的画笔，在白白的画纸上尽情画吧。魔法笔会留下会发光的彩虹和星星，画好了还可以挂进云朵作品墙！"
+      ]
+    },
+    "treasure_intro": {
+      "character": "narrator",
+      "style": "intro",
+      "texts": [
+        "星宝探险。拖动小岛转一转，或者点下面的箭头，在树洞、蘑菇、池塘和石阵里找到五颗星宝。找不到就请月亮指路吧！"
+      ]
+    },
+    "garden_intro": {
+      "character": "narrator",
+      "style": "intro",
+      "texts": [
+        "云芽花园。先选一个照顾方式，再点花盆：浇水、晒太阳、说悄悄话。把三颗梦之种子都养开花吧！"
+      ]
+    },
+    "post_intro": {
+      "character": "narrator",
+      "style": "intro",
+      "texts": [
+        "星星小邮局。先按颜色送信，再按形状，最后数一数星星的数量，把九封信送进正确的信箱。猫头鹰会帮你指路哦！"
+      ]
+    },
+    "critters_fruit_strawberry": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "拿起草莓果啦，去送给喜欢它的云兽朋友吧。"
+      ]
+    },
+    "critters_fruit_star": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "拿起星星果啦，去送给喜欢它的云兽朋友吧。"
+      ]
+    },
+    "critters_fruit_blueberry": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "拿起蓝莓果啦，去送给喜欢它的云兽朋友吧。"
+      ]
+    },
+    "critters_mian": {
+      "character": "mian",
+      "style": "reaction",
+      "texts": [
+        "呼噜呼噜，好舒服！",
+        "谢谢你的果果！",
+        "哇！是我最爱的草莓！",
+        "我心里开出一朵小花啦！"
+      ]
+    },
+    "critters_bu": {
+      "character": "bu",
+      "style": "reaction",
+      "texts": [
+        "抱抱收到，暖乎乎的！",
+        "咔嚓咔嚓，真好吃！",
+        "星星果亮晶晶，最喜欢啦！",
+        "我现在是世界上最开心的熊！"
+      ]
+    },
+    "critters_dian": {
+      "character": "dian",
+      "style": "reaction",
+      "texts": [
+        "咪呜～再摸一下下！",
+        "这个果子圆滚滚的！",
+        "蓝莓果是我的小宝藏！",
+        "我要开心得翻跟头啦！"
+      ]
+    },
+    "bubbles_milestone_6": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "已经收集六颗音符啦，前奏响起来啦！"
+      ]
+    },
+    "bubbles_milestone_12": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "十二颗音符啦，大鲸鱼开始合唱啦！"
+      ]
+    },
+    "puzzle_reset_easy": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "四片小画片，拼起来刚刚好。"
+      ]
+    },
+    "puzzle_reset_hard": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "九片小画片飞散了，一块一块找回来吧。"
+      ]
+    },
+    "puzzle_reset_again": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "画片重新飞散啦，再拼一次吧。"
+      ]
+    },
+    "puzzle_locked_tap": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "这块画片已经亮晶晶地安家啦，换一块试试吧。"
+      ]
+    },
+    "puzzle_locked_drop": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "那里已经有一块安家的画片啦，换个空位试试。"
+      ]
+    },
+    "puzzle_lock_double": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "哇！两块画片同时找到了家！"
+      ]
+    },
+    "puzzle_lock_single": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "一块画片亮起来啦，梦之画更完整了。"
+      ]
+    },
+    "puzzle_hint_pair": {
+      "character": "rabbit",
+      "style": "hint",
+      "texts": [
+        "这两片画片在偷偷使眼色，试着把它们换一换吧。"
+      ]
+    },
+    "puzzle_hint_preview": {
+      "character": "rabbit",
+      "style": "hint",
+      "texts": [
+        "偷偷看一眼原图，再继续拼吧。"
+      ]
+    },
+    "atelier_no_marks": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "先在画纸上留下一点点想象吧，比如一颗小星星。"
+      ]
+    },
+    "atelier_clear": {
+      "character": "narrator",
+      "style": "reaction",
+      "texts": [
+        "画纸变回一朵白云啦。"
+      ]
+    },
+    "atelier_finish_open": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "你的画正在发光！这是你从心里变出来的一小片宇宙。要把它挂进星星墙吗？"
+      ]
+    },
+    "atelier_not_ready": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "这幅画还没准备好，再画一笔试试吧。"
+      ]
+    },
+    "atelier_download": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "画作已经开始下载啦，可以打印出来贴在墙上。"
+      ]
+    },
+    "treasure_clues": {
+      "character": "moon",
+      "style": "hint",
+      "texts": [
+        "我喜欢躲在老树暖暖的小树洞里，那里闻起来像木头和月光。",
+        "一朵大蘑菇的伞下，藏着最柔软的一点点光。",
+        "有水的地方就有笑声，去池塘边找找看吧。",
+        "古老的石圈总爱问问题，我就在它的正中间眨眼睛。",
+        "我坐在风筝的尾巴上，飞得比树梢还要高一点点。"
+      ]
+    },
+    "treasure_found": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "你轻轻靠近，勇气就在树洞里亮了起来。",
+        "你蹲下来，看见了藏在蘑菇伞下的温柔。",
+        "笑声掉进池塘，变成一颗会游泳的星星。",
+        "你绕着岛走了一圈，好奇的星星为你的问题亮了。",
+        "抬起头，梦想一直在风筝上等你呢。"
+      ]
+    },
+    "garden_tool": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "拿着浇水的小工具，去点一点需要它的花盆吧。",
+        "拿着晒太阳的小工具，去点一点需要它的花盆吧。",
+        "拿着说悄悄话的小工具，去点一点需要它的花盆吧。"
+      ]
+    },
+    "garden_bloomed": {
+      "character": "narrator",
+      "style": "reaction",
+      "texts": [
+        "露水晚霞铃已经开好啦，正在风里轻轻摇。",
+        "露水太阳团已经开好啦，正在风里轻轻摇。",
+        "露水月光星已经开好啦，正在风里轻轻摇。",
+        "阳光晚霞铃已经开好啦，正在风里轻轻摇。",
+        "阳光太阳团已经开好啦，正在风里轻轻摇。",
+        "阳光月光星已经开好啦，正在风里轻轻摇。",
+        "悄悄晚霞铃已经开好啦，正在风里轻轻摇。",
+        "悄悄太阳团已经开好啦，正在风里轻轻摇。",
+        "悄悄月光星已经开好啦，正在风里轻轻摇。"
+      ]
+    },
+    "garden_need_select": {
+      "character": "narrator",
+      "style": "hint",
+      "texts": [
+        "晚霞铃：我想喝一点点水～ 先选一个照顾方式吧。",
+        "晚霞铃：我想要一小片阳光～ 先选一个照顾方式吧。",
+        "晚霞铃：我想听一句悄悄话～ 先选一个照顾方式吧。",
+        "太阳团：我想喝一点点水～ 先选一个照顾方式吧。",
+        "太阳团：我想要一小片阳光～ 先选一个照顾方式吧。",
+        "太阳团：我想听一句悄悄话～ 先选一个照顾方式吧。",
+        "月光星：我想喝一点点水～ 先选一个照顾方式吧。",
+        "月光星：我想要一小片阳光～ 先选一个照顾方式吧。",
+        "月光星：我想听一句悄悄话～ 先选一个照顾方式吧。"
+      ]
+    },
+    "garden_need_wrong": {
+      "character": "narrator",
+      "style": "hint",
+      "texts": [
+        "晚霞铃：我想喝一点点水～",
+        "晚霞铃：我想要一小片阳光～",
+        "晚霞铃：我想听一句悄悄话～",
+        "太阳团：我想喝一点点水～",
+        "太阳团：我想要一小片阳光～",
+        "太阳团：我想听一句悄悄话～",
+        "月光星：我想喝一点点水～",
+        "月光星：我想要一小片阳光～",
+        "月光星：我想听一句悄悄话～"
+      ]
+    },
+    "garden_grow": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "晚霞铃：洒下亮晶晶的水珠，又长大了一点点。",
+        "晚霞铃：把阳光轻轻抱过来，又长大了一点点。",
+        "晚霞铃：凑近说了一句悄悄话，又长大了一点点。",
+        "太阳团：洒下亮晶晶的水珠，又长大了一点点。",
+        "太阳团：把阳光轻轻抱过来，又长大了一点点。",
+        "太阳团：凑近说了一句悄悄话，又长大了一点点。",
+        "月光星：洒下亮晶晶的水珠，又长大了一点点。",
+        "月光星：把阳光轻轻抱过来，又长大了一点点。",
+        "月光星：凑近说了一句悄悄话，又长大了一点点。"
+      ]
+    },
+    "garden_bloom": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "开出了「露水晚霞铃」！花瓣里藏着一小片梦。",
+        "开出了「露水太阳团」！花瓣里藏着一小片梦。",
+        "开出了「露水月光星」！花瓣里藏着一小片梦。",
+        "开出了「阳光晚霞铃」！花瓣里藏着一小片梦。",
+        "开出了「阳光太阳团」！花瓣里藏着一小片梦。",
+        "开出了「阳光月光星」！花瓣里藏着一小片梦。",
+        "开出了「悄悄晚霞铃」！花瓣里藏着一小片梦。",
+        "开出了「悄悄太阳团」！花瓣里藏着一小片梦。",
+        "开出了「悄悄月光星」！花瓣里藏着一小片梦。"
+      ]
+    },
+    "post_rule_color": {
+      "character": "owl",
+      "style": "guide",
+      "texts": [
+        "看看信封上的星光印章，把它送进同颜色的信箱吧。"
+      ]
+    },
+    "post_rule_shape": {
+      "character": "owl",
+      "style": "guide",
+      "texts": [
+        "星星、爱心、月亮，每一封信都有自己形状的家。"
+      ]
+    },
+    "post_rule_count": {
+      "character": "owl",
+      "style": "guide",
+      "texts": [
+        "数一数信封上有几颗小星星，再送进写着同样数字的信箱。"
+      ]
+    },
+    "post_pick": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "拿好这封信啦：粉色印章的信。点一个信箱，或者拖过去。",
+        "拿好这封信啦：蓝色印章的信。点一个信箱，或者拖过去。",
+        "拿好这封信啦：金色印章的信。点一个信箱，或者拖过去。",
+        "拿好这封信啦：星星形状的信。点一个信箱，或者拖过去。",
+        "拿好这封信啦：爱心形状的信。点一个信箱，或者拖过去。",
+        "拿好这封信啦：月亮形状的信。点一个信箱，或者拖过去。",
+        "拿好这封信啦：有 1 颗星星的信。点一个信箱，或者拖过去。",
+        "拿好这封信啦：有 2 颗星星的信。点一个信箱，或者拖过去。",
+        "拿好这封信啦：有 3 颗星星的信。点一个信箱，或者拖过去。"
+      ]
+    },
+    "post_no_letter": {
+      "character": "narrator",
+      "style": "guide",
+      "texts": [
+        "先在下面选一封信，再把它送进信箱吧。"
+      ]
+    },
+    "post_wrong": {
+      "character": "owl",
+      "style": "hint",
+      "texts": [
+        "这封信的印章是粉色的，再找找同色的信箱吧。",
+        "这封信的印章是蓝色的，再找找同色的信箱吧。",
+        "这封信的印章是金色的，再找找同色的信箱吧。",
+        "这封信是星星形状的，去星星信箱看看吧。",
+        "这封信是爱心形状的，去爱心信箱看看吧。",
+        "这封信是月亮形状的，去月亮信箱看看吧。",
+        "信封上有 1 颗小星星，数一数，找写着 1 的信箱。",
+        "信封上有 2 颗小星星，数一数，找写着 2 的信箱。",
+        "信封上有 3 颗小星星，数一数，找写着 3 的信箱。"
+      ]
+    },
+    "post_correct": {
+      "character": "narrator",
+      "style": "praise",
+      "texts": [
+        "粉色印章的信送对啦，邮局亮起一颗小星星。",
+        "蓝色印章的信送对啦，邮局亮起一颗小星星。",
+        "金色印章的信送对啦，邮局亮起一颗小星星。",
+        "星星形状的信送对啦，邮局亮起一颗小星星。",
+        "爱心形状的信送对啦，邮局亮起一颗小星星。",
+        "月亮形状的信送对啦，邮局亮起一颗小星星。",
+        "有 1 颗星星的信送对啦，邮局亮起一颗小星星。",
+        "有 2 颗星星的信送对啦，邮局亮起一颗小星星。",
+        "有 3 颗星星的信送对啦，邮局亮起一颗小星星。"
+      ]
+    },
+    "post_hint": {
+      "character": "owl",
+      "style": "hint",
+      "texts": [
+        "看看信封上的星光印章，把它送进同颜色的信箱吧。 猫头鹰把正确的信箱指给你看啦。",
+        "星星、爱心、月亮，每一封信都有自己形状的家。 猫头鹰把正确的信箱指给你看啦。",
+        "数一数信封上有几颗小星星，再送进写着同样数字的信箱。 猫头鹰把正确的信箱指给你看啦。"
+      ]
+    }
+  }
+}

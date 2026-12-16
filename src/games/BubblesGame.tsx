@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { GameFrame } from '../components/Shell'
 import { GAME_BY_ID, GameProps } from '../lib/games'
 import { audio } from '../lib/audio'
+import { sayGroup, useNarration } from '../lib/narration'
 import { readStorage, writeStorage } from '../lib/storage'
 import { useMediaQuery } from '../lib/utils'
 import { StarIcon } from '../components/Icons'
@@ -597,6 +598,7 @@ function drawBubble(ctx: CanvasRenderingContext2D, b: Bubble, time: number) {
 }
 
 export function BubblesGame({ onExit, onComplete, muted, onToggleSound }: GameProps) {
+  useNarration('bubbles_', 'bubbles_intro')
   const [count, setCount] = useState(0)
   const [combo, setCombo] = useState(0)
   const [bestCombo, setBestCombo] = useState(() => {
@@ -607,6 +609,7 @@ export function BubblesGame({ onExit, onComplete, muted, onToggleSound }: GamePr
   const [paused] = useState(false)
   const [showIntro, setShowIntro] = useState(true)
   const called = useRef(false)
+  const milestoneSpoken = useRef(0)
   const onCompleteRef = useRef(onComplete)
   const comboTimer = useRef<number | null>(null)
   const mobile = useMediaQuery('(max-width: 760px)')
@@ -614,6 +617,13 @@ export function BubblesGame({ onExit, onComplete, muted, onToggleSound }: GamePr
   useEffect(() => {
     onCompleteRef.current = onComplete
   }, [onComplete])
+
+  useEffect(() => {
+    const next = count >= 12 ? 12 : count >= 6 ? 6 : 0
+    if (next <= milestoneSpoken.current) return
+    milestoneSpoken.current = next
+    sayGroup(next === 12 ? 'bubbles_milestone_12' : 'bubbles_milestone_6')
+  }, [count])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setShowIntro(false), 4200)

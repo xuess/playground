@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { GameFrame } from '../components/Shell'
 import { GAME_BY_ID, GameProps } from '../lib/games'
 import { audio } from '../lib/audio'
+import { say, useNarration } from '../lib/narration'
 import { useMediaQuery } from '../lib/utils'
 import { StarIcon } from '../components/Icons'
 import { MoteField } from '../components/MoteField'
@@ -889,7 +890,10 @@ function CritterScene({
 /* Game                                                                */
 /* ------------------------------------------------------------------ */
 
+const CRITTER_VOICE: Record<CritterId, string> = { bunny: 'mian', bear: 'bu', cat: 'dian' }
+
 export function CrittersGame({ onExit, onComplete, muted, onToggleSound }: GameProps) {
+  useNarration('critters_', 'critters_intro')
   const mobile = useMediaQuery('(max-width: 760px)')
   const [hearts, setHearts] = useState([0, 0, 0])
   const [selectedFruit, setSelectedFruit] = useState<FruitId | null>(null)
@@ -932,6 +936,7 @@ export function CrittersGame({ onExit, onComplete, muted, onToggleSound }: GameP
 
     if (current >= 3) {
       setMessage(`${info.name}：${info.fullLine}`)
+      say(info.fullLine, CRITTER_VOICE[info.id])
       audio.pet(index)
       return
     }
@@ -946,12 +951,15 @@ export function CrittersGame({ onExit, onComplete, muted, onToggleSound }: GameP
       setFedFruits(nextFed)
       setFeedSignals(nextFeedSignals)
       setSelectedFruit(null)
-      setMessage(`${info.name}：${favorite ? info.favoriteLine : info.feedLine}  +${gained} ♥`)
+      const line = favorite ? info.favoriteLine : info.feedLine
+      setMessage(`${info.name}：${line}  +${gained} ♥`)
+      say(line, CRITTER_VOICE[info.id])
       audio.feed()
       if (favorite) audio.sparkleTap(index)
     } else {
       next[index] = Math.min(3, current + 1)
       setMessage(`${info.name}：${info.petLine}`)
+      say(info.petLine, CRITTER_VOICE[info.id])
       audio.pet(index)
     }
 
@@ -1064,7 +1072,9 @@ export function CrittersGame({ onExit, onComplete, muted, onToggleSound }: GameP
                 onClick={() => {
                   audio.uiClick()
                   setSelectedFruit((current) => (current === fruit.id ? null : fruit.id))
-                  setMessage(`拿起${fruit.label}啦，去送给喜欢它的云兽朋友吧。`)
+                  const nextMessage = `拿起${fruit.label}啦，去送给喜欢它的云兽朋友吧。`
+                  setMessage(nextMessage)
+                  say(nextMessage, 'narrator')
                 }}
                 aria-pressed={selectedFruit === fruit.id}
               >

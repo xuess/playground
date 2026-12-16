@@ -1,6 +1,7 @@
 import { readStorage, writeStorage } from './storage'
+import { speechHash } from './speech-hash'
 
-// A tiny procedural music box. No audio files, no autoplay, no ads.
+// A tiny procedural music box plus pre-recorded character narration.
 type NoteOptions = {
   duration?: number
   volume?: number
@@ -11,10 +12,16 @@ type NoteOptions = {
   detune?: number
   delay?: number
   send?: number
+  bus?: 'fx' | 'music'
 }
 
 const PENTATONIC = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]
 const DREAM_SCALE = [0, 2, 4, 7, 9, 12, 16, 19, 21, 24]
+// Decoded narration is ~192 KB per second (48 kHz mono float). Keep a small
+// LRU cache of decoded clips while retaining the tiny raw MP3 cache so old
+// clips can be decoded again cheaply instead of holding ~180 MB in memory.
+const MAX_NARRATION_DECODED_BYTES = 32 * 1024 * 1024
+const PRELOAD_CONCURRENCY = 4
 
 function midiToFreq(midi: number) {
   return 440 * Math.pow(2, (midi - 69) / 12)
@@ -25,6 +32,7 @@ class DreamAudio {
   private master: GainNode | null = null
   private musicBus: GainNode | null = null
   private fxBus: GainNode | null = null
+  private narrationBus: GainNode | null = null
   private reverb: ConvolverNode | null = null
   private ambientTimer: number | null = null
   private arpTimer: number | null = null
@@ -33,15 +41,48 @@ class DreamAudio {
   private ambientWanted = false
   private visibilityBound = false
   private lastPaint = 0
+  private narrationSource: AudioBufferSourceNode | null = null
+  private narrationToken = 0
+  private narrationBuffers = new Map<string, AudioBuffer>()
+  private narrationBufferBytes = new Map<string, number>()
+  private narrationDecodedBytes = 0
+  private narrationRaw = new Map<string, ArrayBuffer>()
+  private narrationFetches = new Map<string, Promise<ArrayBuffer | null>>()
+  private narrationMissing = new Set<string>()
+  private speechRestoreTimer: number | null = null
+  private voices: SpeechSynthesisVoice[] = []
+  private lastNarrationKey = ''
+  private lastNarrationAt = 0
   muted = false
 
   constructor() {
     if (typeof window !== 'undefined') {
       this.muted = readStorage('dreamland-muted') === 'true'
+      if ('speechSynthesis' in window) {
+        const refresh = () => {
+          try {
+            this.voices = window.speechSynthesis.getVoices() || []
+          } catch {
+            // Some embedded webviews expose speechSynthesis but throw here.
+          }
+        }
+        refresh()
+        try {
+          window.speechSynthesis.addEventListener('voiceschanged', refresh)
+        } catch {
+          // Older Safari only supports the onvoiceschanged property.
+          try {
+            window.speechSynthesis.onvoiceschanged = refresh
+          } catch {
+            // Fallback voice list is optional.
+          }
+        }
+      }
     }
   }
 
   init() {
+    this.bindVisibility()
     if (this.ctx) {
       if (this.ctx.state === 'suspended') void this.ctx.resume()
       return this.ctx
@@ -76,8 +117,13 @@ class DreamAudio {
       this.fxBus.connect(compressor)
 
       this.musicBus = ctx.createGain()
-      this.musicBus.gain.value = 0.5
+      this.musicBus.gain.value = 0.8
       this.musicBus.connect(compressor)
+
+      // Narration goes straight to master so the mute switch silences it too.
+      this.narrationBus = ctx.createGain()
+      this.narrationBus.gain.value = 1
+      this.narrationBus.connect(this.master)
 
       // A soft, generated hall for all those tiny bells.
       const seconds = 2.4
@@ -103,6 +149,7 @@ class DreamAudio {
       this.master = null
       this.fxBus = null
       this.musicBus = null
+      this.narrationBus = null
       this.reverb = null
       try {
         void ctx.close()
@@ -116,6 +163,7 @@ class DreamAudio {
   setMuted(muted: boolean) {
     this.muted = muted
     writeStorage('dreamland-muted', String(muted))
+    if (muted) this.cancelNarration()
     if (this.master && this.ctx && this.ctx.state !== 'closed') {
       const t = this.ctx.currentTime
       this.master.gain.cancelScheduledValues(t)
@@ -143,6 +191,7 @@ class DreamAudio {
       detune = 0,
       delay = 0,
       send = 0.35,
+      bus = 'fx',
     } = opts
 
     const t = this.ctx.currentTime + delay
@@ -155,7 +204,7 @@ class DreamAudio {
     panner.pan.value = Math.max(-1, Math.min(1, pan))
     osc.connect(gain)
     gain.connect(panner)
-    panner.connect(this.fxBus)
+    panner.connect(bus === 'music' && this.musicBus ? this.musicBus : this.fxBus)
     if (this.reverb) {
       const sendGain = this.ctx.createGain()
       sendGain.gain.value = send
@@ -229,12 +278,16 @@ class DreamAudio {
       if (document.hidden) {
         // AudioContext time can freeze in a hidden tab while timers keep
         // firing. Stopping them avoids a stack of notes all landing at once
-        // when the page comes back.
+        // when the page comes back. A talking character should pause too.
         this.clearAmbientTimers()
+        this.cancelNarration()
       } else if (this.ambientWanted && !this.muted) {
         this.startAmbientTimers()
       }
     })
+    if (typeof window !== 'undefined') {
+      window.addEventListener('pagehide', () => this.cancelNarration())
+    }
   }
 
   private clearAmbientTimers() {
@@ -269,6 +322,7 @@ class DreamAudio {
           release: 2.4,
           send: 0.6,
           pan: (i - 2) * 0.2,
+          bus: 'music',
         })
       })
     }
@@ -290,6 +344,7 @@ class DreamAudio {
         release: 1.2,
         send: 0.7,
         pan: Math.sin(this.step * 0.7) * 0.35,
+        bus: 'music',
       })
       this.step++
     }, 620)
@@ -481,6 +536,274 @@ class DreamAudio {
   hint() {
     this.note(88, { volume: 0.035, duration: 0.2, release: 0.6, type: 'sine', send: 0.8 })
     this.note(91, { volume: 0.03, duration: 0.4, release: 0.9, delay: 0.15, type: 'sine', send: 0.8 })
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Voice narration                                                   */
+  /* ---------------------------------------------------------------- */
+
+  private setMusicDuck(ducked: boolean) {
+    if (!this.musicBus || !this.ctx || this.ctx.state === 'closed') return
+    const t = this.ctx.currentTime
+    this.musicBus.gain.cancelScheduledValues(t)
+    this.musicBus.gain.setTargetAtTime(ducked ? 0.14 : 0.8, t, ducked ? 0.12 : 0.35)
+  }
+
+  // Prefer a Mandarin voice. iPadOS may default to a Cantonese voice, which
+  // would read our simplified-Chinese lines with very different pronunciation.
+  private pickMandarinVoice(): SpeechSynthesisVoice | null {
+    let list = this.voices
+    if (!list.length && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        list = window.speechSynthesis.getVoices() || []
+        this.voices = list
+      } catch {
+        list = []
+      }
+    }
+    const isCantonese = (v: SpeechSynthesisVoice) =>
+      /yue|zh[-_]HK|zh[-_]Hant[-_]HK/i.test(v.lang || '') ||
+      /cantonese|sin[-_ ]?ji|粤|粵/i.test(v.name || '')
+    const mandarin = list.filter((v) => /^zh/i.test(v.lang || '') && !isCantonese(v))
+    const preferred =
+      mandarin.find((v) => /zh[-_]CN/i.test(v.lang)) ||
+      mandarin.find((v) => /zh[-_]Hans/i.test(v.lang)) ||
+      mandarin.find((v) => /zh[-_]SG/i.test(v.lang)) ||
+      mandarin.find((v) => /zh[-_]TW|zh[-_]Hant/i.test(v.lang)) ||
+      mandarin.find((v) => /mandarin|putonghua|普通话/i.test(`${v.name || ''} ${v.lang || ''}`))
+    if (preferred) return preferred
+    return (
+      list.find(
+        (v) =>
+          !isCantonese(v) &&
+          /mandarin|putonghua|普通话|ting[-_ ]?ting|婷婷|mei[-_ ]?jia|美嘉/i.test(`${v.name || ''} ${v.lang || ''}`),
+      ) || null
+    )
+  }
+
+  private fetchNarration(character: string, hash: string): Promise<ArrayBuffer | null> {
+    const key = `${character}:${hash}`
+    const pending = this.narrationFetches.get(key)
+    if (pending) return pending
+    if (this.narrationMissing.has(key)) return Promise.resolve(null)
+    const base = import.meta.env.BASE_URL || '/'
+    const p = fetch(`${base}narration/${character}_${hash}.mp3`)
+      .then((response) => (response.ok ? response.arrayBuffer() : null))
+      .catch(() => null)
+      .then((raw) => {
+        this.narrationFetches.delete(key)
+        if (!raw) {
+          this.narrationMissing.add(key)
+          return null
+        }
+        this.narrationRaw.set(key, raw)
+        return raw
+      })
+    this.narrationFetches.set(key, p)
+    return p
+  }
+
+  private cacheNarrationBuffer(key: string, buffer: AudioBuffer) {
+    const previousBytes = this.narrationBufferBytes.get(key)
+    if (previousBytes !== undefined) {
+      this.narrationDecodedBytes -= previousBytes
+      this.narrationBuffers.delete(key)
+      this.narrationBufferBytes.delete(key)
+    }
+    const bytes = buffer.length * buffer.numberOfChannels * 4
+    this.narrationBuffers.set(key, buffer)
+    this.narrationBufferBytes.set(key, bytes)
+    this.narrationDecodedBytes += bytes
+    while (this.narrationDecodedBytes > MAX_NARRATION_DECODED_BYTES && this.narrationBuffers.size > 1) {
+      const oldest = this.narrationBuffers.keys().next().value as string | undefined
+      if (oldest === undefined) break
+      const oldBytes = this.narrationBufferBytes.get(oldest) ?? 0
+      this.narrationBuffers.delete(oldest)
+      this.narrationBufferBytes.delete(oldest)
+      this.narrationDecodedBytes -= oldBytes
+    }
+  }
+
+  private async decodeNarration(key: string, raw: ArrayBuffer | undefined): Promise<AudioBuffer | null> {
+    const cached = this.narrationBuffers.get(key)
+    if (cached) {
+      // Refresh LRU order.
+      this.narrationBuffers.delete(key)
+      this.narrationBuffers.set(key, cached)
+      return cached
+    }
+    if (!this.ctx || !raw) return null
+    try {
+      const buffer = await this.ctx.decodeAudioData(raw.slice(0))
+      this.cacheNarrationBuffer(key, buffer)
+      return buffer
+    } catch {
+      // Undecodable clip on an old browser: fall back to the system voice.
+      return null
+    }
+  }
+
+  private playNarrationBuffer(buffer: AudioBuffer) {
+    if (!this.ctx || !this.narrationBus || this.ctx.state === 'closed' || this.muted) {
+      this.setMusicDuck(false)
+      return
+    }
+    if (this.ctx.state === 'suspended') void this.ctx.resume()
+    this.setMusicDuck(true)
+    const source = this.ctx.createBufferSource()
+    source.buffer = buffer
+    source.connect(this.narrationBus)
+    this.narrationSource = source
+    source.onended = () => {
+      if (this.narrationSource !== source) return
+      this.narrationSource = null
+      this.setMusicDuck(false)
+    }
+    try {
+      source.start()
+    } catch {
+      this.narrationSource = null
+      this.setMusicDuck(false)
+    }
+  }
+
+  private speakFallback(text: string, token: number, opts: { rate?: number; pitch?: number } = {}) {
+    if (this.muted || token !== this.narrationToken) return
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      this.setMusicDuck(false)
+      return
+    }
+    try {
+      window.speechSynthesis.cancel()
+      const utterance = new SpeechSynthesisUtterance(text)
+      const voice = this.pickMandarinVoice()
+      utterance.lang = voice?.lang || 'zh-CN'
+      if (voice) utterance.voice = voice
+      utterance.rate = opts.rate ?? 0.95
+      utterance.pitch = opts.pitch ?? 1.06
+      utterance.volume = 0.95
+      const done = () => {
+        if (token !== this.narrationToken) return
+        if (typeof window !== 'undefined' && this.speechRestoreTimer !== null) {
+          window.clearTimeout(this.speechRestoreTimer)
+          this.speechRestoreTimer = null
+        }
+        this.setMusicDuck(false)
+      }
+      utterance.onend = done
+      utterance.onerror = done
+      window.speechSynthesis.speak(utterance)
+      this.setMusicDuck(true)
+      if (this.speechRestoreTimer !== null) window.clearTimeout(this.speechRestoreTimer)
+      // Some engines never fire onend; restore from an estimate instead.
+      const estMs = Math.max(2500, text.length * 360)
+      this.speechRestoreTimer = window.setTimeout(done, estMs)
+    } catch {
+      // Speech is a bonus, never fatal.
+      this.setMusicDuck(false)
+    }
+  }
+
+  /**
+   * Play a pre-recorded clip for `character` + exact `text`; when no clip
+   * exists yet, fall back to the browser's Chinese voice so nothing is silent.
+   */
+  async narrate(text: string, character = 'narrator', opts: { rate?: number; pitch?: number } = {}) {
+    if (!text || this.muted) return
+    this.bindVisibility()
+    const hash = speechHash(text)
+    const key = `${character}:${hash}`
+    const now = performance.now()
+    // Absorb React StrictMode's double effects and accidental double taps.
+    if (key === this.lastNarrationKey && now - this.lastNarrationAt < 900) return
+    this.lastNarrationKey = key
+    this.lastNarrationAt = now
+    this.cancelNarration(false)
+    const token = ++this.narrationToken
+    let buffer = this.narrationBuffers.get(key) || null
+    if (!buffer && !this.narrationMissing.has(key)) {
+      const raw = this.narrationRaw.get(key) || (await this.fetchNarration(character, hash))
+      if (token !== this.narrationToken) return
+      if (raw) {
+        buffer = await this.decodeNarration(key, raw)
+        if (token !== this.narrationToken) return
+      }
+    }
+    if (!buffer) {
+      this.speakFallback(text, token, opts)
+      return
+    }
+    this.playNarrationBuffer(buffer)
+  }
+
+  /**
+   * Warm the raw MP3 cache for a screen with a small bounded worker pool.
+   * Decoding is deferred to narrate() so entering a text-heavy game does not
+   * fire dozens of parallel requests or allocate tens of MB up front.
+   */
+  async preloadNarration(items: Array<{ text: string; character?: string }> | string[]) {
+    if (!Array.isArray(items) || !items.length) return
+    const queue: Array<{ character: string; hash: string; key: string }> = []
+    const seen = new Set<string>()
+    for (const item of items) {
+      const text = typeof item === 'string' ? item : item?.text
+      const character = (typeof item === 'object' && item?.character) || 'narrator'
+      if (!text) continue
+      const hash = speechHash(text)
+      const key = `${character}:${hash}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      if (
+        this.narrationBuffers.has(key) ||
+        this.narrationRaw.has(key) ||
+        this.narrationMissing.has(key) ||
+        this.narrationFetches.has(key)
+      ) {
+        continue
+      }
+      queue.push({ character, hash, key })
+    }
+    if (!queue.length) return
+    const workers = Math.min(PRELOAD_CONCURRENCY, queue.length)
+    const work = async () => {
+      while (queue.length) {
+        const task = queue.shift()
+        if (!task) break
+        if (this.narrationRaw.has(task.key) || this.narrationMissing.has(task.key)) continue
+        try {
+          await this.fetchNarration(task.character, task.hash)
+        } catch {
+          // Preloading is best-effort.
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: workers }, () => work()))
+  }
+
+  cancelNarration(restoreMusic = true) {
+    this.narrationToken++
+    if (this.narrationSource) {
+      const source = this.narrationSource
+      this.narrationSource = null
+      source.onended = null
+      try {
+        source.stop()
+      } catch {
+        // Already stopped.
+      }
+    }
+    if (typeof window !== 'undefined' && this.speechRestoreTimer !== null) {
+      window.clearTimeout(this.speechRestoreTimer)
+      this.speechRestoreTimer = null
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel()
+      } catch {
+        // Speech is optional.
+      }
+    }
+    if (restoreMusic) this.setMusicDuck(false)
   }
 }
 

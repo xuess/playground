@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { GameFrame } from '../components/Shell'
 import { GAME_BY_ID, GameProps } from '../lib/games'
 import { audio } from '../lib/audio'
+import { say, useNarration } from '../lib/narration'
 import { useMediaQuery } from '../lib/utils'
 import { StarIcon } from '../components/Icons'
 import { MoteField } from '../components/MoteField'
@@ -722,6 +723,7 @@ function IslandScene({
 /* ------------------------------------------------------------------ */
 
 export function TreasureGame({ onExit, onComplete, muted, onToggleSound }: GameProps) {
+  useNarration('treasure_', 'treasure_intro')
   const mobile = useMediaQuery('(max-width: 760px)')
   const [found, setFound] = useState<StarId[]>([])
   const [hinted, setHinted] = useState<StarId | null>(null)
@@ -771,6 +773,7 @@ export function TreasureGame({ onExit, onComplete, muted, onToggleSound }: GameP
     if (hintTimer.current) window.clearTimeout(hintTimer.current)
     setMessage(star.line)
     setClue(star.line)
+    say(star.line, 'narrator')
     audio.treasure()
     if (msgTimer.current) window.clearTimeout(msgTimer.current)
     msgTimer.current = window.setTimeout(() => setMessage(''), 3200)
@@ -795,6 +798,7 @@ export function TreasureGame({ onExit, onComplete, muted, onToggleSound }: GameP
     setHintPulse((n) => n + 1)
     setHinted(target.id)
     setClue(target.clue)
+    say(target.clue, 'moon')
     const angle = -Math.atan2(target.position[0], target.position[2])
     rotateTo(angle)
     audio.hint()
